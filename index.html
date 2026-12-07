@@ -50,6 +50,8 @@ html[lang="ar"] .display{font-stretch:100%;letter-spacing:0;line-height:1.15}
 .btn-wa:hover{background:#1FBE5B}
 .flip{transform:scaleX(1)}
 html[dir="rtl"] .flip{transform:scaleX(-1)}
+/* no slide-across flash for drawers when switching language direction */
+html.swap .cart,html.swap .drawer-nav,html.swap .dd-pop{transition:none!important}
 .back{transform:scaleX(-1)}
 html[dir="rtl"] .back{transform:scaleX(1)}
 
@@ -433,8 +435,6 @@ html[dir="rtl"] .part.on{transform:translateX(-4px)}
 .crow i svg{width:20px;height:20px}
 .crow em{display:flex;align-items:center;gap:6px;font-style:normal;font-size:12px;color:rgba(255,255,255,.55);margin-top:3px}
 a.crow em::after{content:"\2197";font-size:11px}
-.open-now .dot{margin:0}
-.closed .dot{background:#ff5a5f;animation:none;box-shadow:none}
 .crow small{display:block;font-size:12px;color:rgba(255,255,255,.55)}
 .crow b{font-size:16px}
 .crow .ltr{direction:ltr;display:inline-block}
@@ -975,7 +975,7 @@ const T = {
 ar:{
   tick:["تركيب مجاني لكل الإطارات","ضمان حقيقي على كل منتج","ميشلان · مارشال · بيتلاس · ACDelco","اتصل: 01276172120","ترصيص وزوايا بأحدث الأجهزة","فحص بطارية مجاني"],
   nav_tires:"الإطارات",nav_batt:"البطاريات",nav_offers:"العروض",nav_services:"الخدمات",nav_contact:"تواصل معنا",
-  hero_pill:"متاحين النهاردة · ركّب في نفس اليوم",feat_eye:"الأكثر طلبًا",cap1:"تركيب وترصيص الإطارات",cap2:"فحص وتغيير البطاريات",scroll:"اكتشف",
+  hero_pill:"كاوتش جديد… وتمشي من جديد",feat_eye:"الأكثر طلبًا",cap1:"تركيب وترصيص الإطارات",cap2:"فحص وتغيير البطاريات",scroll:"اكتشف",
   show_h:"إطاراتنا",show_p:"اختار الماركة والنوع ومقاس الجنط — وإحنا نركّب.",by_brand:"الماركة",by_type:"النوع",by_rim:"الجنط",all_brands:"كل الماركات",all_types:"كل الأنواع",all_rims:"كل المقاسات",car:"ملاكي",shop_all:"كل المنتجات والأسعار",by_rim2:"مقاس الجنط",sort_by:"ترتيب",sort_pop:"الأكثر طلبًا",sort_lo:"الأقل سعرًا",sort_hi:"الأعلى سعرًا",sb_n:"منتج",sf_n:"إطار",sf_clear:"مسح الكل",shop_all_c:"كل المنتجات",
   hero_h1:"اختار اللي<br><span class='red'>يعيش</span> معاك",
   hero_lede:"أجود أنواع الإطارات والبطاريات بأحسن خدمة تأمنك أنت وعربيتك على الطريق. سعر كويس، جودة عالية، وضمان.",
@@ -1006,7 +1006,7 @@ ar:{
   r2:"البطارية فصلت الصبح، كلمتهم على واتساب وفي أقل من ساعة كانت اتغيرت.",r2n:"سارة ك.",r2c:"كيا سيراتو",
   r3:"ترصيص وزوايا مظبوط، والعربية بقت ثابتة على الطريق السريع. أنصح بيهم.",r3n:"محمود ع.",r3c:"تويوتا كورولا",
   vis_eye:"زورنا",vis_h:"تعالى <span class='red'>خليها</span><br>علينا",
-  c_loc:"الفرع · الوايلي",c_loc_v:"زورنا في الفرع",c_hours:"مواعيد العمل",c_hours_v:"الاثنين – السبت ١٠ ص – ١٠ م · الأحد إجازة",open_now:"مفتوح الآن",closed_now:"مغلق الآن · بنفتح ١٠ الصبح",hero_pill_c:"مقفولين دلوقتي · بنفتح ١٠ الصبح",wa_gen:"أهلًا FixPlus 👋\nحابب أستفسر عن خدمة.",c_call:"اتصل بينا",c_wa:"واتساب",c_wa_v:"ابعت رسالة دلوقتي",
+  c_loc:"الفرع · الوايلي",c_loc_v:"زورنا في الفرع",wa_gen:"أهلًا FixPlus 👋\nحابب أستفسر عن خدمة.",c_call:"اتصل بينا",c_wa:"واتساب",c_wa_v:"ابعت رسالة دلوقتي",
   form_h:"اطلب <span class='red'>عرض سعر</span>",form_eye:"على واتساب",form_q1:"محتاج إيه؟",form_q1s:"(تقدر تختار أكتر من خدمة)",form_q2:"بياناتك",svc_t:"إطارات",svc_b:"بطارية",svc_w:"ترصيص وزوايا",svc_o:"خدمات أخرى",ph_size2:"مقاس الكاوتش",size_unk:"لا أعرف المقاس",ph_note:"تفاصيل زيادة (اختياري)",form_s:"قولنا عربيتك والمقاس، ونرد عليك بأحسن سعر.",
   ph_name:"الاسم",ph_phone:"رقم الموبايل",ph_car:"موديل العربية وسنة الصنع",ph_size:"مقاس الكاوتش (مثلًا 205/60R16)",ph_msg:"محتاج إيه؟",
   form_btn:"ابعت على واتساب",form_note:"الطلب بيتبعت لواتساب FixPlus مباشرة.",
@@ -1023,7 +1023,7 @@ ar:{
 en:{
   tick:["Free fitting on every tire","Real warranty on every product","Michelin · Marshal · Petlas · ACDelco","Call 01276172120","Computer balancing & alignment","Free battery check"],
   nav_tires:"Tires",nav_batt:"Batteries",nav_offers:"Offers",nav_services:"Services",nav_contact:"Contact",
-  hero_pill:"Open today · same-day fitting",feat_eye:"Best seller",cap1:"Tyre fitting & balancing",cap2:"Battery testing & replacement",scroll:"Explore",
+  hero_pill:"Fresh rubber. Same day.",feat_eye:"Best seller",cap1:"Tyre fitting & balancing",cap2:"Battery testing & replacement",scroll:"Explore",
   show_h:"Our tyres",show_p:"Pick a brand, type and rim size — we'll fit it.",by_brand:"By brand",by_type:"By type",by_rim:"By rim",all_brands:"All brands",all_types:"All types",all_rims:"All sizes",car:"Car",shop_all:"All products & prices",by_rim2:"Rim size",sort_by:"Sort",sort_pop:"Popular",sort_lo:"Price: low",sort_hi:"Price: high",sb_n:"products",sf_n:"tyres",sf_clear:"Clear all",shop_all_c:"All products",
   hero_h1:"Choose what<br><span class='red'>lasts</span> with you",
   hero_lede:"The best tires and batteries, with service that keeps you and your car safe on the road. Fair prices, top quality, real warranty.",
@@ -1054,7 +1054,7 @@ en:{
   r2:"Battery died in the morning. Messaged on WhatsApp and it was replaced in under an hour.",r2n:"Sara K.",r2c:"Kia Cerato",
   r3:"Spot-on balancing and alignment — the car is rock steady on the highway now.",r3n:"Mahmoud A.",r3c:"Toyota Corolla",
   vis_eye:"Visit us",vis_h:"Drop by,<br>we've <span class='red'>got</span> it",
-  c_loc:"Branch · El Weili",c_loc_v:"Visit our branch",c_hours:"Opening hours",c_hours_v:"Mon – Sat 10am – 10pm · Sunday closed",open_now:"Open now",closed_now:"Closed now · opens 10am",hero_pill_c:"Closed now · opens 10am",wa_gen:"Hi FixPlus 👋\nI'd like to ask about a service.",c_call:"Call us",c_wa:"WhatsApp",c_wa_v:"Send a message now",
+  c_loc:"Branch · El Weili",c_loc_v:"Visit our branch",wa_gen:"Hi FixPlus 👋\nI'd like to ask about a service.",c_call:"Call us",c_wa:"WhatsApp",c_wa_v:"Send a message now",
   form_h:"Get a <span class='red'>quote</span>",form_eye:"Via WhatsApp",form_q1:"What do you need?",form_q1s:"(pick one or more)",form_q2:"Your details",svc_t:"Tyres",svc_b:"Battery",svc_w:"Balancing & alignment",svc_o:"Other services",ph_size2:"Tyre size",size_unk:"I don't know my size",ph_note:"Anything else? (optional)",form_s:"Tell us your car and size — we'll reply with our best price.",
   ph_name:"Name",ph_phone:"Mobile number",ph_car:"Car model & year",ph_size:"Tire size (e.g. 205/60R16)",ph_msg:"What do you need?",
   form_btn:"Send on WhatsApp",form_note:"Your request goes straight to FixPlus on WhatsApp.",
@@ -1282,12 +1282,7 @@ function renderCart(){
   const msg=`${t("wa_hi")}\n${t("wa_order")}\n`+ids.map(id=>{const p=P.find(x=>x.id===id);return `• ${CART[id]} × ${tireName(p)} — ${fmt(p.price*CART[id])} ${t("egp")}`}).join("\n")+`\n${t("wa_total")}: ${fmt(total)} ${t("egp")}`;
   $("#checkout").href=wa(msg); $("#checkout").target="_blank";
 }
-/* open/closed from Cairo time: Mon-Sat 10:00-22:00, Sunday closed */
-function isOpen(){ const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Cairo",weekday:"short",hour:"numeric",hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
-  const h=+p.hour%24; return p.weekday!=="Sun" && h>=10 && h<22; }
-function renderOpen(){ const o=isOpen();
-  $("#heroPillT").textContent=t(o?"hero_pill":"hero_pill_c"); $("#heroPill").classList.toggle("closed",!o);
-  const e=$(".open-now"); if(e){ e.classList.toggle("closed",!o); e.querySelector(".on-txt").textContent=t(o?"open_now":"closed_now"); } }
+function renderOpen(){ $("#heroPillT").textContent=t("hero_pill"); }
 function bindWA(){ renderOpen(); $$(".js-wa").forEach(a=>{a.href=wa(t("wa_gen"));a.target="_blank";a.rel="noopener"}); }
 
 /* ================= INTERACTIONS ================= */
@@ -1357,7 +1352,7 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeDD(); closeA
 $("#cartBtn").onclick=openCart; $("#cartClose").onclick=closeAll;
 $("#burger").onclick=()=>$("#drawerNav").classList.add("open"); $("#navClose").onclick=()=>$("#drawerNav").classList.remove("open");
 $("#afClear").onclick=()=>{ SIZEF=null; renderChips(); renderGrid(); };
-$("#langBtn").onclick=()=>{ LANG=LANG==="ar"?"en":"ar"; try{localStorage.setItem("fp_lang",LANG)}catch(e){}; applyText(); };
+$("#langBtn").onclick=()=>{ LANG=LANG==="ar"?"en":"ar"; try{localStorage.setItem("fp_lang",LANG)}catch(e){}; const r=document.documentElement; r.classList.add("swap"); applyText(); requestAnimationFrame(()=>requestAnimationFrame(()=>r.classList.remove("swap"))); };
 $("#mShop").onclick=()=>setMode("shop"); $("#mContact").onclick=()=>setMode("contact");
 $("#prev").onclick=()=>go(SHOW_I+(LANG==="ar"?1:-1)); $("#next").onclick=()=>go(SHOW_I+(LANG==="ar"?-1:1));
 let st; $("#track").addEventListener("scroll",()=>{ cancelAnimationFrame(st); st=requestAnimationFrame(mark); },{passive:true});
