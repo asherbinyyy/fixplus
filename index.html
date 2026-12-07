@@ -50,6 +50,8 @@ html[lang="ar"] .display{font-stretch:100%;letter-spacing:0;line-height:1.15}
 .btn-wa:hover{background:#1FBE5B}
 .flip{transform:scaleX(1)}
 html[dir="rtl"] .flip{transform:scaleX(-1)}
+.back{transform:scaleX(-1)}
+html[dir="rtl"] .back{transform:scaleX(1)}
 
 /* ===== ticker ===== */
 .topbar{background:var(--red);color:#fff;overflow:hidden;height:34px;display:flex;align-items:center;position:relative;z-index:41}
@@ -666,7 +668,7 @@ html[dir="rtl"] .qv-info h3{text-align:right}
     </div>
     <div class="track" id="track"></div>
     <div class="show-nav">
-      <button class="arrow" id="prev" aria-label="Previous"><svg class="flip" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
+      <button class="arrow" id="prev" aria-label="Previous"><svg class="back"><use href="#i-arrow"/></svg></button>
       <div class="dots" id="dots"></div>
       <button class="arrow" id="next" aria-label="Next"><svg class="flip"><use href="#i-arrow"/></svg></button>
     </div>
