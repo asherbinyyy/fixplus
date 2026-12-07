@@ -27,6 +27,8 @@ html[lang="ar"]{--display:"Cairo","Chivo",system-ui,sans-serif;--wide:"Cairo","A
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overscroll-behavior-x:none}
 html,body{max-width:100%;overflow-x:hidden}
 @supports (overflow:clip){html,body{overflow-x:clip}}
+html.lock,html.lock body{overflow:hidden}
+.qv-card,.cart-body,#ddL,.drawer-nav{overscroll-behavior:contain}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
 img,svg{display:block;max-width:100%}
 svg{direction:ltr;unicode-bidi:isolate}
@@ -552,7 +554,7 @@ html[dir="rtl"] .line h5{text-align:right}
 .qv-card{pointer-events:auto;width:min(880px,100%);max-height:calc(100svh - 32px);overflow:auto;background:#fff;border-radius:26px;display:grid;grid-template-columns:1fr 1fr;opacity:0;transform:translateY(20px) scale(.98);transition:opacity .3s,transform .4s cubic-bezier(.22,1,.36,1);visibility:hidden}
 .qv.on .qv-card{opacity:1;transform:none;visibility:visible}
 .qv-media{background:#1c1c1e;display:grid;place-items:center;min-height:320px;position:relative;overflow:hidden}
-.qv-media .pimg{position:absolute;inset:0}
+.qv-media .pimg{position:absolute;inset:0;object-fit:cover}
 .qv-info{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:14px;position:relative}
 .qv-info .x{position:absolute;top:14px;inset-inline-end:14px;width:40px;height:40px;border-radius:50%;background:var(--paper);display:grid;place-items:center}
 .qv-info h3{font-family:"Chivo";font-weight:800;font-size:28px;line-height:1.1;direction:ltr;text-align:start;padding-inline-end:40px}
@@ -567,7 +569,9 @@ html[dir="rtl"] .qv-info h3{text-align:right}
 .set{display:flex;gap:6px}
 .set button{height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);font-weight:700;font-size:13px}
 .set button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
-@media (max-width:760px){.qv-card{grid-template-columns:1fr}.qv-media{min-height:240px}}
+.qv-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:760px){.qv{padding:12px}.qv-card{grid-template-columns:1fr;max-height:calc(100svh - 24px);border-radius:22px}.qv-media{min-height:0;height:auto;aspect-ratio:4/3}.qv-info{padding:16px 18px 18px;gap:10px}.qv-info .x{top:10px;inset-inline-end:10px;width:36px;height:36px}.qv-info h3{font-size:22px}.qv-info .desc{font-size:13px;line-height:1.45}.kv{gap:6px}.kv div{padding:7px 10px;border-radius:10px}.kv small{font-size:10.5px}.kv b{font-size:14px}.qv-info .set button{height:34px;padding:0 12px}.qv-info #qvp{font-size:24px!important}.qv-buy .btn{height:48px}}
+@media (max-width:760px) and (max-height:700px){.qv-info .desc{display:none}.qv-info{gap:8px}}
 
 /* toast */
 .toast{position:fixed;bottom:24px;left:50%;z-index:80;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px;transition:all .4s cubic-bezier(.22,1,.36,1);pointer-events:none;white-space:nowrap}
@@ -1309,8 +1313,8 @@ function quick(id){
       <div><small>${t("origin")}</small><b>${p.origin}</b></div>
       <div><small>${t("fitting")}</small><b style="color:var(--ok)">${t("free")}</b></div>
     </div>
-    ${MODE==="shop"?`${sets.length>1?`<div><small style="font-size:12px;color:var(--mute);font-weight:600">${t("qty_set")}</small><div class="set" style="margin-top:6px">${sets.map(s=>`<button data-set="${s}" aria-pressed="${s===q}">${s}</button>`).join("")}</div></div>`:""}
-    <div class="price"><b id="qvp" style="font-size:30px">${fmt(p.price*q)}<small>${t("egp")}</small></b>${p.was?`<s>${fmt(p.was*q)} ${t("egp")}</s>`:""}</div>
+    ${MODE==="shop"?`<div class="qv-row">${sets.length>1?`<div><small style="font-size:12px;color:var(--mute);font-weight:600">${t("qty_set")}</small><div class="set" style="margin-top:6px">${sets.map(s=>`<button data-set="${s}" aria-pressed="${s===q}">${s}</button>`).join("")}</div></div>`:""}
+    <div class="price"><b id="qvp" style="font-size:30px">${fmt(p.price*q)}<small>${t("egp")}</small></b>${p.was?`<s>${fmt(p.was*q)} ${t("egp")}</s>`:""}</div></div>
     <div class="qv-buy"><button class="btn btn-red" id="qvAdd"><svg><use href="#i-cart"/></svg>${t("add")}</button></div>`
     :`<div class="qv-buy"><a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(`${t("wa_hi")}\n${t("wa_ask")}: ${ltr(tireName(p))}${LANG==="ar"?"؟":"?"}`)}"><svg><use href="#i-wa"/></svg>${t("ask")}</a></div>`}
    </div>`;
@@ -1411,6 +1415,10 @@ $("#brandsA").innerHTML=bl; $("#brandsB").innerHTML=bl;
 $("#yr").textContent=new Date().getFullYear();
 
 applyText(); setMode(MODE); observe();
+// lock page scroll while a popup / sheet / drawer is open
+(()=>{ const q=id=>document.getElementById(id), mob=matchMedia("(max-width:640px)");
+  const sync=()=>document.documentElement.classList.toggle("lock", q("qv").classList.contains("on")||q("cart").classList.contains("on")||q("drawerNav").classList.contains("open")||(q("ddPop").classList.contains("open")&&mob.matches));
+  const mo=new MutationObserver(sync); ["qv","cart","drawerNav","ddPop"].forEach(id=>mo.observe(q(id),{attributes:true,attributeFilter:["class"]})); })();
 </script>
 </body>
 </html>
