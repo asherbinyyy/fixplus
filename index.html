@@ -236,6 +236,7 @@ html[dir="rtl"] .feat b{text-align:right}
   .dd-scrim.open{opacity:1;pointer-events:auto}
 }
 .sf-sum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;font-size:13px;color:rgba(255,255,255,.6);min-height:30px}
+.sf-sum:empty{display:none}
 .sf-sum b{color:#fff;font-family:"Chivo";font-size:15px}
 .sf-x{height:30px;padding:0 8px 0 12px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12px;transition:background .2s}
 .sf-x:hover{background:rgba(255,255,255,.2)}
@@ -1277,7 +1278,7 @@ function fillShowFilters(){
   const tires=P.filter(p=>p.cat==="tire");
   $("#sfDD").innerHTML=Object.keys(SFK).map(k=>`<button class="dd-b ${SF[k]?"set":""}" data-dd="sf-${k}" aria-haspopup="listbox" aria-expanded="false"><svg class="ic"><use href="#${SFK[k].ic}"/></svg><span class="txt">${SF[k]?sfName(k,SF[k]):t(SFK[k].lab)}</span><span class="cv"></span></button>`).join("");
   const n=tires.filter(p=>sfMatch(p)).length, act=Object.keys(SFK).filter(x=>SF[x]);
-  $("#sfSum").innerHTML=`<span><b>${n}</b> ${t("sf_n")}</span>`+act.map(x=>`<button class="sf-x" data-sfx="${x}">${sfName(x,SF[x])}<svg><use href="#i-x"/></svg></button>`).join("")+(act.length>1?`<button class="sf-clr" data-sfclear>${t("sf_clear")}</button>`:"");
+  $("#sfSum").innerHTML=act.map(x=>`<button class="sf-x" data-sfx="${x}">${sfName(x,SF[x])}<svg><use href="#i-x"/></svg></button>`).join("")+(act.length>1?`<button class="sf-clr" data-sfclear>${t("sf_clear")}</button>`:"");
 }
 function renderShow(){
   const items=P.filter(p=>sfMatch(p));
