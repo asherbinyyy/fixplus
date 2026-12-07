@@ -6,6 +6,7 @@
 <title>FixPlus · إطارات وخدمات</title>
 <meta name="description" content="FixPlus — أجود أنواع الإطارات والبطاريات بأحسن خدمة تأمنك أنت وعربيتك على الطريق.">
 <meta name="theme-color" content="#0B0B0C">
+<link rel="preload" as="image" href="img/intro-wheel.webp" fetchpriority="high">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -389,7 +390,7 @@ html[dir="rtl"] .count{justify-content:flex-end}
 @media (max-width:560px){.svc-grid{grid-template-columns:1fr}.svc.wide{grid-column:auto}.svc{min-height:230px}}
 
 /* why (from his "اختار اللي يعيش معاك" post) */
-.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.why{display:block}
 .why-art{position:relative;aspect-ratio:1;background:#141416;box-shadow:inset 0 -6px 0 var(--red);border-radius:28px;overflow:hidden;display:grid;place-items:center}
 .why-art::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 55%,#4a4a4e 0%,#1c1c1e 70%)}
 .why-art .pair{position:relative;display:flex;gap:0;width:92%;margin-top:4%}
@@ -403,7 +404,7 @@ html[dir="rtl"] .count{justify-content:flex-end}
 .why-item i svg{width:24px;height:24px}
 .why-item h4{font-family:var(--display);font-weight:800;font-size:19px}
 .why-item p{color:var(--ink-2);font-size:14.5px}
-@media (max-width:860px){.why{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:861px){.why-list{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3vw,48px)}}
 
 /* tire size explainer */
 .decode{background:var(--paper-2);border-radius:28px;padding:clamp(24px,5vw,60px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:center}
@@ -614,9 +615,68 @@ html[dir="rtl"] .qv-info h3{text-align:right}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* ===== Intro: a real wheel rolls in with tire smoke, logo reveals, then the page ===== */
+html.intro{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:999;background:radial-gradient(90% 70% at 50% 46%,#202024 0%,#0B0B0C 72%);overflow:hidden;cursor:pointer;transition:opacity .55s ease,visibility .55s}
+#intro.out{opacity:0;visibility:hidden}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+#intro .in-wheel{position:absolute;left:0;top:0;width:var(--wd);height:var(--wd);will-change:transform;filter:drop-shadow(0 22px 26px rgba(0,0,0,.65))}
+#intro .in-wheel img{width:100%;height:100%;display:block;will-change:transform}
+#intro .in-road{position:absolute;left:0;right:0;height:2px;background:rgba(255,255,255,.07)}
+#intro .in-skid{position:absolute;left:0;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(227,20,27,.25) 30%,var(--red));box-shadow:0 0 14px rgba(227,20,27,.55)}
+#intro .in-logo{position:absolute;left:50%;width:min(360px,74vw);transform:translate(-50%,14px);opacity:0;clip-path:inset(0 100% 0 0);transition:opacity .5s ease,transform .7s cubic-bezier(.22,1,.36,1),clip-path .8s cubic-bezier(.22,1,.36,1)}
+#intro.logo .in-logo{opacity:1;transform:translate(-50%,0);clip-path:inset(0 0 0 0)}
+#intro .in-logo svg{width:100%;height:auto;display:block}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true">
+  <canvas id="inSmoke"></canvas>
+  <div class="in-road"></div><div class="in-skid"></div>
+  <div class="in-wheel"><img src="img/intro-wheel.webp" alt="" decoding="async" fetchpriority="high"></div>
+  <div class="in-logo" id="inLogo"></div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById("intro"), H=document.documentElement, seen=false;
+  try{ seen=sessionStorage.getItem("fp_intro")==="1"; sessionStorage.setItem("fp_intro","1"); }catch(e){}
+  if(seen || matchMedia("(prefers-reduced-motion:reduce)").matches){ el.remove(); return; }
+  H.classList.add("intro");
+  var cv=document.getElementById("inSmoke"), cx=cv.getContext("2d"), wh=el.querySelector(".in-wheel"), img=wh.querySelector("img"),
+      road=el.querySelector(".in-road"), skid=el.querySelector(".in-skid"), logo=document.getElementById("inLogo");
+  var W,Hh,D,R,X0,X1,Y,dpr=Math.min(2,window.devicePixelRatio||1), P=[], t0=0, ended=false, logoOn=false, lastX=0;
+  function size(){ W=innerWidth; Hh=innerHeight; D=Math.round(Math.min(W*.46,Hh*.3,220)); R=D/2;
+    cv.width=W*dpr; cv.height=Hh*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+    X1=W/2; X0=-D*1.2; Y=Hh*.44; el.style.setProperty("--wd",D+"px");
+    road.style.top=(Y+R)+"px"; skid.style.top=(Y+R-1)+"px"; logo.style.top=(Y+R+28)+"px"; }
+  size(); addEventListener("resize",size);
+  var ease=function(k){ return 1-Math.pow(1-k,3); };
+  function puff(x,y,v,burst){ P.push({x:x+(Math.random()-.5)*R*.5,y:y-Math.random()*6,vx:-(v*.35+Math.random()*1.2)-(burst?Math.random()*2.5:0),vy:-(.25+Math.random()*(burst?1.4:.7)),r:R*(.14+Math.random()*.18)*(burst?1.6:1),g:1.012+Math.random()*.012+(burst?.008:0),a:.42+Math.random()*.25,life:0,max:85+Math.random()*70}); }
+  function draw(){ cx.clearRect(0,0,W,Hh);
+    for(var i=P.length-1;i>=0;i--){ var q=P[i]; q.life++; q.x+=q.vx; q.y+=q.vy; q.vx*=.965; q.vy*=.985; q.r*=q.g;
+      var al=q.a*(1-q.life/q.max); if(al<=0){P.splice(i,1);continue;}
+      var g=cx.createRadialGradient(q.x,q.y,0,q.x,q.y,q.r); g.addColorStop(0,"rgba(215,215,222,"+al+")"); g.addColorStop(.6,"rgba(170,170,178,"+(al*.45)+")"); g.addColorStop(1,"rgba(150,150,158,0)");
+      cx.fillStyle=g; cx.beginPath(); cx.arc(q.x,q.y,q.r,0,6.283); cx.fill(); } }
+  var ROLL=1200, LOGO=1150, OUT=2700;
+  function frame(now){ if(!t0) t0=now; var t=now-t0, k=Math.min(1,t/ROLL), e=ease(k), x=X0+(X1-X0)*e, v=x-lastX; lastX=x;
+    wh.style.transform="translate("+(x-R)+"px,"+(Y-R)+"px)";
+    img.style.transform="rotate("+((x-X0)/R*57.2958)+"deg)";
+    skid.style.width=Math.max(0,x)+"px";
+    if(k<1){ var n=v>6?5:v>2?3:2; for(var i=0;i<n;i++) puff(x-R*.35,Y+R-4,v,false);
+      if(k>.62&&k<.9){ for(var j=0;j<7;j++) puff(x-R*.1,Y+R-4,v,true); } }
+    else if(t<ROLL+500 && Math.random()<.8) puff(x,Y+R-4,0,true);
+    draw();
+    if(!logoOn && t>LOGO){ logoOn=true; el.classList.add("logo"); }
+    if(t>OUT && !el.classList.contains("out")) finish();
+    if(!ended) requestAnimationFrame(frame); }
+  function finish(){ el.classList.add("out"); H.classList.remove("intro"); setTimeout(function(){ ended=true; el.remove(); },600); }
+  el.addEventListener("click",function(){ if(!el.classList.contains("out")) finish(); });
+  var go=function(){ lastX=X0; requestAnimationFrame(frame); };
+  if(img.complete) go(); else { img.onload=go; img.onerror=finish; setTimeout(function(){ if(!t0) go(); },1500); }
+  setTimeout(function(){ if(el.isConnected && !el.classList.contains("out")) finish(); },6000);
+})();
+</script>
 
 <!-- ===== SVG sprite ===== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -819,12 +879,6 @@ html[dir="rtl"] .qv-info h3{text-align:right}
   <!-- ===== WHY ===== -->
   <section class="sec wrap">
     <div class="why">
-      <div class="why-art rv" aria-hidden="true">
-        <div class="pair" id="whyPair"></div>
-        <span class="lbl l1" data-t="why_l1"></span>
-        <span class="lbl l2" data-t="why_l2"></span>
-        <span class="lbl l3" data-t="why_l3"></span>
-      </div>
       <div class="rv">
         <span class="eyebrow mono" data-t="why_eye"></span>
         <h2 class="display" data-t-html="why_h"></h2>
@@ -1425,8 +1479,8 @@ new IntersectionObserver(es=>{ if(es[0].isIntersecting&&!cuDone){ cuDone=true; c
 /* static art */
 $("#offerTire").innerHTML=`<img src="img/tyre-sport.jpg" alt="">`;
 $("#offerBatt").innerHTML=`<img src="img/battery.jpg" alt="">`;
-$("#whyPair").innerHTML=`<img src="img/tyre-touring.jpg" alt=""><img src="img/tyre-sport.jpg" alt="" style="transform:scaleX(-1)">`;
 $("#fLogo").innerHTML=$(".logo svg").outerHTML;
+if(document.getElementById("inLogo")) document.getElementById("inLogo").innerHTML=$(".logo svg").outerHTML;
 const bl=["michelin:MICHELIN","bridgestone:BRIDGESTONE","pirelli:PIRELLI","marshal:MARSHAL","petlas:petlas","acdelco:ACDelco","chloride:CHLORIDE","starmaxx:STARMAXX"].map(x=>{const[c,n]=x.split(":");return `<span class="bw ${c}">${n}</span>`}).join("");
 $("#brandsA").innerHTML=bl; $("#brandsB").innerHTML=bl;
 $("#yr").textContent=new Date().getFullYear();
