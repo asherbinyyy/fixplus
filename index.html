@@ -1,0 +1,1327 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FixPlus · إطارات وخدمات</title>
+<meta name="description" content="FixPlus — أجود أنواع الإطارات والبطاريات بأحسن خدمة تأمنك أنت وعربيتك على الطريق.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Chivo:wght@500;700;800;900&family=Geist:wght@400;500;600&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens — same system as the Homeboy revamp (Chivo display, Geist body, pill buttons),
+   recoloured to FixPlus: black + racing red + white, straight from his Instagram posts ===== */
+:root{
+  --ink:#0B0B0C; --char:#141416; --char-2:#1D1D20; --steel:#2A2A2E;
+  --paper:#F5F3EF; --paper-2:#ECE9E3; --card:#fff;
+  --ink-2:#3A3A3F; --mute:#7A7A80; --line:rgba(11,11,12,.12); --line-d:rgba(255,255,255,.12);
+  --red:#E3141B; --red-2:#B80E14; --red-soft:#FDE8E8; --ok:#1F9D55;
+  --r:16px; --pad:clamp(16px,4vw,56px);
+  --display:"Chivo","Cairo",system-ui,sans-serif;
+  --wide:"Archivo","Cairo",system-ui,sans-serif;
+  --body:"Geist","Cairo",system-ui,sans-serif;
+}
+html[lang="ar"]{--display:"Cairo","Chivo",system-ui,sans-serif;--wide:"Cairo","Archivo",system-ui,sans-serif;--body:"Cairo","Geist",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+svg{direction:ltr;unicode-bidi:isolate}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+.wrap{padding-inline:var(--pad);max-width:1440px;margin-inline:auto}
+.mono{font-family:var(--body);font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+html[lang="ar"] .mono{letter-spacing:0;font-size:13px}
+.display{font-family:var(--wide);font-stretch:125%;font-weight:900;letter-spacing:-.02em;line-height:.92;text-transform:uppercase}
+html[lang="ar"] .display{font-stretch:100%;letter-spacing:0;line-height:1.15}
+.red{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;font-weight:600;font-size:14.5px;white-space:nowrap;transition:transform .2s,background .2s,color .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 30px -10px rgba(227,20,27,.7)}
+.btn-red:hover{background:var(--red-2)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:var(--red)}
+.btn-ghost{border:1.5px solid currentColor}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-wa{background:#25D366;color:#06301A}
+.btn-wa:hover{background:#1FBE5B}
+.flip{transform:scaleX(1)}
+html[dir="rtl"] .flip{transform:scaleX(-1)}
+
+/* ===== ticker ===== */
+.topbar{background:var(--red);color:#fff;overflow:hidden;height:34px;display:flex;align-items:center;position:relative;z-index:41}
+.ticker{display:flex;gap:44px;white-space:nowrap;animation:tick 38s linear infinite;padding-inline-start:44px;will-change:transform}
+html[dir="rtl"] .ticker{animation-name:tick-rtl}
+.ticker span{font-size:12.5px;font-weight:600;letter-spacing:.03em;display:inline-flex;align-items:center;gap:44px}
+.ticker span::after{content:"";width:16px;height:6px;border-radius:2px;background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 6px);opacity:.75}
+@keyframes tick{to{transform:translateX(-50%)}}
+@keyframes tick-rtl{to{transform:translateX(50%)}}
+
+/* ===== header ===== */
+header{position:sticky;top:0;z-index:40;background:rgba(11,11,12,.86);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);color:#fff;border-bottom:1px solid var(--line-d);transition:transform .4s cubic-bezier(.22,1,.36,1)}
+header.hide{transform:translateY(-100%)}
+.hdr{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;height:72px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{height:44px;width:auto}
+.nav{display:flex;justify-content:center;gap:clamp(16px,2.2vw,34px);font-family:var(--display);font-weight:700;font-size:13.5px;letter-spacing:.04em;text-transform:uppercase}
+html[lang="ar"] .nav{letter-spacing:0;font-size:15px}
+.nav a{position:relative;padding:8px 0;opacity:.82;transition:opacity .2s}
+.nav a:hover{opacity:1}
+.nav a::after{content:"";position:absolute;inset-inline:0 100%;bottom:2px;height:2px;background:var(--red);transition:inset-inline-end .3s cubic-bezier(.22,1,.36,1)}
+.nav a:hover::after{inset-inline-end:0}
+.tools{display:flex;align-items:center;gap:6px}
+.lang{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line-d);font-size:13px;font-weight:600;transition:background .2s}
+.lang:hover{background:rgba(255,255,255,.1)}
+.icon-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;position:relative;transition:background .2s}
+.icon-btn:hover{background:rgba(255,255,255,.12)}
+.icon-btn svg{width:21px;height:21px}
+.badge{position:absolute;top:3px;inset-inline-end:1px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center;padding:0 4px;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.badge.on{transform:scale(1)}
+.badge.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.35)}}
+.burger{display:none}
+.call-pill{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:var(--red);font-size:13px;font-weight:700;direction:ltr}
+.call-pill svg{width:15px;height:15px}
+@media (max-width:980px){.nav{display:none}.burger{display:grid}.hdr{grid-template-columns:auto auto;justify-content:space-between}}
+
+.drawer-nav{position:fixed;inset:0;z-index:60;background:var(--ink);color:#fff;padding:96px var(--pad) 32px;display:flex;flex-direction:column;gap:6px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.drawer-nav.open{transform:none}
+.drawer-nav a{font-family:var(--display);font-size:34px;font-weight:800;padding:8px 0;border-bottom:1px solid var(--line-d)}
+.drawer-nav .close{position:absolute;top:18px;inset-inline-end:var(--pad)}
+
+/* ===== hero — full-bleed cinematic (video-ready; Ken Burns slides until a video is added) ===== */
+.hero{position:relative;height:calc(100svh - 106px);min-height:600px;max-height:1000px;background:#070708;color:#fff;overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:-2}
+.hero-media video,.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide{opacity:0;transform:scale(1.12);transition:opacity 1.6s ease,transform 9s linear}
+.slide.on{opacity:1;transform:scale(1.02)}
+.slide:nth-child(2){object-position:30% 50%}
+.hero-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(7,7,8,.92) 0%,rgba(7,7,8,.6) 38%,rgba(7,7,8,.1) 70%),
+             linear-gradient(0deg,rgba(7,7,8,.95) 0%,rgba(7,7,8,0) 45%),
+             linear-gradient(180deg,rgba(7,7,8,.6) 0%,rgba(7,7,8,0) 22%)}
+html[dir="rtl"] .hero-shade{background:linear-gradient(270deg,rgba(7,7,8,.92) 0%,rgba(7,7,8,.6) 38%,rgba(7,7,8,.1) 70%),linear-gradient(0deg,rgba(7,7,8,.95) 0%,rgba(7,7,8,0) 45%),linear-gradient(180deg,rgba(7,7,8,.6) 0%,rgba(7,7,8,0) 22%)}
+.hero-grain{position:absolute;inset:-50%;z-index:-1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
+.hero-in{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:end;gap:40px;padding-bottom:clamp(96px,13vh,150px);padding-top:110px}
+.hero-copy{max-width:720px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 8px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:12.5px;font-weight:600;margin-bottom:22px}
+html[dir="rtl"] .pill{padding:6px 8px 6px 14px}
+.dot{width:8px;height:8px;border-radius:50%;background:#3BFF7A;box-shadow:0 0 0 0 rgba(59,255,122,.7);animation:pulse 2s infinite;margin-inline-start:4px}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(59,255,122,0)}100%{box-shadow:0 0 0 0 rgba(59,255,122,0)}}
+.hero h1{font-size:clamp(48px,7.4vw,124px);text-shadow:0 10px 40px rgba(0,0,0,.4)}
+html[lang="ar"] .hero h1{font-size:clamp(48px,6.6vw,108px)}
+.hero h1 .red{color:var(--red)}
+.hero .lede{max-width:520px;margin:20px 0 30px;color:rgba(255,255,255,.75);font-size:16.5px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn-glass{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff}
+.btn-glass:hover{background:rgba(255,255,255,.2)}
+/* right column: featured product card */
+.hero-side{justify-self:end;width:min(340px,100%);display:grid;gap:12px}
+.feat{position:relative;border-radius:22px;padding:16px;background:rgba(20,20,22,.55);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;cursor:pointer;transition:transform .35s,border-color .35s}
+.feat:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.3)}
+.feat img{width:110px;height:110px;border-radius:14px;object-fit:cover}
+.feat small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:700}
+html[lang="ar"] .feat small{letter-spacing:0}
+.feat b{display:block;font-family:"Chivo";font-size:18px;line-height:1.2;margin:4px 0 6px;direction:ltr;text-align:start}
+html[dir="rtl"] .feat b{text-align:right}
+.feat .pr{font-family:"Archivo";font-stretch:110%;font-weight:800;font-size:20px;direction:ltr;display:inline-block}
+.feat .go{position:absolute;top:14px;inset-inline-end:14px;width:32px;height:32px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.feat .go svg{width:15px;height:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-radius:18px;background:rgba(20,20,22,.55);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden}
+.stats div{padding:14px 12px;text-align:center}
+.stats div+div{border-inline-start:1px solid rgba(255,255,255,.12)}
+.stats b{display:block;font-family:"Archivo";font-stretch:120%;font-size:24px;font-weight:900;line-height:1;direction:ltr}
+.stats span{font-size:11px;color:rgba(255,255,255,.6);line-height:1.25;display:block;margin-top:5px}
+/* slide nav (story bars) */
+.hero-nav{position:absolute;inset-inline:0;bottom:30px;z-index:2}
+.hero-nav .wrap{display:flex;align-items:end;gap:18px}
+.hn{flex:1;max-width:260px;text-align:start;color:rgba(255,255,255,.55);font-size:13px;font-weight:600;transition:color .3s}
+.hn.on,.hn:hover{color:#fff}
+.hn i{display:block;height:2px;background:rgba(255,255,255,.2);border-radius:2px;margin-bottom:10px;overflow:hidden;font-style:normal}
+.hn i::after{content:"";display:block;height:100%;width:0;background:var(--red)}
+.hn.on i::after{animation:fill var(--dur,7s) linear forwards}
+@keyframes fill{to{width:100%}}
+.hn em{font-style:normal;font-family:"Archivo";font-weight:800;color:var(--red);margin-inline-end:8px}
+.scroll-cue{margin-inline-start:auto;display:flex;align-items:center;gap:10px;font-size:12px;color:rgba(255,255,255,.6)}
+.scroll-cue span{width:22px;height:36px;border:1.5px solid rgba(255,255,255,.4);border-radius:12px;position:relative}
+.scroll-cue span::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:cue 1.8s infinite}
+@keyframes cue{60%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+@keyframes roll{to{transform:rotate(360deg)}}
+@media (max-width:900px){
+  .hero{height:auto;min-height:calc(100svh - 106px);max-height:none}
+  /* photo as a wide band on top (no extreme crop), copy below */
+  .hero{--mh:clamp(300px,88vw,560px)}
+  .hero-media,.hero-shade{inset:0 0 auto 0;height:var(--mh)}
+  .slide,.slide.on{transform:none;transition:opacity 1.2s ease}
+  .slide:nth-child(1){object-position:50% 50%}
+  .slide:nth-child(2){object-position:42% 50%}
+  .hero-in{grid-template-columns:minmax(0,1fr);padding-top:calc(var(--mh) - 64px);padding-bottom:110px;gap:26px}
+  .hero-shade{background:linear-gradient(0deg,#070708 0%,rgba(7,7,8,.7) 22%,rgba(7,7,8,0) 55%),linear-gradient(180deg,rgba(7,7,8,.55),rgba(7,7,8,0) 30%)!important}
+  .hero-side{justify-self:stretch;width:100%}
+  .hn{font-size:11.5px}.scroll-cue{display:none}
+}
+
+/* ===== tyre showcase (reference: dark studio carousel) ===== */
+.show{position:relative;background:radial-gradient(110% 75% at 50% 58%,#3a3a3d 0%,#2c2c2f 35%,#1b1b1d 72%,#121214 100%);color:#fff;overflow:hidden;padding-block:clamp(64px,8vw,110px) clamp(48px,6vw,80px)}
+.show h2{text-align:center;font-size:clamp(44px,6.4vw,96px)}
+.show .sub{text-align:center;color:rgba(255,255,255,.6);margin:12px auto 0;max-width:520px}
+.sf{margin:34px auto 4px;display:grid;justify-items:center;gap:16px;max-width:100%}
+@keyframes sfIn{from{opacity:0;transform:translateY(8px)}}
+/* ===== pill dropdowns (shared) ===== */
+.dds{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.dd-b{height:48px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;backdrop-filter:blur(10px);transition:background .2s,color .2s,border-color .2s,transform .2s;min-width:0}
+.dd-b:hover{background:rgba(255,255,255,.12)}
+.dd-b:active{transform:scale(.97)}
+.dd-b .ic{width:16px;height:16px;color:var(--red);flex:none}
+.dd-b .txt{unicode-bidi:isolate;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dd-b .cv{width:8px;height:8px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.55;transition:transform .25s;margin-inline-start:2px}
+.dd-b[aria-expanded="true"] .cv{transform:translateY(2px) rotate(-135deg)}
+.dd-b.set{background:#fff;color:#111;border-color:#fff}
+.dds.lt .dd-b{background:#fff;color:var(--ink);border-color:var(--line);backdrop-filter:none}
+.dds.lt .dd-b:hover{border-color:var(--ink)}
+.dds.lt .dd-b.set{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dd-pop{position:fixed;z-index:80;top:0;left:0;min-width:240px;max-height:min(420px,60vh);overflow:auto;overscroll-behavior:contain;background:#161618;color:#fff;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.65);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top;pointer-events:none;transition:opacity .18s,transform .18s}
+.dd-pop.open{opacity:1;transform:none;pointer-events:auto}
+.dd-h{display:none}
+.dd-o{width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;font-size:14px;font-weight:600;text-align:start;color:#fff;transition:background .15s}
+.dd-o:hover{background:rgba(255,255,255,.07)}
+.dd-o .rd{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.28);flex:none;display:grid;place-items:center}
+.dd-o.on .rd{border-color:var(--red)}
+.dd-o.on .rd::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.dd-o .lb{flex:1;display:flex;align-items:center;gap:9px;unicode-bidi:isolate}
+.dd-o .lb svg{width:16px;height:16px;color:var(--red)}
+.dd-o i{font-style:normal;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.45)}
+.dd-o:disabled{opacity:.3;cursor:not-allowed}
+.dd-scrim{position:fixed;inset:0;z-index:79;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+@media (max-width:640px){
+  .dds{flex-wrap:nowrap;width:100%;gap:8px}
+  .dd-b{flex:1 1 0;justify-content:center;padding:0 10px;height:46px;font-size:13px;gap:6px}
+  .dd-pop{top:auto!important;left:0!important;right:0;bottom:0;width:auto;min-width:0!important;max-height:72vh;border-radius:24px 24px 0 0;padding:22px 12px calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);opacity:1;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+  .dd-pop.open{transform:none}
+  .dd-pop::before{content:"";position:absolute;top:9px;left:50%;width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.22);transform:translateX(-50%)}
+  .dd-h{display:flex;justify-content:space-between;align-items:center;padding:4px 10px 12px;font-weight:800;font-size:17px}
+  .dd-h button{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center}
+  .dd-h svg{width:14px;height:14px}
+  .dd-o{padding:15px 12px;font-size:15px}
+  .dd-scrim.open{opacity:1;pointer-events:auto}
+}
+.sf-sum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;font-size:13px;color:rgba(255,255,255,.6);min-height:30px}
+.sf-sum b{color:#fff;font-family:"Chivo";font-size:15px}
+.sf-x{height:30px;padding:0 8px 0 12px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12px;transition:background .2s}
+.sf-x:hover{background:rgba(255,255,255,.2)}
+.sf-x svg{width:12px;height:12px;opacity:.7}
+.track{display:flex;gap:clamp(8px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:30px calc(50% - clamp(120px,14vw,170px)) 20px;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.ty{flex:0 0 clamp(240px,28vw,340px);scroll-snap-align:center;text-align:center;cursor:pointer;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .6s;transform:scale(.8);opacity:.55}
+.ty.on{transform:scale(1);opacity:1}
+.ty .ph{position:relative;aspect-ratio:1}
+.ty .ph img{width:100%;height:100%;object-fit:cover;-webkit-mask:radial-gradient(closest-side,#000 60%,transparent 97%);mask:radial-gradient(closest-side,#000 60%,transparent 97%);transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.ty:hover .ph img{transform:translateY(-6px) rotate(-2deg)}
+.ty .bd{position:absolute;bottom:20%;inset-inline-end:16%;width:44px;height:44px;border-radius:50%;background:rgba(20,20,22,.75);border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;color:var(--red);backdrop-filter:blur(8px)}
+.ty .bd svg{width:22px;height:22px}
+.ty h4{font-family:"Chivo";font-weight:700;font-size:18px;display:inline-flex;align-items:center;gap:8px;direction:ltr;margin-top:-6px}
+.ty h4 svg{width:14px;height:14px;opacity:.7}
+.ty .tags{display:flex;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+.ty .tags span{height:28px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:12px;font-weight:600;display:inline-flex;align-items:center;direction:ltr}
+.ty .tags span.p{background:var(--red)}
+.show-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:22px}
+.arrow{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;transition:background .2s}
+.arrow:hover{background:rgba(255,255,255,.12)}
+.arrow svg{width:18px;height:18px}
+.dots{display:flex;gap:6px;align-items:center;padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+.dots button{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.45);transition:width .35s,background .35s}
+.dots button.on{width:26px;background:#fff}
+.show-cta{display:flex;justify-content:center;margin-top:26px}
+@media (max-width:640px){.track{padding-inline:calc(50% - 130px)}.ty{flex-basis:260px}}
+
+/* ===== brands strip ===== */
+.brands{padding-block:clamp(40px,5vw,64px) 0}
+.brands-row{display:flex;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.brands-track{display:flex;gap:clamp(36px,5vw,72px);align-items:center;animation:tick 30s linear infinite;padding-inline-end:clamp(36px,5vw,72px);flex:none}
+html[dir="rtl"] .brands-track{animation-name:tick-rtl}
+.bw{font-weight:900;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.01em;color:#B9B6AF;white-space:nowrap;transition:color .3s;direction:ltr}
+.bw:hover{color:var(--ink)}
+.bw.michelin{font-family:"Archivo";font-stretch:110%;font-style:italic}
+.bw.bridgestone{font-family:"Archivo";font-stretch:100%;letter-spacing:.02em}
+.bw.pirelli{font-family:"Archivo";font-stretch:62%;font-size:clamp(28px,3vw,38px)}
+.bw.marshal{font-family:"Archivo";font-stretch:125%}
+.bw.petlas{font-family:"Geist";font-weight:600;text-transform:lowercase;font-size:clamp(26px,2.8vw,34px)}
+.bw.acdelco{font-family:"Chivo";font-style:italic}
+.bw.chloride{font-family:"Chivo";font-weight:800}
+.bw.starmaxx{font-family:"Archivo";font-stretch:125%;font-style:italic}
+
+/* ===== sections ===== */
+.sec{padding-block:clamp(64px,9vw,120px)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(26px,4vw,44px);flex-wrap:wrap}
+.sec-head h2{font-size:clamp(40px,6vw,86px)}
+.sec-head p{max-width:400px;color:var(--ink-2)}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:var(--red)}
+.eyebrow::before{content:"";width:22px;height:8px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--red) 0 4px,transparent 4px 7px)}
+
+/* shop */
+.shop-bar{display:grid;gap:16px;margin-bottom:26px}
+.sb-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.tabs{display:inline-flex;gap:6px;background:var(--paper-2);border-radius:20px;padding:6px}
+.tab{height:56px;padding:0 18px 0 8px;border-radius:15px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:12px;transition:background .25s,color .25s,box-shadow .25s;color:var(--ink-2)}
+.tab .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#fff;color:var(--ink);transition:background .25s,color .25s}
+.tab .ic svg{width:22px;height:22px}
+.tab .n{font-size:11px;font-weight:700;min-width:24px;height:22px;padding:0 7px;border-radius:11px;display:grid;place-items:center;background:rgba(11,11,12,.08)}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;box-shadow:0 14px 30px -16px rgba(0,0,0,.6)}
+.tab[aria-selected="true"] .ic{background:var(--red);color:#fff}
+.tab[aria-selected="true"] .n{background:rgba(255,255,255,.15)}
+.sb-sum{font-size:13px;color:var(--mute)}
+.sb-sum b{color:var(--ink);font-family:"Chivo";font-size:15px}
+@media (max-width:640px){
+  .tabs{display:flex;width:100%}.tab{flex:1;height:52px;padding:0 10px 0 6px;gap:8px;font-size:14px}.tab .ic{width:38px;height:38px}
+}
+.active-filter{display:none;align-items:center;gap:10px;background:var(--red-soft);color:var(--red-2);border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:600;margin-bottom:18px}
+.active-filter.on{display:flex}
+.active-filter button{margin-inline-start:auto;text-decoration:underline;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(12px,1.6vw,20px)}
+.card{position:relative;background:var(--card);border-radius:20px;padding:14px;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,border-color .35s}
+.card:hover{transform:translateY(-4px);box-shadow:0 26px 50px -28px rgba(0,0,0,.35);border-color:transparent}
+.card .media{position:relative;aspect-ratio:50/43;border-radius:14px;background:#1c1c1e;display:grid;place-items:center;overflow:hidden;cursor:zoom-in}
+.pimg{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.pimg.mir{transform:scaleX(-1)}
+.card:hover .pimg{transform:scale(1.07)}
+.card:hover .pimg.mir{transform:scaleX(-1) scale(1.07)}
+.card .media svg{width:76%;height:auto;transition:transform .8s cubic-bezier(.22,1,.36,1);filter:drop-shadow(0 18px 18px rgba(0,0,0,.25))}
+.card:hover .media svg.tire{transform:rotate(-40deg) scale(1.04)}
+html[dir="rtl"] .card:hover .media svg.tire{transform:rotate(40deg) scale(1.04)}
+.card:hover .media svg.batt{transform:translateY(-4px) scale(1.04)}
+.flags{position:absolute;top:10px;inset-inline-start:10px;display:flex;gap:6px;flex-wrap:wrap}
+.flag{height:24px;padding:0 9px;border-radius:7px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;background:var(--ink);color:#fff}
+.flag.sale{background:var(--red)}
+.flag.lim{background:#FFB020;color:#3A2600}
+.card .brand{margin-top:14px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);direction:ltr;text-align:start}
+.card h4{font-family:"Chivo",var(--body);font-weight:700;font-size:17px;line-height:1.25;margin-top:2px;direction:ltr;text-align:start}
+html[dir="rtl"] .card .brand,html[dir="rtl"] .card h4{text-align:right}
+.specs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
+.spec{font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:7px;background:var(--paper);color:var(--ink-2);display:inline-flex;gap:5px;align-items:center}
+.spec svg{width:13px;height:13px;opacity:.7}
+.spec.size{direction:ltr;background:var(--ink);color:#fff}
+.buy{margin-top:auto;display:flex;align-items:end;justify-content:space-between;gap:10px}
+.price b{display:block;font-family:"Archivo";font-stretch:110%;font-weight:800;font-size:22px;line-height:1;direction:ltr;text-align:start}
+html[dir="rtl"] .price b{text-align:right}
+.price b small{font-size:12px;font-weight:700;margin-inline-start:3px}
+.price s{font-size:12.5px;color:var(--mute);direction:ltr;display:inline-block}
+.price .per{font-size:11px;color:var(--mute)}
+.add{width:48px;height:48px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none;transition:background .2s,transform .2s}
+.add:hover{background:var(--red)}
+.add:active{transform:scale(.92)}
+.add svg{width:20px;height:20px}
+.add.done{background:var(--ok)}
+.ask{height:44px;padding:0 16px;border-radius:12px;background:#25D366;color:#06301A;font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:8px;width:100%;justify-content:center}
+.ask svg{width:17px;height:17px}
+.install{font-size:11.5px;font-weight:600;color:var(--ok);display:flex;align-items:center;gap:5px;margin-top:4px}
+.install svg{width:13px;height:13px}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--mute)}
+
+/* offer banner */
+.offer{position:relative;border-radius:28px;overflow:hidden;background:var(--ink);color:#fff;display:grid;grid-template-columns:1.1fr .9fr;min-height:420px;isolation:isolate}
+.offer::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  repeating-linear-gradient(105deg,transparent 0 22px,rgba(255,255,255,.035) 22px 24px),
+  radial-gradient(70% 90% at 85% 50%,rgba(227,20,27,.55),transparent 60%)}
+html[dir="rtl"] .offer::before{transform:scaleX(-1)}
+.offer-copy{padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center}
+.offer-copy h2{font-size:clamp(34px,8.4vw,80px)}
+.offer-copy p{color:rgba(255,255,255,.72);max-width:440px;margin:18px 0 26px}
+.count{display:flex;gap:10px;margin-bottom:28px;direction:ltr;justify-content:flex-start}
+html[dir="rtl"] .count{justify-content:flex-end}
+.count div{background:rgba(255,255,255,.08);border:1px solid var(--line-d);border-radius:14px;width:74px;flex:0 1 74px;min-width:0;padding:10px 0;text-align:center}
+.count b{display:block;font-family:"Archivo";font-stretch:120%;font-weight:900;font-size:28px;line-height:1}
+.count span{font-size:10.5px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.08em}
+.offer-art{position:relative;display:grid;place-items:center;padding:20px}
+.offer-art .t{width:min(86%,440px)}
+.offer-art img{width:100%;-webkit-mask:radial-gradient(closest-side,#000 70%,transparent 100%);mask:radial-gradient(closest-side,#000 70%,transparent 100%)}
+.offer-art .b{position:absolute;width:min(46%,240px);bottom:4%;inset-inline-start:2%}
+.stamp{position:absolute;top:10%;inset-inline-end:8%;width:118px;height:118px;border-radius:50%;background:var(--red);display:grid;place-items:center;text-align:center;font-weight:900;line-height:1;transform:rotate(-12deg);box-shadow:0 0 0 6px rgba(227,20,27,.25)}
+.stamp b{font-family:"Archivo";font-stretch:120%;font-size:34px;display:block}
+.stamp span{font-size:12px;font-weight:700}
+@media (max-width:860px){.offer{grid-template-columns:minmax(0,1fr)}.count{gap:6px}.offer-art{min-height:320px;order:-1}}
+
+/* services */
+.dark{background:var(--ink);color:#fff}
+.dark .sec-head p{color:rgba(255,255,255,.65)}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.svc{position:relative;border-radius:22px;padding:24px;background:var(--char);border:1px solid var(--line-d);min-height:280px;display:flex;flex-direction:column;overflow:hidden;transition:background .35s,transform .35s}
+.svc:hover{background:var(--char-2);transform:translateY(-4px)}
+.svc .num{font-family:"Archivo";font-stretch:125%;font-weight:900;font-size:13px;color:var(--red)}
+.svc .ic{width:58px;height:58px;border-radius:16px;background:rgba(227,20,27,.12);color:var(--red);display:grid;place-items:center;margin:18px 0 auto}
+.svc .ic svg{width:30px;height:30px}
+.svc h3{font-family:var(--display);font-size:22px;font-weight:800;line-height:1.15;margin-top:28px}
+.svc p{font-size:14px;color:rgba(255,255,255,.62);margin-top:8px}
+.svc::after{content:"";position:absolute;inset-inline-end:-40px;bottom:-40px;width:140px;height:140px;border-radius:50%;border:14px dashed rgba(255,255,255,.04);transition:transform 1.2s}
+.svc:hover::after{transform:rotate(90deg)}
+.svc.wide{grid-column:1/-1;min-height:220px;background:linear-gradient(135deg,var(--red),var(--red-2));border:0}
+.svc.wide p{color:rgba(255,255,255,.85)}
+.svc.wide .num{color:#fff}
+.svc.wide .ic{background:rgba(255,255,255,.18);color:#fff}
+@media (max-width:1000px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.svc-grid{grid-template-columns:1fr}.svc.wide{grid-column:auto}.svc{min-height:230px}}
+
+/* why (from his "اختار اللي يعيش معاك" post) */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
+.why-art{position:relative;aspect-ratio:1;background:#141416;box-shadow:inset 0 -6px 0 var(--red);border-radius:28px;overflow:hidden;display:grid;place-items:center}
+.why-art::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 55%,#4a4a4e 0%,#1c1c1e 70%)}
+.why-art .pair{position:relative;display:flex;gap:0;width:92%;margin-top:4%}
+.why-art .pair img{flex:1;min-width:0;-webkit-mask:radial-gradient(closest-side,#000 72%,transparent 100%);mask:radial-gradient(closest-side,#000 72%,transparent 100%)}
+.why-art .lbl{position:absolute;font-weight:800;font-size:14px;color:var(--ink);background:#fff;border-radius:10px;padding:6px 10px;box-shadow:0 10px 20px -8px rgba(0,0,0,.3)}
+.why-art .l1{top:12%;inset-inline-start:8%}.why-art .l2{top:12%;inset-inline-end:8%}.why-art .l3{bottom:9%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff}
+.why h2{font-size:clamp(40px,5.4vw,76px)}
+.why-list{margin-top:30px;display:grid;gap:4px}
+.why-item{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.why-item i{width:52px;height:52px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center}
+.why-item i svg{width:24px;height:24px}
+.why-item h4{font-family:var(--display);font-weight:800;font-size:19px}
+.why-item p{color:var(--ink-2);font-size:14.5px}
+@media (max-width:860px){.why{grid-template-columns:1fr}}
+
+/* tire size explainer */
+.decode{background:var(--paper-2);border-radius:28px;padding:clamp(24px,5vw,60px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:center}
+.decode h2{font-size:clamp(34px,4.4vw,60px)}
+.decode .sub{color:var(--ink-2);margin-top:14px;max-width:440px}
+.code{display:flex;justify-content:center;gap:2px;font-family:"Archivo";font-stretch:110%;font-weight:900;font-size:clamp(38px,5.2vw,80px);line-height:1;direction:ltr;flex-wrap:nowrap;white-space:nowrap;background:var(--ink);color:#fff;border-radius:22px;padding:34px 20px;position:relative;overflow:hidden}
+.code::before{content:"";position:absolute;inset:auto 0 0 0;height:16px;background:repeating-linear-gradient(90deg,#000 0 14px,#1d1d20 14px 18px)}
+.code span{cursor:pointer;padding:0 2px;border-radius:8px;transition:color .25s,background .25s;color:rgba(255,255,255,.45)}
+.code span.on{color:#fff;background:var(--red)}
+.code .sep{cursor:default;color:rgba(255,255,255,.25)}
+.parts{display:grid;gap:8px;margin-top:18px}
+.part{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:center;padding:14px;border-radius:14px;background:#fff;cursor:pointer;border:1.5px solid transparent;transition:border-color .25s,transform .25s;text-align:start}
+.part.on{border-color:var(--red);transform:translateX(4px)}
+html[dir="rtl"] .part.on{transform:translateX(-4px)}
+.part b{font-family:"Archivo";font-stretch:110%;font-weight:900;font-size:22px;color:var(--red);direction:ltr}
+.part h5{font-weight:700;font-size:15px}
+.part p{font-size:13px;color:var(--mute)}
+@media (max-width:860px){.decode{grid-template-columns:1fr}}
+
+/* tips */
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tip{border-radius:22px;padding:24px;background:#fff;border:1px solid var(--line)}
+.tip .mono{color:var(--red)}
+.tip h4{font-family:var(--display);font-weight:800;font-size:20px;line-height:1.2;margin:10px 0 8px}
+.tip p{color:var(--ink-2);font-size:14px}
+@media (max-width:860px){.tips{grid-template-columns:1fr}}
+
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rev{background:var(--char);border:1px solid var(--line-d);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.stars{color:#FFB020;letter-spacing:2px;font-size:16px}
+.rev p{font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.88)}
+.rev .who{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(255,255,255,.6)}
+.rev .who b{color:#fff;display:block;font-size:14px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-weight:800;color:#fff}
+@media (max-width:860px){.reviews{grid-template-columns:1fr}}
+
+/* visit / contact */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.visit-card{border-radius:28px;padding:clamp(24px,4vw,44px);background:var(--ink);color:#fff;display:flex;flex-direction:column;gap:22px;position:relative;overflow:hidden}
+.visit-card h2{font-size:clamp(36px,4.6vw,64px)}
+.contact-rows{display:grid;gap:10px}
+.crow{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line-d);transition:background .2s}
+.crow:hover{background:rgba(255,255,255,.12)}
+.crow i{width:44px;height:44px;border-radius:12px;background:var(--red);display:grid;place-items:center;flex:none}
+.crow i svg{width:20px;height:20px}
+.crow small{display:block;font-size:12px;color:rgba(255,255,255,.55)}
+.crow b{font-size:16px}
+.crow .ltr{direction:ltr;display:inline-block}
+.form-card{border-radius:28px;padding:clamp(24px,4vw,44px);background:#fff;border:1px solid var(--line)}
+.form-card h3{font-family:var(--display);font-size:clamp(26px,3vw,36px);font-weight:900;line-height:1.1}
+.form-card p.s{color:var(--ink-2);margin:8px 0 22px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fgrid .full{grid-column:1/-1}
+.inp{width:100%;height:54px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);padding:0 16px;font-size:15px;transition:border-color .2s}
+textarea.inp{height:110px;padding:14px 16px;resize:vertical}
+.inp:focus{outline:none;border-color:var(--red)}
+.form-card .btn{width:100%;margin-top:12px}
+.note{font-size:12px;color:var(--mute);margin-top:10px;text-align:center}
+@media (max-width:860px){.visit{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--ink);color:rgba(255,255,255,.7);padding-block:56px 28px;margin-top:clamp(64px,9vw,120px)}
+.f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;padding-bottom:40px;border-bottom:1px solid var(--line-d)}
+.f-top h5{color:#fff;font-size:13px;font-weight:700;margin-bottom:12px}
+.f-top a{display:block;padding:4px 0;font-size:14px;transition:color .2s}
+.f-top a:hover{color:#fff}
+.f-top .about{max-width:320px;font-size:14px;margin-top:14px}
+.socials{display:flex;gap:8px;margin-top:18px}
+.socials a{width:40px;height:40px;border-radius:12px;border:1px solid var(--line-d);display:grid;place-items:center;padding:0}
+.socials a:hover{background:var(--red);border-color:var(--red)}
+.socials svg{width:18px;height:18px}
+.f-big{font-family:"Archivo";font-stretch:125%;font-weight:900;font-size:clamp(64px,17vw,260px);line-height:.8;color:#fff;letter-spacing:-.04em;margin-top:40px;direction:ltr;text-align:center;opacity:.06;user-select:none}
+.f-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;font-size:12.5px}
+.credit{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:600}
+.credit i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+@media (max-width:860px){.f-top{grid-template-columns:1fr 1fr}.f-top>div:first-child{grid-column:1/-1}}
+
+/* cart drawer */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.scrim.on{opacity:1;visibility:visible;transition:opacity .35s}
+.cart{position:fixed;top:0;bottom:0;inset-inline-end:0;z-index:71;width:min(440px,100%);background:var(--paper);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+html[dir="rtl"] .cart{transform:translateX(-100%)}
+.cart.on{transform:none!important}
+.cart-h{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.cart-h h3{font-family:var(--display);font-weight:900;font-size:24px}
+.cart-body{flex:1;overflow:auto;padding:12px 22px}
+.line{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.line .th{width:72px;height:72px;border-radius:12px;background:#1c1c1e;overflow:hidden}
+.line .th svg{width:80%}
+.line h5{font-size:14px;font-weight:700;direction:ltr;text-align:start;line-height:1.3}
+html[dir="rtl"] .line h5{text-align:right}
+.line .meta{font-size:12px;color:var(--mute)}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;margin-top:6px;height:32px}
+.qty button{width:30px;height:30px;font-weight:700;font-size:16px}
+.qty span{min-width:22px;text-align:center;font-weight:700;font-size:13px}
+.line .lp{font-weight:800;font-family:"Archivo";font-stretch:110%;direction:ltr;font-size:15px}
+.cart-f{padding:18px 22px 22px;border-top:1px solid var(--line);background:#fff}
+.tot{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.tot b{font-family:"Archivo";font-stretch:110%;font-weight:900;font-size:22px;direction:ltr}
+.cart-f .btn{width:100%;margin-top:12px}
+.cart-empty{text-align:center;padding:60px 10px;color:var(--mute)}
+.cart-empty svg{width:56px;height:56px;margin:0 auto 14px;opacity:.35}
+
+/* quick view */
+.qv{position:fixed;inset:0;z-index:72;display:grid;place-items:center;padding:16px;pointer-events:none}
+.qv-card{pointer-events:auto;width:min(880px,100%);max-height:calc(100svh - 32px);overflow:auto;background:#fff;border-radius:26px;display:grid;grid-template-columns:1fr 1fr;opacity:0;transform:translateY(20px) scale(.98);transition:opacity .3s,transform .4s cubic-bezier(.22,1,.36,1);visibility:hidden}
+.qv.on .qv-card{opacity:1;transform:none;visibility:visible}
+.qv-media{background:#1c1c1e;display:grid;place-items:center;min-height:320px;position:relative;overflow:hidden}
+.qv-media .pimg{position:absolute;inset:0}
+.qv-info{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:14px;position:relative}
+.qv-info .x{position:absolute;top:14px;inset-inline-end:14px;width:40px;height:40px;border-radius:50%;background:var(--paper);display:grid;place-items:center}
+.qv-info h3{font-family:"Chivo";font-weight:800;font-size:28px;line-height:1.1;direction:ltr;text-align:start;padding-inline-end:40px}
+html[dir="rtl"] .qv-info h3{text-align:right}
+.qv-info .desc{color:var(--ink-2);font-size:14.5px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kv div{background:var(--paper);border-radius:12px;padding:10px 12px}
+.kv small{display:block;font-size:11px;color:var(--mute);font-weight:600}
+.kv b{font-size:15px}
+.qv-buy{display:flex;gap:10px;align-items:center;margin-top:auto;flex-wrap:wrap}
+.qv-buy .btn{flex:1}
+.set{display:flex;gap:6px}
+.set button{height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);font-weight:700;font-size:13px}
+.set button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+@media (max-width:760px){.qv-card{grid-template-columns:1fr}.qv-media{min-height:240px}}
+
+/* toast */
+.toast{position:fixed;bottom:24px;left:50%;z-index:80;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px;transition:all .4s cubic-bezier(.22,1,.36,1);pointer-events:none;white-space:nowrap}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.toast i{width:22px;height:22px;border-radius:50%;background:var(--ok);display:grid;place-items:center}
+.toast i svg{width:13px;height:13px}
+
+/* floating WA */
+.fab{position:fixed;bottom:20px;inset-inline-end:20px;z-index:50;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(37,211,102,.8);transition:transform .25s}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:30px;height:30px}
+
+/* demo switch */
+.demo{position:fixed;bottom:20px;inset-inline-start:20px;z-index:50;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;display:flex;align-items:center;gap:4px;box-shadow:0 14px 30px -14px rgba(0,0,0,.35);font-size:12px;font-weight:700}
+.demo span{padding:0 8px;color:var(--mute)}
+.demo button{height:32px;padding:0 12px;border-radius:999px}
+.demo button[aria-pressed="true"]{background:var(--ink);color:#fff}
+@media (max-width:560px){.demo span{display:none}}
+.demo{transition:opacity .3s,transform .3s}
+@media (max-width:900px){.demo.away{opacity:0;transform:translateY(20px);pointer-events:none}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== SVG sprite ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-wheel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/></symbol>
+  <symbol id="i-balance" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0zM8 21h8"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M7 7V5h3v2M14 7V5h3v2M7 13h3M15.5 11.5v3M14 13h3"/></symbol>
+  <symbol id="i-air" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15M5 19l7-7"/></symbol>
+  <symbol id="i-mount" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m2 19 7-11 4 6 3-4 6 9z"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2A21 21 0 0 0 14.6 2C12.2 2 10.6 3.4 10.6 6v2H8v3.3h2.6V22H14V11.3h2.7l.4-3.3z"/></symbol>
+</svg>
+
+<div class="topbar" aria-hidden="true"><div class="ticker" id="ticker"></div></div>
+
+<header id="hdr">
+  <div class="wrap hdr">
+    <a href="#top" class="logo" aria-label="FixPlus">
+      <svg viewBox="0 0 210 64" role="img" aria-label="FixPlus Tires & Services">
+        <!-- tread marks, as on his logo -->
+        <g fill="#fff">
+          <path d="M8 18c10-12 30-16 46-10l-3 5c-13-4-29-1-38 8z"/>
+          <g transform="translate(0 0)">
+            <rect x="14" y="10" width="5" height="3" rx="1" transform="rotate(-38 16 11)"/>
+            <rect x="22" y="6" width="5" height="3" rx="1" transform="rotate(-25 24 7)"/>
+            <rect x="31" y="4" width="5" height="3" rx="1" transform="rotate(-10 33 5)"/>
+            <rect x="40" y="4" width="5" height="3" rx="1" transform="rotate(5 42 5)"/>
+          </g>
+          <path d="M8 46c10 12 30 16 46 10l-3-5c-13 4-29 1-38-8z"/>
+          <g>
+            <rect x="14" y="51" width="5" height="3" rx="1" transform="rotate(38 16 52)"/>
+            <rect x="22" y="55" width="5" height="3" rx="1" transform="rotate(25 24 56)"/>
+            <rect x="31" y="57" width="5" height="3" rx="1" transform="rotate(10 33 58)"/>
+            <rect x="40" y="57" width="5" height="3" rx="1" transform="rotate(-5 42 58)"/>
+          </g>
+        </g>
+        <text x="62" y="38" font-family="Archivo" font-weight="900" font-size="30" font-stretch="112%" fill="#E3141B" letter-spacing="-.5">FIXPLUS</text>
+        <text x="63" y="52" font-family="Geist" font-weight="600" font-size="8.6" fill="#fff" letter-spacing="2.4">TIRES &amp; SERVICES</text>
+        <text x="205" y="11" font-family="Cairo" font-weight="700" font-size="9" fill="#fff" text-anchor="end">إطارات وخدمات</text>
+      </svg>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#shop" data-tab="tire" data-t="nav_tires"></a>
+      <a href="#shop" data-t="nav_batt" data-tab="battery"></a>
+      <a href="#offers" data-t="nav_offers"></a>
+      <a href="#services" data-t="nav_services"></a>
+      <a href="#visit" data-t="nav_contact"></a>
+    </nav>
+    <div class="tools">
+      <button class="lang" id="langBtn" aria-label="Switch language">EN</button>
+      <button class="icon-btn" id="cartBtn" aria-label="Cart"><svg><use href="#i-cart"/></svg><span class="badge" id="badge">0</span></button>
+      <button class="icon-btn burger" id="burger" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<nav class="drawer-nav" id="drawerNav" aria-label="Mobile">
+  <button class="icon-btn close" id="navClose" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+  <a href="#shop" data-tab="tire" data-t="nav_tires"></a>
+  <a href="#shop" data-t="nav_batt" data-tab="battery"></a>
+  <a href="#offers" data-t="nav_offers"></a>
+  <a href="#services" data-t="nav_services"></a>
+  <a href="#visit" data-t="nav_contact"></a>
+</nav>
+
+<main id="top">
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-media" id="heroMedia">
+      <!-- To use a video later: drop it in img/ and set HERO_VIDEO in the script config. -->
+      <img class="slide on" src="img/hero-workshop.jpg" alt="" fetchpriority="high">
+      <img class="slide" src="img/hero-battery.jpg" alt="">
+    </div>
+    <div class="hero-shade"></div>
+    <div class="hero-grain"></div>
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <span class="pill"><span class="dot"></span><span data-t="hero_pill"></span></span>
+        <h1 class="display" data-t-html="hero_h1"></h1>
+        <p class="lede" data-t="hero_lede"></p>
+        <div class="ctas">
+          <a href="#tyres" class="btn btn-red"><span data-t="hero_cta"></span><svg class="flip"><use href="#i-arrow"/></svg></a>
+          <a href="#" class="btn btn-glass js-wa"><svg><use href="#i-wa"/></svg><span data-t="hero_cta2"></span></a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="feat" data-qv="t3" role="button" tabindex="0">
+          <img src="img/tyre-touring.jpg" alt="">
+          <div><small data-t="feat_eye"></small><b>Marshal MH12</b><span class="pr" id="featPrice">3,514 EGP</span></div>
+          <span class="go"><svg class="flip"><use href="#i-arrow"/></svg></span>
+        </div>
+        <div class="stats">
+          <div><b data-count="12">0</b><span data-t="st_warranty"></span></div>
+          <div><b>6+</b><span data-t="st_brands"></span></div>
+          <div><b>30′</b><span data-t="st_fit"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-nav">
+      <div class="wrap">
+        <button class="hn on" data-slide="0"><i></i><em>01</em><span data-t="cap1"></span></button>
+        <button class="hn" data-slide="1"><i></i><em>02</em><span data-t="cap2"></span></button>
+        <a href="#tyres" class="scroll-cue"><span></span><b data-t="scroll"></b></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TYRE SHOWCASE ===== -->
+  <section class="show" id="tyres">
+    <div class="wrap">
+      <h2 class="display rv" data-t="show_h"></h2>
+      <p class="sub rv" data-t="show_p"></p>
+      <div class="sf rv"><div class="dds" id="sfDD"></div><div class="sf-sum" id="sfSum" aria-live="polite"></div></div>
+    </div>
+    <div class="track" id="track"></div>
+    <div class="show-nav">
+      <button class="arrow" id="prev" aria-label="Previous"><svg class="flip" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
+      <div class="dots" id="dots"></div>
+      <button class="arrow" id="next" aria-label="Next"><svg class="flip"><use href="#i-arrow"/></svg></button>
+    </div>
+    <div class="show-cta"><a href="#shop" class="btn btn-glass" data-tab="tire"><span id="shopAll"></span><svg class="flip"><use href="#i-arrow"/></svg></a></div>
+  </section>
+
+  <!-- brands -->
+  <section class="brands" aria-label="Brands">
+    <div class="brands-row"><div class="brands-track" id="brandsA"></div><div class="brands-track" id="brandsB" aria-hidden="true"></div></div>
+  </section>
+
+  <!-- ===== SHOP ===== -->
+  <section class="sec wrap" id="shop">
+    <div class="sec-head rv">
+      <div><span class="eyebrow mono" data-t="shop_eye"></span><h2 class="display" data-t-html="shop_h"></h2></div>
+      <p data-t="shop_p"></p>
+    </div>
+    <div class="shop-bar rv">
+      <div class="sb-top">
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" aria-selected="true" data-cat="tire"><span class="ic"><svg><use href="#i-wheel"/></svg></span><span data-t="tab_t"></span><span class="n" id="nT"></span></button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="battery"><span class="ic"><svg><use href="#i-battery"/></svg></span><span data-t="tab_b"></span><span class="n" id="nB"></span></button>
+        </div>
+        <div class="dds lt" id="shDD"></div>
+      </div>
+      <div class="sb-sum" id="sbSum"></div>
+    </div>
+    <div class="active-filter" id="activeFilter"><svg width="16" height="16"><use href="#i-wheel"/></svg><span id="afText"></span><button id="afClear" data-t="clear"></button></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- ===== OFFER ===== -->
+  <section class="wrap" id="offers">
+    <div class="offer rv">
+      <div class="offer-copy">
+        <span class="eyebrow mono" data-t="off_eye"></span>
+        <h2 class="display" data-t-html="off_h"></h2>
+        <p data-t="off_p"></p>
+        <div class="count" id="count">
+          <div><b id="cd">0</b><span data-t="d"></span></div>
+          <div><b id="ch">0</b><span data-t="h"></span></div>
+          <div><b id="cm">0</b><span data-t="m"></span></div>
+          <div><b id="cs">0</b><span data-t="s"></span></div>
+        </div>
+        <div><a href="#shop" class="btn btn-red" data-tab="tire"><span data-t="off_cta"></span><svg class="flip"><use href="#i-arrow"/></svg></a></div>
+      </div>
+      <div class="offer-art" aria-hidden="true">
+        <div class="t" id="offerTire"></div>
+        <div class="b" id="offerBatt"></div>
+        <div class="stamp"><div><b>-19%</b><span data-t="upto"></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="sec dark" id="services" style="margin-top:clamp(64px,9vw,120px)">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><span class="eyebrow mono" data-t="svc_eye"></span><h2 class="display" data-t-html="svc_h"></h2></div>
+        <p data-t="svc_p"></p>
+      </div>
+      <div class="svc-grid" id="svcGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== WHY ===== -->
+  <section class="sec wrap">
+    <div class="why">
+      <div class="why-art rv" aria-hidden="true">
+        <div class="pair" id="whyPair"></div>
+        <span class="lbl l1" data-t="why_l1"></span>
+        <span class="lbl l2" data-t="why_l2"></span>
+        <span class="lbl l3" data-t="why_l3"></span>
+      </div>
+      <div class="rv">
+        <span class="eyebrow mono" data-t="why_eye"></span>
+        <h2 class="display" data-t-html="why_h"></h2>
+        <div class="why-list" id="whyList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DECODE ===== -->
+  <section class="wrap">
+    <div class="decode rv">
+      <div>
+        <span class="eyebrow mono" data-t="dec_eye"></span>
+        <h2 class="display" data-t-html="dec_h"></h2>
+        <p class="sub" data-t="dec_p"></p>
+        <div class="parts" id="parts"></div>
+      </div>
+      <div class="code" id="code">
+        <span data-k="0">205</span><span class="sep">/</span><span data-k="1">60</span><span data-k="2">R</span><span data-k="3">16</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TIPS ===== -->
+  <section class="sec wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow mono" data-t="tip_eye"></span><h2 class="display" data-t-html="tip_h"></h2></div>
+    </div>
+    <div class="tips" id="tips"></div>
+  </section>
+
+  <!-- ===== REVIEWS ===== -->
+  <section class="sec dark">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><span class="eyebrow mono" data-t="rev_eye"></span><h2 class="display" data-t-html="rev_h"></h2></div>
+        <p data-t="rev_p"></p>
+      </div>
+      <div class="reviews" id="reviews"></div>
+    </div>
+  </section>
+
+  <!-- ===== VISIT ===== -->
+  <section class="sec wrap" id="visit">
+    <div class="visit">
+      <div class="visit-card rv">
+        <span class="eyebrow mono" data-t="vis_eye"></span>
+        <h2 class="display" data-t-html="vis_h"></h2>
+        <div class="contact-rows">
+          <a class="crow" href="https://maps.app.goo.gl/CpK68bivprSm11Uc8" target="_blank" rel="noopener"><i><svg><use href="#i-pin"/></svg></i><div><small data-t="c_loc"></small><b data-t="c_loc_v"></b></div></a>
+          <a class="crow" href="tel:+201276172120"><i><svg><use href="#i-phone"/></svg></i><div><small data-t="c_call"></small><b class="ltr">0127 617 2120</b></div></a>
+          <a class="crow js-wa" href="#"><i style="background:#25D366"><svg><use href="#i-wa"/></svg></i><div><small data-t="c_wa"></small><b data-t="c_wa_v"></b></div></a>
+          <a class="crow" href="https://www.instagram.com/fixplus.eg/" target="_blank" rel="noopener"><i><svg><use href="#i-ig"/></svg></i><div><small>Instagram</small><b class="ltr">@fixplus.eg</b></div></a>
+        </div>
+      </div>
+      <form class="form-card rv" id="contactForm">
+        <h3 data-t="form_h"></h3>
+        <p class="s" data-t="form_s"></p>
+        <div class="fgrid">
+          <input class="inp" name="name" required data-ph="ph_name">
+          <input class="inp" name="phone" type="tel" required data-ph="ph_phone" dir="ltr">
+          <input class="inp" name="car" data-ph="ph_car">
+          <input class="inp" name="size" data-ph="ph_size" dir="ltr">
+          <textarea class="inp full" name="msg" data-ph="ph_msg"></textarea>
+        </div>
+        <button class="btn btn-wa" type="submit"><svg><use href="#i-wa"/></svg><span data-t="form_btn"></span></button>
+        <p class="note" data-t="form_note"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <a href="#top" class="logo" aria-label="FixPlus" id="fLogo"></a>
+        <p class="about" data-t="f_about"></p>
+        <div class="socials">
+          <a href="https://www.instagram.com/fixplus.eg/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+          <a href="#" class="js-wa" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+          <a href="tel:+201276172120" aria-label="Call"><svg><use href="#i-phone"/></svg></a>
+        </div>
+      </div>
+      <div><h5 data-t="f_shop"></h5><a href="#shop" data-tab="tire" data-t="nav_tires"></a><a href="#shop" data-tab="battery" data-t="nav_batt"></a><a href="#offers" data-t="nav_offers"></a></div>
+      <div><h5 data-t="f_svc"></h5><a href="#services" data-t="s1"></a><a href="#services" data-t="s2"></a><a href="#services" data-t="s3"></a></div>
+      <div><h5 data-t="f_help"></h5><a href="#visit" data-t="nav_contact"></a><a href="https://maps.app.goo.gl/CpK68bivprSm11Uc8" target="_blank" rel="noopener" data-t="c_loc"></a><a href="tel:+201276172120" dir="ltr" style="text-align:start">0127 617 2120</a></div>
+    </div>
+    <div class="f-big">FIXPLUS</div>
+    <div class="f-bot">
+      <span>© <span id="yr"></span> FixPlus — <span data-t="rights"></span></span>
+      <span class="credit"><i></i><span data-t="credit"></span></span>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="fab js-wa" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+<div class="dd-scrim" id="ddScrim"></div><div class="dd-pop" id="ddPop" role="listbox"><div class="dd-h"><span id="ddT"></span><button id="ddX" aria-label="Close"><svg><use href="#i-x"/></svg></button></div><div id="ddL"></div></div>
+<div class="demo" role="group" aria-label="Demo mode"><span data-t="demo"></span><button id="mShop" aria-pressed="true" data-t="demo_shop"></button><button id="mContact" aria-pressed="false" data-t="demo_contact"></button></div>
+
+<!-- cart -->
+<div class="scrim" id="scrim"></div>
+<aside class="cart" id="cart" aria-label="Cart">
+  <div class="cart-h"><h3 data-t="cart_h"></h3><button class="icon-btn" id="cartClose" aria-label="Close" style="background:var(--paper-2)"><svg><use href="#i-x"/></svg></button></div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-f" id="cartFoot">
+    <div class="tot"><span data-t="subtotal"></span><b id="subtotal">0</b></div>
+    <div class="tot" style="color:var(--ok)"><span data-t="fitting"></span><span data-t="free"></span></div>
+    <a href="#" class="btn btn-wa" id="checkout"><svg><use href="#i-wa"/></svg><span data-t="checkout"></span></a>
+    <p class="note" data-t="checkout_note"></p>
+  </div>
+</aside>
+
+<!-- quick view -->
+<div class="qv" id="qv" role="dialog" aria-modal="true"><div class="qv-card" id="qvCard"></div></div>
+<div class="toast" id="toast"><i><svg><use href="#i-check"/></svg></i><span id="toastText"></span></div>
+
+<script>
+/* ================= CONFIG ================= */
+const PHONE = "201276172120";          // WhatsApp / call number from his posts
+// Demo switch: prices on (shop) or off (contact-only). Also via URL: ?mode=contact
+const HERO_VIDEO = "";            // e.g. "img/hero.mp4" — when set, the hero plays it instead of the photo slideshow
+let MODE = new URLSearchParams(location.search).get("mode")==="contact" ? "contact" : "shop";
+
+/* ================= PRODUCTS (example catalogue, prices as listed on fitandfix.com, Dec 2026) =================
+   Petlas & ACDelco are FixPlus brands not stocked there — their prices are placeholders. */
+const BRAND = {
+  Michelin:{c:"#1A3A8F",a:"#F5D300"}, Bridgestone:{c:"#111",a:"#E3141B"}, Pirelli:{c:"#111",a:"#F2C200"},
+  Marshal:{c:"#111",a:"#E3141B"}, Petlas:{c:"#0F5BA8",a:"#fff"}, Starmaxx:{c:"#111",a:"#E52421"},
+  Firestone:{c:"#111",a:"#D71920"}, Westlake:{c:"#111",a:"#0067B1"}, Linglong:{c:"#111",a:"#00954A"},
+  ACDelco:{c:"#0A4AA6",a:"#fff"}, Chloride:{c:"#0B0B0C",a:"#E3141B"}
+};
+const P = [
+  {id:"t1",cat:"tire",brand:"Michelin",name:"Primacy 4",size:"185/65R15",price:6142,origin:"Germany",warranty:4,type:"comfort",best:true},
+  {id:"t2",cat:"tire",brand:"Bridgestone",name:"Turanza 5",size:"205/60R16",price:5520,origin:"Poland",warranty:5,type:"comfort"},
+  {id:"t3",cat:"tire",brand:"Marshal",name:"MH12",size:"205/60R16",price:3514,origin:"South Korea",warranty:4,type:"value",best:true},
+  {id:"t4",cat:"tire",brand:"Pirelli",name:"Cinturato P7",size:"225/50R17",price:9065,origin:"Romania",warranty:4,type:"performance"},
+  {id:"t5",cat:"tire",brand:"Bridgestone",name:"Ecopia EP150",size:"185/65R15",price:3940,origin:"Turkey",warranty:5,type:"eco"},
+  {id:"t6",cat:"tire",brand:"Petlas",name:"Imperium PT515",size:"195/60R15",price:2950,origin:"Turkey",warranty:4,type:"value"},
+  {id:"t7",cat:"tire",brand:"Michelin",name:"Primacy 3",size:"225/50R17",price:10950,origin:"Italy",warranty:4,type:"comfort"},
+  {id:"t8",cat:"tire",brand:"Starmaxx",name:"Dynamix Sport",size:"235/40R19",price:6260,origin:"Turkey",warranty:4,type:"performance",limited:true},
+  {id:"t9",cat:"tire",brand:"Firestone",name:"Roadhawk 2",size:"225/55R17",price:5350,origin:"Poland",warranty:5,type:"comfort"},
+  {id:"t10",cat:"tire",brand:"Westlake",name:"RP18",size:"205/60R16",price:2780,origin:"Thailand",warranty:4,type:"value"},
+  {id:"t11",cat:"tire",brand:"Linglong",name:"Green-Max HP010",size:"195/60R15",price:2380,origin:"China",warranty:4,type:"eco"},
+  {id:"t12",cat:"tire",brand:"Michelin",name:"Latitude Sport 3 SUV",size:"235/55R19",price:12400,origin:"Spain",warranty:4,type:"suv"},
+  {id:"b1",cat:"battery",brand:"ACDelco",name:"Sealed Maintenance Free",amp:60,code:"55D23L",price:3200,origin:"Korea",warranty:12,best:true},
+  {id:"b2",cat:"battery",brand:"Chloride",name:"Gold",amp:65,code:"NS70",price:2985,was:3600,origin:"Egypt",warranty:12},
+  {id:"b3",cat:"battery",brand:"Chloride",name:"Extra Power",amp:62,code:"TD70L",price:2150,was:2650,origin:"Egypt",warranty:12},
+  {id:"b4",cat:"battery",brand:"Chloride",name:"Lucas",amp:62,code:"TD70",price:3750,origin:"Egypt",warranty:12},
+  {id:"b5",cat:"battery",brand:"Chloride",name:"Gold",amp:74,code:"DIN74L",price:3800,was:4400,origin:"Egypt",warranty:12,limited:true},
+  {id:"b6",cat:"battery",brand:"Chloride",name:"Gold",amp:45,code:"NS60L",price:2525,was:2950,origin:"Egypt",warranty:12},
+  {id:"b7",cat:"battery",brand:"ACDelco",name:"Sealed Maintenance Free",amp:70,code:"80D26L",price:3900,origin:"Korea",warranty:12}
+];
+
+/* ================= COPY (AR default / EN) ================= */
+const T = {
+ar:{
+  tick:["تركيب مجاني لكل الإطارات","ضمان حقيقي على كل منتج","ميشلان · مارشال · بيتلاس · ACDelco","اتصل: 01276172120","ترصيص وزوايا بأحدث الأجهزة","فحص بطارية مجاني"],
+  nav_tires:"الإطارات",nav_batt:"البطاريات",nav_offers:"العروض",nav_services:"الخدمات",nav_contact:"تواصل معنا",
+  hero_pill:"متاحين النهاردة · ركّب في نفس اليوم",feat_eye:"الأكثر طلبًا",cap1:"تركيب وترصيص الإطارات",cap2:"فحص وتغيير البطاريات",scroll:"اكتشف",
+  show_h:"إطاراتنا",show_p:"اختار الماركة والنوع ومقاس الجنط — وإحنا نركّب.",by_brand:"الماركة",by_type:"النوع",by_rim:"الجنط",all_brands:"كل الماركات",all_types:"كل الأنواع",all_rims:"كل المقاسات",car:"ملاكي",shop_all:"كل المنتجات والأسعار",by_rim2:"مقاس الجنط",sort_by:"ترتيب",sort_pop:"الأكثر طلبًا",sort_lo:"الأقل سعرًا",sort_hi:"الأعلى سعرًا",sb_n:"منتج",sf_n:"إطار",sf_clear:"مسح الكل",shop_all_c:"كل المنتجات",
+  hero_h1:"اختار اللي<br><span class='red'>يعيش</span> معاك",
+  hero_lede:"أجود أنواع الإطارات والبطاريات بأحسن خدمة تأمنك أنت وعربيتك على الطريق. سعر كويس، جودة عالية، وضمان.",
+  hero_cta:"تسوّق الإطارات",hero_cta2:"اطلب على واتساب",
+  st_warranty:"شهر ضمان على البطاريات",st_brands:"ماركات عالمية",st_fit:"متوسط وقت التركيب",
+  tag1:"ضمان لحد ٥ سنين",tag1s:"على الإطارات",tag2:"عروض الشتاء",tag2s:"خصم لحد ١٩٪",
+  find_h:"دوّر بمقاس الكاوتش",find_s:"المقاس مكتوب على جنب الكاوتش",f_w:"العرض",f_r:"الارتفاع",f_d:"الجنط",find_btn:"اعرض المقاسات",any:"الكل",
+  shop_eye:"المتجر",shop_h:"إطارات <span class='red'>و</span>بطاريات",shop_p:"منتجات أصلية من أكبر الماركات، والتركيب علينا. اختار المقاس وإحنا نخلّص الباقي.",
+  tab_t:"إطارات",tab_b:"بطاريات",all:"الكل",clear:"إلغاء",filter_size:"مقاس",no_res:"مفيش المقاس ده دلوقتي — كلّمنا على واتساب ونوفّرهولك.",
+  egp:"ج.م",per_tire:"للكاوتش الواحد",install:"تركيب مجاني",yrs:"سنين ضمان",mos:"شهر ضمان",best:"الأكثر طلبًا",lim:"كمية محدودة",
+  ask:"اسأل عن السعر",added:"اتضاف للسلة",
+  off_eye:"لفترة محدودة",off_h:"عروض <span class='red'>طول</span><br>الشتاء",off_p:"الحق العرض دلوقتي — خصومات على بطاريات Chloride وإطارات Marshal وMichelin، مع تركيب وترصيص مجاني.",off_cta:"شوف العروض",upto:"لحد",
+  d:"يوم",h:"ساعة",m:"دقيقة",s:"ثانية",
+  svc_eye:"الخدمات",svc_h:"مش بس <span class='red'>بنبيع</span>",svc_p:"مركز خدمة كامل لعربيتك — من تغيير الكاوتش لحد فحص البطارية، بأجهزة حديثة وفنيين فاهمين.",
+  s1:"تركيب إطارات",s1p:"فك وتركيب على جنطك بأمان، بدون خدوش.",s2:"ترصيص وزوايا",s2p:"ترصيص كمبيوتر وضبط زوايا لعمر أطول للكاوتش وثبات على الطريق.",
+  s3:"فحص وتغيير بطارية",s3p:"فحص مجاني للبطارية والدينامو، وتغيير في دقايق.",s4:"نفخ نيتروجين",s4p:"ضغط ثابت لمدة أطول واستهلاك بنزين أقل.",
+  s5:"خدمة في مكانك",s5p:"عربيتك عطلانة؟ ابعتلنا لوكيشن على واتساب وإحنا نيجي لك.",
+  why_eye:"ليه FixPlus",why_h:"سعر عادل<br>و<span class='red'>جودة</span> بلا تنازل",why_l1:"الجودة العالية",why_l2:"سعر عادل",why_l3:"بعد سنة",
+  w1:"منتجات أصلية ١٠٠٪",w1p:"وكيل معتمد لماركات عالمية — كل كاوتش بتاريخ إنتاج حديث.",w2:"تخزين صح",w2p:"التخزين الغلط بيأثر على عمر الكاوتش. اشتري اللي متخزّن صح.",w3:"ضمان حقيقي",w3p:"ضمان مكتوب على الإطارات والبطاريات، وفحص دوري مجاني.",
+  dec_eye:"اعرف مقاسك",dec_h:"إزاي تقرا<br><span class='red'>مقاس</span> الكاوتش",dec_p:"دوس على أي رقم وشوف معناه. هتلاقي المقاس مكتوب على جنب الكاوتش.",
+  pt0:"العرض",pt0p:"عرض الكاوتش بالملّيمتر",pt1:"الارتفاع",pt1p:"نسبة ارتفاع الجنب للعرض (٪)",pt2:"النوع",pt2p:"R = راديال، أشهر نوع في العربيات",pt3:"الجنط",pt3p:"قطر الجنط بالبوصة",
+  tip_eye:"نصايح",tip_h:"عربيتك <span class='red'>أمانة</span>",
+  tp1:"كل ١٠,٠٠٠ كم",tp1h:"بدّل أماكن الكاوتش",tp1p:"تبديل الأمامي والخلفي بيخلي التآكل متساوي ويطوّل العمر.",
+  tp2:"كل شهر",tp2h:"اتأكد من الضغط",tp2p:"الضغط الناقص بيزود استهلاك البنزين وبيسخّن الكاوتش.",
+  tp3:"في الشتا",tp3h:"افحص البطارية",tp3p:"البرد بيضعّف البطارية. فحص مجاني عندنا في دقيقتين.",
+  rev_eye:"آراء العملاء",rev_h:"ناس <span class='red'>جرّبت</span>",rev_p:"أمثلة توضيحية لشكل التقييمات — هتتبدّل بتقييمات جوجل الحقيقية.",
+  r1:"ركّبت ٤ كاوتش مارشال، الشغل كان سريع ونضيف والسعر أحسن من أي مكان سألت فيه.",r1n:"أحمد م.",r1c:"هيونداي إلنترا",
+  r2:"البطارية فصلت الصبح، كلمتهم على واتساب وفي أقل من ساعة كانت اتغيرت.",r2n:"سارة ك.",r2c:"كيا سيراتو",
+  r3:"ترصيص وزوايا مظبوط، والعربية بقت ثابتة على الطريق السريع. أنصح بيهم.",r3n:"محمود ع.",r3c:"تويوتا كورولا",
+  vis_eye:"زورنا",vis_h:"تعالى <span class='red'>خليها</span><br>علينا",
+  c_loc:"الفرع",c_loc_v:"افتح الموقع على الخريطة",c_call:"اتصل بينا",c_wa:"واتساب",c_wa_v:"ابعت رسالة دلوقتي",
+  form_h:"اطلب عرض سعر",form_s:"قولنا عربيتك والمقاس، ونرد عليك بأحسن سعر.",
+  ph_name:"الاسم",ph_phone:"رقم الموبايل",ph_car:"نوع العربية والموديل",ph_size:"مقاس الكاوتش (مثلًا 205/60R16)",ph_msg:"محتاج إيه؟",
+  form_btn:"ابعت على واتساب",form_note:"الطلب بيتبعت لواتساب FixPlus مباشرة.",
+  f_about:"أجود أنواع الإطارات والبطاريات بأحسن خدمة تأمنك أنت وعربيتك على الطريق.",f_shop:"المتجر",f_svc:"الخدمات",f_help:"مساعدة",
+  rights:"كل الحقوق محفوظة",credit:"تصميم وتطوير 3XA Digital",
+  demo:"وضع العرض:",demo_shop:"بالأسعار",demo_contact:"تواصل فقط",
+  cart_h:"السلة",subtotal:"الإجمالي",fitting:"التركيب",free:"مجاني",checkout:"أكّد الطلب على واتساب",checkout_note:"الدفع عند الاستلام في الفرع.",empty:"السلة فاضية لسه.",
+  qty_set:"العدد",origin:"بلد الصنع",warranty:"الضمان",size:"المقاس",capacity:"السعة",add:"أضف للسلة",
+  desc_tire:"إطار {b} {n} بمقاس {s}. تركيب وترصيص مجاني في الفرع، وضمان ضد عيوب الصناعة.",
+  desc_batt:"بطارية {b} {n} — ١٢ فولت، {a} أمبير. تركيب وفحص دينامو مجاني.",
+  wa_hi:"أهلًا FixPlus 👋",wa_order:"عايز أطلب:",wa_total:"الإجمالي",wa_ask:"عايز أعرف سعر",
+  types:{comfort:"راحة",value:"اقتصادي",performance:"رياضي",eco:"موفّر",suv:"SUV"}
+},
+en:{
+  tick:["Free fitting on every tire","Real warranty on every product","Michelin · Marshal · Petlas · ACDelco","Call 01276172120","Computer balancing & alignment","Free battery check"],
+  nav_tires:"Tires",nav_batt:"Batteries",nav_offers:"Offers",nav_services:"Services",nav_contact:"Contact",
+  hero_pill:"Open today · same-day fitting",feat_eye:"Best seller",cap1:"Tyre fitting & balancing",cap2:"Battery testing & replacement",scroll:"Explore",
+  show_h:"Our tyres",show_p:"Pick a brand, type and rim size — we'll fit it.",by_brand:"By brand",by_type:"By type",by_rim:"By rim",all_brands:"All brands",all_types:"All types",all_rims:"All sizes",car:"Car",shop_all:"All products & prices",by_rim2:"Rim size",sort_by:"Sort",sort_pop:"Popular",sort_lo:"Price: low",sort_hi:"Price: high",sb_n:"products",sf_n:"tyres",sf_clear:"Clear all",shop_all_c:"All products",
+  hero_h1:"Choose what<br><span class='red'>lasts</span> with you",
+  hero_lede:"The best tires and batteries, with service that keeps you and your car safe on the road. Fair prices, top quality, real warranty.",
+  hero_cta:"Shop tires",hero_cta2:"Order on WhatsApp",
+  st_warranty:"month battery warranty",st_brands:"global brands",st_fit:"average fitting time",
+  tag1:"Up to 5-year warranty",tag1s:"on tires",tag2:"Winter deals",tag2s:"up to 19% off",
+  find_h:"Find your tire size",find_s:"It's printed on the tire's sidewall",f_w:"Width",f_r:"Ratio",f_d:"Rim",find_btn:"Show tires",any:"Any",
+  shop_eye:"The shop",shop_h:"Tires <span class='red'>&</span> batteries",shop_p:"Genuine products from the biggest brands — fitting is on us. Pick your size, we handle the rest.",
+  tab_t:"Tires",tab_b:"Batteries",all:"All",clear:"Clear",filter_size:"Size",no_res:"That size isn't listed right now — message us on WhatsApp and we'll source it.",
+  egp:"EGP",per_tire:"per tire",install:"Free fitting",yrs:"yr warranty",mos:"mo warranty",best:"Best seller",lim:"Limited stock",
+  ask:"Ask for price",added:"Added to cart",
+  off_eye:"Limited time",off_h:"All-winter<br><span class='red'>deals</span>",off_p:"Grab it now — discounts on Chloride batteries, Marshal and Michelin tires, with free fitting and balancing.",off_cta:"See the deals",upto:"up to",
+  d:"days",h:"hrs",m:"min",s:"sec",
+  svc_eye:"Services",svc_h:"Not just <span class='red'>selling</span>",svc_p:"A full service bay for your car — from swapping tires to battery checks, with modern machines and technicians who care.",
+  s1:"Tire fitting",s1p:"Safe mounting on your rims, no scratches.",s2:"Balancing & alignment",s2p:"Computer balancing and alignment for longer tire life and a steady drive.",
+  s3:"Battery test & swap",s3p:"Free battery and alternator test, replaced in minutes.",s4:"Nitrogen inflation",s4p:"Pressure that stays steady longer and saves fuel.",
+  s5:"We come to you",s5p:"Stuck? Send your location on WhatsApp and we'll come to you.",
+  why_eye:"Why FixPlus",why_h:"Fair price,<br><span class='red'>zero</span> compromise",why_l1:"Top quality",why_l2:"Fair price",why_l3:"After 1 year",
+  w1:"100% genuine",w1p:"Authorised brands — every tire with a fresh production date.",w2:"Stored right",w2p:"Bad storage shortens tire life. Buy from someone who stores them properly.",w3:"Real warranty",w3p:"Written warranty on tires and batteries, plus free periodic checks.",
+  dec_eye:"Know your size",dec_h:"How to read<br>a tire <span class='red'>size</span>",dec_p:"Tap any part to see what it means. You'll find it printed on the sidewall.",
+  pt0:"Width",pt0p:"Tire width in millimetres",pt1:"Aspect ratio",pt1p:"Sidewall height as % of width",pt2:"Construction",pt2p:"R = radial, standard on cars",pt3:"Rim",pt3p:"Wheel diameter in inches",
+  tip_eye:"Tips",tip_h:"Drive <span class='red'>safe</span>",
+  tp1:"Every 10,000 km",tp1h:"Rotate your tires",tp1p:"Swapping front and rear keeps wear even and adds life.",
+  tp2:"Every month",tp2h:"Check the pressure",tp2p:"Low pressure burns fuel and overheats the tire.",
+  tp3:"In winter",tp3h:"Test your battery",tp3p:"Cold weakens batteries. Free two-minute test with us.",
+  rev_eye:"Reviews",rev_h:"People <span class='red'>tried</span> it",rev_p:"Sample reviews to show the layout — to be swapped for real Google reviews.",
+  r1:"Fitted 4 Marshal tires — quick, clean work and a better price than anywhere I asked.",r1n:"Ahmed M.",r1c:"Hyundai Elantra",
+  r2:"Battery died in the morning. Messaged on WhatsApp and it was replaced in under an hour.",r2n:"Sara K.",r2c:"Kia Cerato",
+  r3:"Spot-on balancing and alignment — the car is rock steady on the highway now.",r3n:"Mahmoud A.",r3c:"Toyota Corolla",
+  vis_eye:"Visit us",vis_h:"Drop by,<br>we've <span class='red'>got</span> it",
+  c_loc:"Branch",c_loc_v:"Open in Google Maps",c_call:"Call us",c_wa:"WhatsApp",c_wa_v:"Send a message now",
+  form_h:"Get a quote",form_s:"Tell us your car and size — we'll reply with our best price.",
+  ph_name:"Name",ph_phone:"Mobile number",ph_car:"Car make & model",ph_size:"Tire size (e.g. 205/60R16)",ph_msg:"What do you need?",
+  form_btn:"Send on WhatsApp",form_note:"Your request goes straight to FixPlus on WhatsApp.",
+  f_about:"The best tires and batteries, with service that keeps you and your car safe on the road.",f_shop:"Shop",f_svc:"Services",f_help:"Help",
+  rights:"All rights reserved",credit:"Designed & built by 3XA Digital",
+  demo:"Demo mode:",demo_shop:"With prices",demo_contact:"Contact only",
+  cart_h:"Your cart",subtotal:"Subtotal",fitting:"Fitting",free:"Free",checkout:"Confirm order on WhatsApp",checkout_note:"Pay on collection at the branch.",empty:"Your cart is empty.",
+  qty_set:"Qty",origin:"Made in",warranty:"Warranty",size:"Size",capacity:"Capacity",add:"Add to cart",
+  desc_tire:"{b} {n} in {s}. Free fitting and balancing at the branch, warranty against manufacturing defects.",
+  desc_batt:"{b} {n} battery — 12V, {a}Ah. Free fitting and alternator check.",
+  wa_hi:"Hi FixPlus 👋",wa_order:"I'd like to order:",wa_total:"Total",wa_ask:"I'd like a price for",
+  types:{comfort:"Comfort",value:"Value",performance:"Sport",eco:"Eco",suv:"SUV"}
+}};
+let LANG = "ar";
+try{ const s=localStorage.getItem("fp_lang"); if(s==="en"||s==="ar") LANG=s; }catch(e){}
+const t = k => T[LANG][k] ?? k;
+
+/* ================= ILLUSTRATIONS ================= */
+let uid=0;
+function tireSVG(brand="FIXPLUS", accent="#E3141B", opts={}){
+  const id="g"+(uid++), n=56, treads=[];
+  for(let i=0;i<n;i++){
+    const a=i*360/n;
+    treads.push(`<rect x="96" y="3" width="8" height="${i%2?11:15}" rx="1.5" transform="rotate(${a} 100 100)"/>`);
+  }
+  const spokes=[];
+  for(let i=0;i<5;i++) spokes.push(`<path d="M96 66 L104 66 L108 92 L92 92 Z" transform="rotate(${i*72} 100 100)" fill="url(#${id}m)"/>`);
+  const label=(brand||"").toUpperCase();
+  return `<svg class="tire" viewBox="0 0 200 200" aria-hidden="true">
+  <defs>
+    <radialGradient id="${id}s" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#3a3a3e"/><stop offset=".7" stop-color="#1b1b1e"/><stop offset="1" stop-color="#0c0c0d"/></radialGradient>
+    <linearGradient id="${id}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f2"/><stop offset=".5" stop-color="#a6a7aa"/><stop offset="1" stop-color="#5a5b5f"/></linearGradient>
+    <radialGradient id="${id}r" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#d9dadc"/><stop offset="1" stop-color="#55565a"/></radialGradient>
+    <path id="${id}p" d="M100 100 m-68 0 a68 68 0 1 1 136 0 a68 68 0 1 1 -136 0"/>
+  </defs>
+  <circle cx="100" cy="100" r="97" fill="#0d0d0e"/>
+  <g fill="#060607">${treads.join("")}</g>
+  <circle cx="100" cy="100" r="82" fill="url(#${id}s)"/>
+  <circle cx="100" cy="100" r="82" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="2"/>
+  <text font-family="Archivo,sans-serif" font-weight="900" font-size="13" font-stretch="120%" fill="#d8d8d8" fill-opacity=".85" letter-spacing="3"><textPath href="#${id}p" startOffset="3%">${label}</textPath></text>
+  <text font-family="Archivo,sans-serif" font-weight="700" font-size="7.5" fill="#bdbdbd" fill-opacity=".6" letter-spacing="1.5"><textPath href="#${id}p" startOffset="54%">${opts.size||"RADIAL TUBELESS"}</textPath></text>
+  <circle cx="100" cy="100" r="58" fill="none" stroke="${accent}" stroke-width="2.4"/>
+  <circle cx="100" cy="100" r="55" fill="url(#${id}r)"/>
+  <circle cx="100" cy="100" r="49" fill="#1a1a1c"/>
+  ${spokes.join("")}
+  <circle cx="100" cy="100" r="49" fill="none" stroke="url(#${id}m)" stroke-width="3"/>
+  <circle cx="100" cy="100" r="14" fill="url(#${id}m)"/>
+  <circle cx="100" cy="100" r="7" fill="${accent}"/>
+  <ellipse cx="78" cy="62" rx="40" ry="16" fill="#fff" opacity=".05" transform="rotate(-30 78 62)"/>
+</svg>`;
+}
+function battSVG(brand="ACDelco", color="#0A4AA6", accent="#fff", amp=60){
+  const id="b"+(uid++);
+  return `<svg class="batt" viewBox="0 0 220 170" aria-hidden="true">
+  <defs>
+    <linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2b2e"/><stop offset="1" stop-color="#0d0d0e"/></linearGradient>
+    <linearGradient id="${id}l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${color}"/><stop offset="1" stop-color="${color}" stop-opacity=".82"/></linearGradient>
+  </defs>
+  <rect x="44" y="6" width="22" height="16" rx="3" fill="#C9A227"/><rect x="47" y="2" width="16" height="8" rx="2" fill="#E3141B"/>
+  <rect x="154" y="6" width="22" height="16" rx="3" fill="#C9A227"/><rect x="157" y="2" width="16" height="8" rx="2" fill="#222"/>
+  <rect x="10" y="18" width="200" height="26" rx="6" fill="#1b1b1d"/>
+  <rect x="10" y="18" width="200" height="6" rx="3" fill="#fff" opacity=".08"/>
+  <rect x="8" y="40" width="204" height="124" rx="10" fill="url(#${id}a)"/>
+  <rect x="20" y="56" width="180" height="74" rx="6" fill="url(#${id}l)"/>
+  <text x="34" y="88" font-family="Chivo,sans-serif" font-style="italic" font-weight="800" font-size="24" fill="${accent}">${brand}</text>
+  <text x="34" y="106" font-family="Geist,sans-serif" font-weight="600" font-size="9.5" fill="${accent}" opacity=".85" letter-spacing="1">MAINTENANCE FREE</text>
+  <rect x="146" y="70" width="42" height="42" rx="21" fill="#fff" opacity=".95"/>
+  <text x="167" y="94" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="15" fill="#111">${amp}</text>
+  <text x="167" y="105" text-anchor="middle" font-family="Geist,sans-serif" font-weight="700" font-size="7" fill="#111">Ah</text>
+  <text x="34" y="122" font-family="Geist,sans-serif" font-weight="600" font-size="8" fill="${accent}" opacity=".7" letter-spacing="1">12V · SEALED</text>
+  <rect x="20" y="140" width="180" height="4" rx="2" fill="#fff" opacity=".06"/>
+  <rect x="20" y="150" width="120" height="4" rx="2" fill="#fff" opacity=".06"/>
+</svg>`;
+}
+/* Product photos (generated in Gemini). Tyre shot chosen by tread type; some mirrored for variety. */
+const PHOTO={comfort:"tyre-touring",value:"tyre-touring",eco:"tyre-touring",performance:"tyre-sport",suv:"tyre-suv"};
+const photo = p => p.cat==="tire" ? `img/${PHOTO[p.type]||"tyre-touring"}.jpg` : "img/battery.jpg";
+const mirror = p => p.cat==="tire" && (+p.id.slice(1))%2===0;
+const art = p => `<img class="pimg${mirror(p)?" mir":""}" src="${photo(p)}" alt="${p.brand} ${p.name}" loading="lazy">`;
+const RIM = p => p.cat==="tire" ? "R"+parse(p.size).d : "";
+const TYPE_ICON={comfort:"i-wave",value:"i-tag",eco:"i-leaf",performance:"i-bolt",suv:"i-mount"};
+
+/* ================= STATE ================= */
+let SORT="pop", CAT="tire", BRANDF=null, SIZEF=null, SF={b:"",t:"",r:""};
+let CART={};
+try{ CART=JSON.parse(localStorage.getItem("fp_cart")||"{}")||{}; }catch(e){ CART={}; }
+const save=()=>{ try{ localStorage.setItem("fp_cart",JSON.stringify(CART)); }catch(e){} };
+const fmt=n=>n.toLocaleString("en-US");
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const wa=msg=>`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+const parse=s=>{const m=s.match(/(\d+)\/(\d+)R(\d+)/);return m?{w:m[1],r:m[2],d:m[3]}:{}};
+const tireName=p=>`${p.brand} ${p.name}${p.cat==="tire"?" "+p.size:` ${p.amp}Ah ${p.code}`}`;
+
+/* ================= RENDER ================= */
+function applyText(){
+  document.documentElement.lang=LANG; document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
+  $("#langBtn").textContent = LANG==="ar" ? "EN" : "عربي";
+  $$("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
+  $("#shopAll").textContent=t(MODE==="shop"?"shop_all":"shop_all_c");
+  $$("[data-t-html]").forEach(el=>el.innerHTML=t(el.dataset.tHtml));
+  $$("[data-ph]").forEach(el=>el.placeholder=t(el.dataset.ph));
+  const tk=[...t("tick"),...t("tick")].map(x=>`<span>${x}</span>`).join("");
+  $("#ticker").innerHTML=tk;
+  document.title = LANG==="ar" ? "FixPlus · إطارات وخدمات" : "FixPlus · Tires & Services";
+  renderStatic(); fillShowFilters(); renderShow(); renderChips(); renderGrid(); renderCart();
+}
+function renderFeat(){ const p=P.find(x=>x.id==="t3"); $("#featPrice").textContent = MODE==="shop" ? `${fmt(p.price)} ${t("egp")}` : t("ask"); }
+function renderStatic(){
+  renderFeat();
+  const svc=[["s1","i-wheel"],["s2","i-balance"],["s3","i-battery"],["s4","i-air"],["s5","i-truck",1]];
+  $("#svcGrid").innerHTML=svc.map(([k,ic,w],i)=>`<div class="svc rv in ${w?"wide":""}"><span class="num">0${i+1}</span><span class="ic"><svg><use href="#${ic}"/></svg></span><h3>${t(k)}</h3><p>${t(k+"p")}</p>${w?`<div style="margin-top:18px"><a href="#" class="btn btn-ink js-wa" style="background:#fff;color:var(--ink)"><svg><use href="#i-wa"/></svg>${t("c_wa_v")}</a></div>`:""}</div>`).join("");
+  $("#whyList").innerHTML=[["w1","i-shield"],["w2","i-wheel"],["w3","i-star"]].map(([k,ic])=>`<div class="why-item"><i><svg><use href="#${ic}"/></svg></i><div><h4>${t(k)}</h4><p>${t(k+"p")}</p></div></div>`).join("");
+  $("#parts").innerHTML=[["205","pt0"],["60","pt1"],["R","pt2"],["16","pt3"]].map(([v,k],i)=>`<button class="part ${i===0?"on":""}" data-k="${i}"><b>${v}</b><div><h5>${t(k)}</h5><p>${t(k+"p")}</p></div></button>`).join("");
+  $$("#code span[data-k]").forEach(s=>s.classList.toggle("on",s.dataset.k==="0"));
+  $("#tips").innerHTML=[1,2,3].map(i=>`<div class="tip rv in"><span class="mono">${t("tp"+i)}</span><h4>${t("tp"+i+"h")}</h4><p>${t("tp"+i+"p")}</p></div>`).join("");
+  $("#reviews").innerHTML=[1,2,3].map(i=>`<div class="rev rv in"><div class="stars">★★★★★</div><p>“${t("r"+i)}”</p><div class="who"><span class="av">${t("r"+i+"n")[0]}</span><div><b>${t("r"+i+"n")}</b>${t("r"+i+"c")}</div></div></div>`).join("");
+  bindWA();
+}
+const SFK={b:{lab:"by_brand",ic:"i-star",val:p=>p.brand},t:{lab:"by_type",ic:"i-wheel",val:p=>p.type},r:{lab:"by_rim",ic:"i-balance",val:RIM}};
+const sfName=(k,v)=>k==="t"?T[LANG].types[v]:v;
+const sfMatch=(p,skip)=>p.cat==="tire"&&Object.keys(SFK).every(k=>k===skip||!SF[k]||SFK[k].val(p)===SF[k]);
+const SF_ALL={b:"all_brands",t:"all_types",r:"all_rims"};
+function sfOpts(k){
+  const tires=P.filter(p=>p.cat==="tire"), cnt=v=>tires.filter(p=>sfMatch(p,k)&&(!v||SFK[k].val(p)===v)).length;
+  const vals=[...new Set(tires.map(SFK[k].val))].sort((x,y)=>k==="r"?parseInt(x.slice(1))-parseInt(y.slice(1)):0);
+  return [{v:"",label:t(SF_ALL[k]),n:cnt("")}].concat(vals.map(v=>({v,n:cnt(v),dis:!cnt(v),label:k==="t"?`<svg><use href="#${TYPE_ICON[v]}"/></svg>${sfName(k,v)}`:sfName(k,v)})));
+}
+/* shared dropdown */
+let DD=null;
+function openDD(btn,title,opts,cur,pick){
+  const same=DD&&DD.btn===btn; closeDD(); if(same) return;
+  $("#ddT").textContent=title;
+  $("#ddL").innerHTML=opts.map((o,i)=>`<button class="dd-o ${o.v===cur?"on":""}" data-ddi="${i}" ${o.dis&&o.v!==cur?"disabled":""}><span class="rd"></span><span class="lb">${o.label}</span>${o.n!=null?`<i>${o.n}</i>`:""}</button>`).join("");
+  DD={btn,opts,pick}; btn.setAttribute("aria-expanded","true");
+  const pp=$("#ddPop");
+  if(innerWidth>640){ const r=btn.getBoundingClientRect(); pp.style.minWidth=Math.max(240,r.width)+"px"; pp.style.top=(r.bottom+8)+"px";
+    const w=pp.offsetWidth; let l=LANG==="ar"?r.right-w:r.left; pp.style.left=Math.max(12,Math.min(innerWidth-w-12,l))+"px"; }
+  pp.scrollTop=0; pp.classList.add("open"); $("#ddScrim").classList.add("open");
+}
+function closeDD(){ if(!DD) return; DD.btn.setAttribute("aria-expanded","false"); DD=null; $("#ddPop").classList.remove("open"); $("#ddScrim").classList.remove("open"); }
+addEventListener("scroll",()=>{ if(DD&&innerWidth>640) closeDD(); },{passive:true});
+addEventListener("resize",closeDD);
+function fillShowFilters(){
+  const tires=P.filter(p=>p.cat==="tire");
+  $("#sfDD").innerHTML=Object.keys(SFK).map(k=>`<button class="dd-b ${SF[k]?"set":""}" data-dd="sf-${k}" aria-haspopup="listbox" aria-expanded="false"><svg class="ic"><use href="#${SFK[k].ic}"/></svg><span class="txt">${SF[k]?sfName(k,SF[k]):t(SFK[k].lab)}</span><span class="cv"></span></button>`).join("");
+  const n=tires.filter(p=>sfMatch(p)).length, act=Object.keys(SFK).filter(x=>SF[x]);
+  $("#sfSum").innerHTML=`<span><b>${n}</b> ${t("sf_n")}</span>`+act.map(x=>`<button class="sf-x" data-sfx="${x}">${sfName(x,SF[x])}<svg><use href="#i-x"/></svg></button>`).join("")+(act.length>1?`<button class="sf-clr" data-sfclear>${t("sf_clear")}</button>`:"");
+}
+function renderShow(){
+  const items=P.filter(p=>sfMatch(p));
+  const tr=$("#track");
+  if(!items.length){ tr.innerHTML=`<div style="flex:1;text-align:center;padding:60px 20px;color:rgba(255,255,255,.6)">${t("no_res")}</div>`; $("#dots").innerHTML=""; return; }
+  tr.animate&&tr.animate([{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],{duration:450,easing:"cubic-bezier(.22,1,.36,1)"});
+  tr.innerHTML=items.map(p=>`<div class="ty" data-qv="${p.id}" role="button" tabindex="0">
+    <div class="ph">${art(p)}<span class="bd"><svg><use href="#${TYPE_ICON[p.type]||"i-wheel"}"/></svg></span></div>
+    <h4>${p.brand} ${p.name}<svg class="flip"><use href="#i-arrow"/></svg></h4>
+    <div class="tags"><span>${p.type==="suv"?"SUV":t("car")}</span><span>${p.size}</span>${MODE==="shop"?`<span class="p">${fmt(p.price)} ${t("egp")}</span>`:""}</div>
+  </div>`).join("");
+  $("#dots").innerHTML=items.map((_,i)=>`<button aria-label="${i+1}" data-dot="${i}"></button>`).join("");
+  requestAnimationFrame(()=>{ const mid=Math.min(2,items.length-1); go(mid,false); });
+}
+let SHOW_I=0;
+function go(i,smooth=true){
+  const els=$$("#track .ty"); if(!els.length) return;
+  SHOW_I=Math.max(0,Math.min(els.length-1,i));
+  const el=els[SHOW_I], tr=$("#track");
+  tr.scrollTo({left: el.offsetLeft - (tr.clientWidth-el.clientWidth)/2, behavior: smooth?"smooth":"auto"});
+  mark();
+}
+function mark(){
+  const tr=$("#track"), c=tr.getBoundingClientRect(), mid=c.left+c.width/2; let best=0,bd=1e9;
+  $$("#track .ty").forEach((el,i)=>{ const r=el.getBoundingClientRect(), d=Math.abs(r.left+r.width/2-mid); if(d<bd){bd=d;best=i;} });
+  SHOW_I=best; $$("#track .ty").forEach((el,i)=>el.classList.toggle("on",i===best)); $$("#dots button").forEach((d,i)=>d.classList.toggle("on",i===best));
+}
+function list(){
+  return P.filter(p=>p.cat===CAT && (!BRANDF||p.brand===BRANDF) && (!SIZEF || (p.cat==="tire" && Object.entries(SIZEF).every(([k,v])=>!v||parse(p.size)[k]===v))));
+}
+function renderChips(){
+  const brands=[...new Set(P.filter(p=>p.cat===CAT).map(p=>p.brand))];
+  if(MODE!=="shop" && SORT!=="pop") SORT="pop";
+  $("#shDD").innerHTML=`<button class="dd-b ${BRANDF?"set":""}" data-dd="sh-b" aria-haspopup="listbox" aria-expanded="false"><svg class="ic"><use href="#i-star"/></svg><span class="txt">${BRANDF||t("by_brand")}</span><span class="cv"></span></button>`+
+    (MODE==="shop"?`<button class="dd-b" data-dd="sh-s" aria-haspopup="listbox" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg><span class="txt">${t("sort_"+SORT)}</span><span class="cv"></span></button>`:"");
+  $("#nT").textContent=P.filter(p=>p.cat==="tire").length; $("#nB").textContent=P.filter(p=>p.cat==="battery").length;
+  $$(".tab").forEach(x=>x.setAttribute("aria-selected",x.dataset.cat===CAT));
+  const af=$("#activeFilter");
+  if(SIZEF && CAT==="tire"){ af.classList.add("on"); $("#afText").textContent=`${t("filter_size")}: ${SIZEF.w||"—"}/${SIZEF.r||"—"}R${SIZEF.d||"—"}`; } else af.classList.remove("on");
+}
+function renderGrid(){
+  const items=list();
+  if(SORT==="lo") items.sort((a,b)=>a.price-b.price); else if(SORT==="hi") items.sort((a,b)=>b.price-a.price); else items.sort((a,b)=>(b.best?1:0)-(a.best?1:0));
+  $("#sbSum").innerHTML=`<b>${items.length}</b> ${t("sb_n")}${BRANDF?` · <span class="wm" style="font-weight:700;color:var(--ink)">${BRANDF}</span>`:""}`;
+  if(!items.length){ $("#grid").innerHTML=`<div class="empty"><p style="margin-bottom:16px">${t("no_res")}</p><a href="#" class="btn btn-wa js-wa"><svg><use href="#i-wa"/></svg>${t("c_wa_v")}</a></div>`; bindWA(); return; }
+  $("#grid").innerHTML=items.map(p=>{
+    const flags=[p.was?`<span class="flag sale">-${Math.round((1-p.price/p.was)*100)}%</span>`:"",p.best?`<span class="flag">${t("best")}</span>`:"",p.limited?`<span class="flag lim">${t("lim")}</span>`:""].join("");
+    const specs=p.cat==="tire"
+      ? `<span class="spec size">${p.size}</span><span class="spec"><svg><use href="#i-shield"/></svg>${p.warranty} ${t("yrs")}</span><span class="spec"><svg><use href="#i-globe"/></svg>${p.origin}</span>`
+      : `<span class="spec size">${p.amp}Ah · ${p.code}</span><span class="spec"><svg><use href="#i-shield"/></svg>${p.warranty} ${t("mos")}</span><span class="spec"><svg><use href="#i-globe"/></svg>${p.origin}</span>`;
+    const buy = MODE==="shop"
+      ? `<div class="price"><b>${fmt(p.price)}<small>${t("egp")}</small></b>${p.was?`<s>${fmt(p.was)} ${t("egp")}</s>`:`<span class="per">${p.cat==="tire"?t("per_tire"):"&nbsp;"}</span>`}<div class="install"><svg><use href="#i-check"/></svg>${t("install")}</div></div>
+         <button class="add" data-add="${p.id}" aria-label="${t("add")}"><svg><use href="#i-plus"/></svg></button>`
+      : `<a class="ask" href="${wa(`${t("wa_hi")}\n${t("wa_ask")}: ${tireName(p)}`)}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>${t("ask")}</a>`;
+    return `<article class="card rv">
+      <div class="media" data-qv="${p.id}">${art(p)}<div class="flags">${flags}</div></div>
+      <div class="brand">${p.brand}${p.type?` · ${T[LANG].types[p.type]}`:""}</div>
+      <h4>${p.name}</h4>
+      <div class="specs">${specs}</div>
+      <div class="buy">${buy}</div>
+    </article>`;
+  }).join("");
+  observe();
+}
+function renderCart(){
+  const ids=Object.keys(CART).filter(id=>CART[id]>0 && P.find(p=>p.id===id));
+  const count=ids.reduce((s,id)=>s+CART[id],0);
+  const b=$("#badge"); b.textContent=count; b.classList.toggle("on",count>0);
+  if(!ids.length){ $("#cartBody").innerHTML=`<div class="cart-empty"><svg><use href="#i-cart"/></svg>${t("empty")}</div>`; $("#cartFoot").style.display="none"; return; }
+  $("#cartFoot").style.display="";
+  let total=0;
+  $("#cartBody").innerHTML=ids.map(id=>{const p=P.find(x=>x.id===id),q=CART[id];total+=p.price*q;
+    return `<div class="line"><div class="th">${art(p)}</div><div><h5>${p.brand} ${p.name}</h5><div class="meta" dir="ltr" style="text-align:start">${p.cat==="tire"?p.size:p.amp+"Ah · "+p.code}</div>
+      <div class="qty"><button data-q="${id}" data-d="-1">−</button><span>${q}</span><button data-q="${id}" data-d="1">+</button></div></div>
+      <div class="lp">${fmt(p.price*q)}</div></div>`}).join("");
+  $("#subtotal").textContent=`${fmt(total)} ${t("egp")}`;
+  const msg=`${t("wa_hi")}\n${t("wa_order")}\n`+ids.map(id=>{const p=P.find(x=>x.id===id);return `• ${CART[id]} × ${tireName(p)} — ${fmt(p.price*CART[id])} ${t("egp")}`}).join("\n")+`\n${t("wa_total")}: ${fmt(total)} ${t("egp")}`;
+  $("#checkout").href=wa(msg); $("#checkout").target="_blank";
+}
+function bindWA(){ $$(".js-wa").forEach(a=>{a.href=wa(t("wa_hi"));a.target="_blank";a.rel="noopener"}); }
+
+/* ================= INTERACTIONS ================= */
+function add(id,q=1){
+  CART[id]=(CART[id]||0)+q; save(); renderCart();
+  const b=$("#badge"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
+  toast(t("added"));
+}
+let tt; function toast(m){ $("#toastText").textContent=m; $("#toast").classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>$("#toast").classList.remove("on"),1800); }
+function openCart(){ $("#cart").classList.add("on"); $("#scrim").classList.add("on"); }
+function closeAll(){ $("#cart").classList.remove("on"); $("#scrim").classList.remove("on"); $("#qv").classList.remove("on"); }
+function quick(id){
+  const p=P.find(x=>x.id===id); let q=p.cat==="tire"?4:1;
+  const desc=(p.cat==="tire"?t("desc_tire"):t("desc_batt")).replace("{b}",p.brand).replace("{n}",p.name).replace("{s}",p.size||"").replace("{a}",p.amp||"");
+  const sets=p.cat==="tire"?[1,2,4]:[1];
+  $("#qvCard").innerHTML=`<div class="qv-media">${art(p)}</div>
+   <div class="qv-info"><button class="x" data-close aria-label="Close"><svg width="18" height="18"><use href="#i-x"/></svg></button>
+    <div class="brand" style="color:var(--red);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase">${p.brand}</div>
+    <h3>${p.name}</h3><p class="desc">${desc}</p>
+    <div class="kv">
+      <div><small>${p.cat==="tire"?t("size"):t("capacity")}</small><b dir="ltr">${p.cat==="tire"?p.size:p.amp+" Ah"}</b></div>
+      <div><small>${t("warranty")}</small><b>${p.warranty} ${p.cat==="tire"?t("yrs"):t("mos")}</b></div>
+      <div><small>${t("origin")}</small><b>${p.origin}</b></div>
+      <div><small>${t("fitting")}</small><b style="color:var(--ok)">${t("free")}</b></div>
+    </div>
+    ${MODE==="shop"?`${sets.length>1?`<div><small style="font-size:12px;color:var(--mute);font-weight:600">${t("qty_set")}</small><div class="set" style="margin-top:6px">${sets.map(s=>`<button data-set="${s}" aria-pressed="${s===q}">${s}</button>`).join("")}</div></div>`:""}
+    <div class="price"><b id="qvp" style="font-size:30px">${fmt(p.price*q)}<small>${t("egp")}</small></b>${p.was?`<s>${fmt(p.was*q)} ${t("egp")}</s>`:""}</div>
+    <div class="qv-buy"><button class="btn btn-red" id="qvAdd"><svg><use href="#i-cart"/></svg>${t("add")}</button></div>`
+    :`<div class="qv-buy"><a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(`${t("wa_hi")}\n${t("wa_ask")}: ${tireName(p)}`)}"><svg><use href="#i-wa"/></svg>${t("ask")}</a></div>`}
+   </div>`;
+  $("#qv").classList.add("on"); $("#scrim").classList.add("on");
+  $$("#qvCard [data-set]").forEach(b=>b.onclick=()=>{q=+b.dataset.set;$$("#qvCard [data-set]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#qvp").innerHTML=`${fmt(p.price*q)}<small>${t("egp")}</small>`;});
+  const qa=$("#qvAdd"); if(qa) qa.onclick=()=>{add(p.id,q);closeAll();setTimeout(openCart,250);};
+}
+function setMode(m){
+  MODE=m; $("#mShop").setAttribute("aria-pressed",m==="shop"); $("#mContact").setAttribute("aria-pressed",m==="contact");
+  $("#cartBtn").style.display=m==="shop"?"":"none"; renderChips(); renderGrid(); renderShow(); renderFeat(); $("#shopAll").textContent=t(m==="shop"?"shop_all":"shop_all_c");
+}
+
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-add]"); if(a){ add(a.dataset.add); a.classList.add("done"); a.innerHTML='<svg><use href="#i-check"/></svg>'; setTimeout(()=>{a.classList.remove("done");a.innerHTML='<svg><use href="#i-plus"/></svg>'},1200); return; }
+  const qv=e.target.closest("[data-qv]"); if(qv){ quick(qv.dataset.qv); return; }
+  if(e.target.closest("[data-close]")){ closeAll(); return; }
+  const q=e.target.closest("[data-q]"); if(q){ CART[q.dataset.q]=Math.max(0,(CART[q.dataset.q]||0)+ +q.dataset.d); if(!CART[q.dataset.q]) delete CART[q.dataset.q]; save(); renderCart(); return; }
+  const ddo=e.target.closest("[data-ddi]"); if(ddo&&DD){ const o=DD.opts[+ddo.dataset.ddi], pk=DD.pick; closeDD(); pk(o.v); return; }
+  if(e.target.closest("#ddX")||e.target.closest("#ddScrim")){ closeDD(); return; }
+  const ddb=e.target.closest("[data-dd]"); if(ddb){ const id=ddb.dataset.dd;
+    if(id.startsWith("sf-")){ const k=id.slice(3); openDD(ddb,t(SFK[k].lab),sfOpts(k),SF[k],v=>{ SF[k]=v; fillShowFilters(); renderShow(); }); }
+    else if(id==="sh-b"){ const inCat=P.filter(p=>p.cat===CAT), bs=[...new Set(inCat.map(p=>p.brand))];
+      openDD(ddb,t("by_brand"),[{v:"",label:t("all_brands"),n:inCat.length}].concat(bs.map(b=>({v:b,label:b,n:inCat.filter(p=>p.brand===b).length}))),BRANDF||"",v=>{ BRANDF=v||null; renderChips(); renderGrid(); }); }
+    else if(id==="sh-s"){ openDD(ddb,t("sort_by"),["pop","lo","hi"].map(k=>({v:k,label:t("sort_"+k)})),SORT,v=>{ SORT=v; renderChips(); renderGrid(); }); }
+    return; }
+  if(DD && !e.target.closest("#ddPop")) closeDD();
+  const tb=e.target.closest(".tab"); if(tb){ CAT=tb.dataset.cat; BRANDF=null; renderChips(); renderGrid(); return; }
+  const tab=e.target.closest("[data-tab]"); if(tab){ CAT=tab.dataset.tab; BRANDF=null; if(CAT==="battery") SIZEF=null; renderChips(); renderGrid(); $("#drawerNav").classList.remove("open"); }
+  const sfx=e.target.closest("[data-sfx]"); if(sfx){ SF[sfx.dataset.sfx]=""; fillShowFilters(); renderShow(); return; }
+  if(e.target.closest("[data-sfclear]")){ SF={b:"",t:"",r:""}; fillShowFilters(); renderShow(); return; }
+  const dt=e.target.closest("[data-dot]"); if(dt){ go(+dt.dataset.dot); return; }
+  const hs=e.target.closest("[data-slide]"); if(hs){ slideTo(+hs.dataset.slide); return; }
+  const pt=e.target.closest("[data-k]"); if(pt){ const k=pt.dataset.k; $$("#code span[data-k]").forEach(s=>s.classList.toggle("on",s.dataset.k===k)); $$(".part").forEach(s=>s.classList.toggle("on",s.dataset.k===k)); }
+  if(e.target.closest(".drawer-nav a")) $("#drawerNav").classList.remove("open");
+});
+$("#scrim").onclick=closeAll;
+$("#qv").addEventListener("click",e=>{ if(e.target.id==="qv") closeAll(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeDD(); closeAll(); } });
+$("#cartBtn").onclick=openCart; $("#cartClose").onclick=closeAll;
+$("#burger").onclick=()=>$("#drawerNav").classList.add("open"); $("#navClose").onclick=()=>$("#drawerNav").classList.remove("open");
+$("#afClear").onclick=()=>{ SIZEF=null; renderChips(); renderGrid(); };
+$("#langBtn").onclick=()=>{ LANG=LANG==="ar"?"en":"ar"; try{localStorage.setItem("fp_lang",LANG)}catch(e){}; applyText(); };
+$("#mShop").onclick=()=>setMode("shop"); $("#mContact").onclick=()=>setMode("contact");
+$("#prev").onclick=()=>go(SHOW_I+(LANG==="ar"?1:-1)); $("#next").onclick=()=>go(SHOW_I+(LANG==="ar"?-1:1));
+let st; $("#track").addEventListener("scroll",()=>{ cancelAnimationFrame(st); st=requestAnimationFrame(mark); },{passive:true});
+addEventListener("resize",()=>go(SHOW_I,false));
+$("#contactForm").onsubmit=e=>{ e.preventDefault(); const d=Object.fromEntries(new FormData(e.target));
+  const msg=`${t("wa_hi")}\n${t("ph_name")}: ${d.name}\n${t("ph_phone")}: ${d.phone}${d.car?`\n${t("ph_car")}: ${d.car}`:""}${d.size?`\n${t("ph_size")}: ${d.size}`:""}${d.msg?`\n${d.msg}`:""}`;
+  window.open(wa(msg),"_blank","noopener"); };
+
+/* hero: video if configured, otherwise cinematic Ken Burns slideshow */
+let SL=0, slT;
+/* mobile: keep the demo pill off the hero CTAs */
+const demoEl=$(".demo"), heroEl=$(".hero");
+const demoVis=()=>demoEl.classList.toggle("away", heroEl.getBoundingClientRect().bottom>innerHeight*0.6);
+addEventListener("scroll",demoVis,{passive:true}); demoVis();
+function slideTo(i){ const sl=$$(".slide"), hn=$$(".hn"); SL=(i+sl.length)%sl.length;
+  sl.forEach((x,k)=>x.classList.toggle("on",k===SL)); hn.forEach((x,k)=>{ x.classList.remove("on"); void x.offsetWidth; x.classList.toggle("on",k===SL); });
+  clearTimeout(slT); slT=setTimeout(()=>slideTo(SL+1),7000); }
+if(HERO_VIDEO){ $("#heroMedia").innerHTML=`<video src="${HERO_VIDEO}" autoplay muted loop playsinline poster="img/hero-workshop.jpg"></video>`; $(".hero-nav .hn")&&$$(".hn").forEach(x=>x.style.display="none"); }
+else slideTo(0);
+
+/* header hide on scroll down */
+let ly=0; addEventListener("scroll",()=>{ const y=scrollY; $("#hdr").classList.toggle("hide",y>ly&&y>300); ly=y; },{passive:true});
+
+/* reveal */
+let io; function observe(){ if(!("IntersectionObserver" in window)){ $$(".rv").forEach(x=>x.classList.add("in")); return; }
+  io=io||new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} }),{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+  $$(".rv:not(.in)").forEach(x=>io.observe(x)); }
+
+/* countdown — rolling end of the month */
+function tick(){ const now=new Date(), end=new Date(now.getFullYear(),now.getMonth()+1,1); let s=Math.max(0,(end-now)/1000|0);
+  $("#cd").textContent=s/86400|0; s%=86400; $("#ch").textContent=String(s/3600|0).padStart(2,"0"); s%=3600; $("#cm").textContent=String(s/60|0).padStart(2,"0"); $("#cs").textContent=String(s%60).padStart(2,"0"); }
+setInterval(tick,1000); tick();
+
+/* count-up */
+const cu=$("[data-count]"); let cuDone=false;
+new IntersectionObserver(es=>{ if(es[0].isIntersecting&&!cuDone){ cuDone=true; const to=+cu.dataset.count; let i=0; const iv=setInterval(()=>{ cu.textContent=++i; if(i>=to) clearInterval(iv); },60);} }).observe(cu);
+
+/* static art */
+$("#offerTire").innerHTML=`<img src="img/tyre-sport.jpg" alt="">`;
+$("#offerBatt").innerHTML=`<img src="img/battery.jpg" alt="">`;
+$("#whyPair").innerHTML=`<img src="img/tyre-touring.jpg" alt=""><img src="img/tyre-sport.jpg" alt="" style="transform:scaleX(-1)">`;
+$("#fLogo").innerHTML=$(".logo svg").outerHTML;
+const bl=["michelin:MICHELIN","bridgestone:BRIDGESTONE","pirelli:PIRELLI","marshal:MARSHAL","petlas:petlas","acdelco:ACDelco","chloride:CHLORIDE","starmaxx:STARMAXX"].map(x=>{const[c,n]=x.split(":");return `<span class="bw ${c}">${n}</span>`}).join("");
+$("#brandsA").innerHTML=bl; $("#brandsB").innerHTML=bl;
+$("#yr").textContent=new Date().getFullYear();
+
+applyText(); setMode(MODE); observe();
+</script>
+</body>
+</html>
