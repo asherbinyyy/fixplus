@@ -419,8 +419,12 @@ html[dir="rtl"] .part.on{transform:translateX(-4px)}
 @media (max-width:860px){.reviews{grid-template-columns:1fr}}
 
 /* visit / contact */
+/* visit section: full-bleed black, flows into the footer */
+#visit{position:relative;isolation:isolate;background:var(--ink);box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax)}
+#visit::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:60%;background:radial-gradient(50% 60% at 50% 0%,rgba(227,20,27,.16),transparent 70%);pointer-events:none}
+#visit+*{margin-top:0}
 .visit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.visit-card{border-radius:28px;padding:clamp(24px,4vw,44px);background:var(--ink);color:#fff;display:flex;flex-direction:column;gap:22px;position:relative;overflow:hidden}
+.visit-card{border-radius:28px;padding:clamp(24px,4vw,44px);background:linear-gradient(160deg,#1c1c1f 0%,#121214 70%);border:1px solid rgba(255,255,255,.08);color:#fff;display:flex;flex-direction:column;gap:22px;position:relative;overflow:hidden}
 .visit-card h2{font-size:clamp(36px,4.6vw,64px)}
 .contact-rows{display:grid;gap:10px}
 .crow{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line-d);transition:background .2s}
@@ -445,7 +449,7 @@ textarea.inp{height:110px;padding:14px 16px;resize:vertical}
 .form-card .btn{width:100%;margin-top:12px}
 .note{font-size:12px;color:var(--mute);margin-top:10px;text-align:center}
 /* ===== quote form (dark) ===== */
-.qf{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;padding:clamp(24px,4vw,44px);background:linear-gradient(160deg,#1f1f22 0%,#0e0e10 62%);color:#fff;border:1px solid rgba(255,255,255,.06)}
+.qf{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;padding:clamp(24px,4vw,44px);background:linear-gradient(160deg,#1f1f22 0%,#121214 62%);color:#fff;border:1px solid rgba(255,255,255,.08)}
 .qf::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,transparent,var(--red) 30%,var(--red) 70%,transparent)}
 .qf-glow{position:absolute;z-index:-1;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(227,20,27,.26),transparent 65%);top:-220px;inset-inline-end:-170px;pointer-events:none}
 .qf-tyre{position:absolute;z-index:-1;width:250px;top:-36px;inset-inline-end:-80px;opacity:.32;transform:rotate(-14deg);-webkit-mask:radial-gradient(closest-side,#000 55%,transparent 95%);mask:radial-gradient(closest-side,#000 55%,transparent 95%);pointer-events:none}
@@ -499,6 +503,7 @@ html[dir="rtl"] .qf-send:hover .ar{transform:scaleX(-1) translateX(4px)}
 
 /* footer */
 footer{background:var(--ink);color:rgba(255,255,255,.7);padding-block:56px 28px;margin-top:clamp(64px,9vw,120px)}
+main:has(#visit:last-child)+footer{margin-top:0;border-top:1px solid rgba(255,255,255,.08)}
 .f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;padding-bottom:40px;border-bottom:1px solid var(--line-d)}
 .f-top h5{color:#fff;font-size:13px;font-weight:700;margin-bottom:12px}
 .f-top a{display:block;padding:4px 0;font-size:14px;transition:color .2s}
