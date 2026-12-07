@@ -427,6 +427,10 @@ html[dir="rtl"] .part.on{transform:translateX(-4px)}
 .crow:hover{background:rgba(255,255,255,.12)}
 .crow i{width:44px;height:44px;border-radius:12px;background:var(--red);display:grid;place-items:center;flex:none}
 .crow i svg{width:20px;height:20px}
+.crow em{display:flex;align-items:center;gap:6px;font-style:normal;font-size:12px;color:rgba(255,255,255,.55);margin-top:3px}
+a.crow em::after{content:"\2197";font-size:11px}
+.open-now .dot{margin:0}
+.closed .dot{background:#ff5a5f;animation:none;box-shadow:none}
 .crow small{display:block;font-size:12px;color:rgba(255,255,255,.55)}
 .crow b{font-size:16px}
 .crow .ltr{direction:ltr;display:inline-block}
@@ -450,6 +454,7 @@ html[lang="ar"] .qf h3{text-transform:none}
 .qf h3 .red{color:var(--red)}
 .qf p.s{color:rgba(255,255,255,.6);margin:12px 0 28px;max-width:360px}
 .qf-step{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13.5px;margin:0 0 12px;color:rgba(255,255,255,.88)}
+.qf-step small{font-weight:500;font-size:12px;color:rgba(255,255,255,.45)}
 .qf-step b{font-family:"Chivo";font-size:11px;letter-spacing:.12em;color:var(--red)}
 .qf-step::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.1)}
 .qf-svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:26px}
@@ -465,6 +470,14 @@ html[lang="ar"] .qf h3{text-transform:none}
 .qf-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .qf-grid .full{grid-column:1/-1}
 .qf.no-size .f-size{display:none}
+
+.fl-sel{width:100%;height:60px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#fff;padding:24px 16px 8px;text-align:start;transition:border-color .2s,background .2s}
+.fl-sel:hover,.fl-sel[aria-expanded="true"]{border-color:var(--red);background:rgba(255,255,255,.08)}
+.fl-sel b{display:block;font-size:15px;font-weight:500;unicode-bidi:isolate;min-height:20px}
+.fl-sel.has span{top:9px;font-size:11px;font-weight:700;color:var(--red)}
+.fl-sel .cv{position:absolute;inset-inline-end:18px;top:50%;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);opacity:.55;transition:transform .25s}
+.fl-sel[aria-expanded="true"] .cv{transform:translateY(-30%) rotate(-135deg)}
+
 .qf.no-size .f-car{grid-column:1/-1}
 .fl{position:relative;display:block}
 .fl input,.fl textarea{width:100%;height:60px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#fff;padding:24px 16px 8px;font-size:15px;transition:border-color .2s,background .2s}
@@ -670,7 +683,7 @@ html[dir="rtl"] .qv-info h3{text-align:right}
     <div class="hero-grain"></div>
     <div class="wrap hero-in">
       <div class="hero-copy">
-        <span class="pill"><span class="dot"></span><span data-t="hero_pill"></span></span>
+        <span class="pill" id="heroPill"><span class="dot"></span><span id="heroPillT"></span></span>
         <h1 class="display" data-t-html="hero_h1"></h1>
         <p class="lede" data-t="hero_lede"></p>
         <div class="ctas">
@@ -833,7 +846,7 @@ html[dir="rtl"] .qv-info h3{text-align:right}
         <span class="eyebrow mono" data-t="vis_eye"></span>
         <h2 class="display" data-t-html="vis_h"></h2>
         <div class="contact-rows">
-          <a class="crow" href="https://maps.app.goo.gl/CpK68bivprSm11Uc8" target="_blank" rel="noopener"><i><svg><use href="#i-pin"/></svg></i><div><small data-t="c_loc"></small><b data-t="c_loc_v"></b></div></a>
+          <a class="crow" href="https://maps.app.goo.gl/MrBhcQERZ6t336Qo8" target="_blank" rel="noopener"><i><svg><use href="#i-pin"/></svg></i><div><b data-t="c_loc_v"></b></div></a>
           <a class="crow" href="tel:+201276172120"><i><svg><use href="#i-phone"/></svg></i><div><small data-t="c_call"></small><b class="ltr">0127 617 2120</b></div></a>
           <a class="crow js-wa" href="#"><i style="background:#25D366"><svg><use href="#i-wa"/></svg></i><div><small data-t="c_wa"></small><b data-t="c_wa_v"></b></div></a>
           <a class="crow" href="https://www.instagram.com/fixplus.eg/" target="_blank" rel="noopener"><i><svg><use href="#i-ig"/></svg></i><div><small>Instagram</small><b class="ltr">@fixplus.eg</b></div></a>
@@ -845,19 +858,22 @@ html[dir="rtl"] .qv-info h3{text-align:right}
         <span class="eyebrow mono" data-t="form_eye"></span>
         <h3 data-t-html="form_h"></h3>
         <p class="s" data-t="form_s"></p>
-        <div class="qf-step"><b>01</b><span data-t="form_q1"></span></div>
-        <div class="qf-svc" role="radiogroup">
-          <label><input type="radio" name="svc" value="t" checked><span><svg><use href="#i-wheel"/></svg><b data-t="svc_t"></b></span></label>
-          <label><input type="radio" name="svc" value="b"><span><svg><use href="#i-battery"/></svg><b data-t="svc_b"></b></span></label>
-          <label><input type="radio" name="svc" value="w"><span><svg><use href="#i-balance"/></svg><b data-t="svc_w"></b></span></label>
-          <label><input type="radio" name="svc" value="o"><span><svg><use href="#i-plus"/></svg><b data-t="svc_o"></b></span></label>
+        <div class="qf-step"><b>01</b><span data-t="form_q1"></span><small data-t="form_q1s"></small></div>
+        <div class="qf-svc" role="group">
+          <label><input type="checkbox" name="svc" value="t" checked><span><svg><use href="#i-wheel"/></svg><b data-t="svc_t"></b></span></label>
+          <label><input type="checkbox" name="svc" value="b"><span><svg><use href="#i-battery"/></svg><b data-t="svc_b"></b></span></label>
+          <label><input type="checkbox" name="svc" value="w"><span><svg><use href="#i-balance"/></svg><b data-t="svc_w"></b></span></label>
+          <label><input type="checkbox" name="svc" value="o"><span><svg><use href="#i-plus"/></svg><b data-t="svc_o"></b></span></label>
         </div>
         <div class="qf-step"><b>02</b><span data-t="form_q2"></span></div>
         <div class="qf-grid">
           <label class="fl"><input name="name" required placeholder=" " autocomplete="name"><span data-t="ph_name"></span></label>
           <label class="fl"><input name="phone" type="tel" required placeholder=" " inputmode="tel" autocomplete="tel" class="ltr-in"><span data-t="ph_phone"></span></label>
           <label class="fl f-car"><input name="car" placeholder=" "><span data-t="ph_car"></span></label>
-          <label class="fl f-size"><input name="size" placeholder=" " class="ltr-in" list="sizeList" autocomplete="off"><span data-t="ph_size2"></span><datalist id="sizeList"></datalist></label>
+          <div class="f-size">
+            <button type="button" class="fl fl-sel" data-dd="qf-size" aria-haspopup="listbox" aria-expanded="false"><span data-t="ph_size2"></span><b id="sizeVal"></b><i class="cv"></i></button>
+            <input type="hidden" name="size" id="sizeIn">
+          </div>
           <label class="fl full"><textarea name="msg" placeholder=" " rows="3"></textarea><span data-t="ph_note"></span></label>
         </div>
         <button class="btn qf-send" type="submit"><svg><use href="#i-wa"/></svg><span data-t="form_btn"></span><svg class="flip ar"><use href="#i-arrow"/></svg></button>
@@ -881,7 +897,7 @@ html[dir="rtl"] .qv-info h3{text-align:right}
       </div>
       <div><h5 data-t="f_shop"></h5><a href="#shop" data-tab="tire" data-t="nav_tires"></a><a href="#shop" data-tab="battery" data-t="nav_batt"></a><a href="#offers" data-t="nav_offers"></a></div>
       <div><h5 data-t="f_svc"></h5><a href="#services" data-t="s1"></a><a href="#services" data-t="s2"></a><a href="#services" data-t="s3"></a></div>
-      <div><h5 data-t="f_help"></h5><a href="#visit" data-t="nav_contact"></a><a href="https://maps.app.goo.gl/CpK68bivprSm11Uc8" target="_blank" rel="noopener" data-t="c_loc"></a><a href="tel:+201276172120" dir="ltr" style="text-align:start">0127 617 2120</a></div>
+      <div><h5 data-t="f_help"></h5><a href="#visit" data-t="nav_contact"></a><a href="https://maps.app.goo.gl/MrBhcQERZ6t336Qo8" target="_blank" rel="noopener" data-t="c_loc"></a><a href="tel:+201276172120" dir="ltr" style="text-align:start">0127 617 2120</a></div>
     </div>
     <div class="f-big">FIXPLUS</div>
     <div class="f-bot">
@@ -985,9 +1001,9 @@ ar:{
   r2:"البطارية فصلت الصبح، كلمتهم على واتساب وفي أقل من ساعة كانت اتغيرت.",r2n:"سارة ك.",r2c:"كيا سيراتو",
   r3:"ترصيص وزوايا مظبوط، والعربية بقت ثابتة على الطريق السريع. أنصح بيهم.",r3n:"محمود ع.",r3c:"تويوتا كورولا",
   vis_eye:"زورنا",vis_h:"تعالى <span class='red'>خليها</span><br>علينا",
-  c_loc:"الفرع",c_loc_v:"افتح الموقع على الخريطة",c_call:"اتصل بينا",c_wa:"واتساب",c_wa_v:"ابعت رسالة دلوقتي",
-  form_h:"اطلب <span class='red'>عرض سعر</span>",form_eye:"على واتساب",form_q1:"محتاج إيه؟",form_q2:"بياناتك",svc_t:"إطارات",svc_b:"بطارية",svc_w:"ترصيص وزوايا",svc_o:"حاجة تانية",ph_size2:"مقاس الكاوتش",ph_note:"تفاصيل زيادة (اختياري)",form_s:"قولنا عربيتك والمقاس، ونرد عليك بأحسن سعر.",
-  ph_name:"الاسم",ph_phone:"رقم الموبايل",ph_car:"نوع العربية والموديل",ph_size:"مقاس الكاوتش (مثلًا 205/60R16)",ph_msg:"محتاج إيه؟",
+  c_loc:"الفرع · الوايلي",c_loc_v:"زورنا في الفرع",c_hours:"مواعيد العمل",c_hours_v:"الاثنين – السبت ١٠ ص – ١٠ م · الأحد إجازة",open_now:"مفتوح الآن",closed_now:"مغلق الآن · بنفتح ١٠ الصبح",hero_pill_c:"مقفولين دلوقتي · بنفتح ١٠ الصبح",wa_gen:"أهلًا FixPlus 👋\nحابب أستفسر عن خدمة.",c_call:"اتصل بينا",c_wa:"واتساب",c_wa_v:"ابعت رسالة دلوقتي",
+  form_h:"اطلب <span class='red'>عرض سعر</span>",form_eye:"على واتساب",form_q1:"محتاج إيه؟",form_q1s:"(تقدر تختار أكتر من خدمة)",form_q2:"بياناتك",svc_t:"إطارات",svc_b:"بطارية",svc_w:"ترصيص وزوايا",svc_o:"خدمات أخرى",ph_size2:"مقاس الكاوتش",size_unk:"لا أعرف المقاس",ph_note:"تفاصيل زيادة (اختياري)",form_s:"قولنا عربيتك والمقاس، ونرد عليك بأحسن سعر.",
+  ph_name:"الاسم",ph_phone:"رقم الموبايل",ph_car:"موديل العربية وسنة الصنع",ph_size:"مقاس الكاوتش (مثلًا 205/60R16)",ph_msg:"محتاج إيه؟",
   form_btn:"ابعت على واتساب",form_note:"الطلب بيتبعت لواتساب FixPlus مباشرة.",
   f_about:"أجود أنواع الإطارات والبطاريات بأحسن خدمة تأمنك أنت وعربيتك على الطريق.",f_shop:"المتجر",f_svc:"الخدمات",f_help:"مساعدة",
   rights:"كل الحقوق محفوظة",credit:"تصميم وتطوير 3XA Digital",
@@ -1033,9 +1049,9 @@ en:{
   r2:"Battery died in the morning. Messaged on WhatsApp and it was replaced in under an hour.",r2n:"Sara K.",r2c:"Kia Cerato",
   r3:"Spot-on balancing and alignment — the car is rock steady on the highway now.",r3n:"Mahmoud A.",r3c:"Toyota Corolla",
   vis_eye:"Visit us",vis_h:"Drop by,<br>we've <span class='red'>got</span> it",
-  c_loc:"Branch",c_loc_v:"Open in Google Maps",c_call:"Call us",c_wa:"WhatsApp",c_wa_v:"Send a message now",
-  form_h:"Get a <span class='red'>quote</span>",form_eye:"Via WhatsApp",form_q1:"What do you need?",form_q2:"Your details",svc_t:"Tyres",svc_b:"Battery",svc_w:"Balancing & alignment",svc_o:"Something else",ph_size2:"Tyre size",ph_note:"Anything else? (optional)",form_s:"Tell us your car and size — we'll reply with our best price.",
-  ph_name:"Name",ph_phone:"Mobile number",ph_car:"Car make & model",ph_size:"Tire size (e.g. 205/60R16)",ph_msg:"What do you need?",
+  c_loc:"Branch · El Weili",c_loc_v:"Visit our branch",c_hours:"Opening hours",c_hours_v:"Mon – Sat 10am – 10pm · Sunday closed",open_now:"Open now",closed_now:"Closed now · opens 10am",hero_pill_c:"Closed now · opens 10am",wa_gen:"Hi FixPlus 👋\nI'd like to ask about a service.",c_call:"Call us",c_wa:"WhatsApp",c_wa_v:"Send a message now",
+  form_h:"Get a <span class='red'>quote</span>",form_eye:"Via WhatsApp",form_q1:"What do you need?",form_q1s:"(pick one or more)",form_q2:"Your details",svc_t:"Tyres",svc_b:"Battery",svc_w:"Balancing & alignment",svc_o:"Other services",ph_size2:"Tyre size",size_unk:"I don't know my size",ph_note:"Anything else? (optional)",form_s:"Tell us your car and size — we'll reply with our best price.",
+  ph_name:"Name",ph_phone:"Mobile number",ph_car:"Car model & year",ph_size:"Tire size (e.g. 205/60R16)",ph_msg:"What do you need?",
   form_btn:"Send on WhatsApp",form_note:"Your request goes straight to FixPlus on WhatsApp.",
   f_about:"The best tires and batteries, with service that keeps you and your car safe on the road.",f_shop:"Shop",f_svc:"Services",f_help:"Help",
   rights:"All rights reserved",credit:"Designed & built by 3XA Digital",
@@ -1129,6 +1145,7 @@ const tireName=p=>`${p.brand} ${p.name}${p.cat==="tire"?" "+p.size:` ${p.amp}Ah 
 
 /* ================= RENDER ================= */
 function applyText(){
+  const sv=document.getElementById("sizeIn")?.value; if(sv==="?") document.getElementById("sizeVal").textContent=(T[LANG]||{}).size_unk;
   document.documentElement.lang=LANG; document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
   $("#langBtn").textContent = LANG==="ar" ? "EN" : "عربي";
   $$("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
@@ -1260,7 +1277,13 @@ function renderCart(){
   const msg=`${t("wa_hi")}\n${t("wa_order")}\n`+ids.map(id=>{const p=P.find(x=>x.id===id);return `• ${CART[id]} × ${tireName(p)} — ${fmt(p.price*CART[id])} ${t("egp")}`}).join("\n")+`\n${t("wa_total")}: ${fmt(total)} ${t("egp")}`;
   $("#checkout").href=wa(msg); $("#checkout").target="_blank";
 }
-function bindWA(){ $$(".js-wa").forEach(a=>{a.href=wa(t("wa_hi"));a.target="_blank";a.rel="noopener"}); }
+/* open/closed from Cairo time: Mon-Sat 10:00-22:00, Sunday closed */
+function isOpen(){ const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Cairo",weekday:"short",hour:"numeric",hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const h=+p.hour%24; return p.weekday!=="Sun" && h>=10 && h<22; }
+function renderOpen(){ const o=isOpen();
+  $("#heroPillT").textContent=t(o?"hero_pill":"hero_pill_c"); $("#heroPill").classList.toggle("closed",!o);
+  const e=$(".open-now"); if(e){ e.classList.toggle("closed",!o); e.querySelector(".on-txt").textContent=t(o?"open_now":"closed_now"); } }
+function bindWA(){ renderOpen(); $$(".js-wa").forEach(a=>{a.href=wa(t("wa_gen"));a.target="_blank";a.rel="noopener"}); }
 
 /* ================= INTERACTIONS ================= */
 function add(id,q=1){
@@ -1310,6 +1333,7 @@ document.addEventListener("click",e=>{
     if(id.startsWith("sf-")){ const k=id.slice(3); openDD(ddb,t(SFK[k].lab),sfOpts(k),SF[k],v=>{ SF[k]=v; fillShowFilters(); renderShow(); }); }
     else if(id==="sh-b"){ const inCat=P.filter(p=>p.cat===CAT), bs=[...new Set(inCat.map(p=>p.brand))];
       openDD(ddb,t("by_brand"),[{v:"",label:t("all_brands"),n:inCat.length}].concat(bs.map(b=>({v:b,label:b,n:inCat.filter(p=>p.brand===b).length}))),BRANDF||"",v=>{ BRANDF=v||null; renderChips(); renderGrid(); }); }
+    else if(id==="qf-size"){ openDD(ddb,t("ph_size2"),SIZES.map(v=>({v,label:v})).concat([{v:"?",label:t("size_unk")}]),$("#sizeIn").value,setSize); }
     else if(id==="sh-s"){ openDD(ddb,t("sort_by"),["pop","lo","hi"].map(k=>({v:k,label:t("sort_"+k)})),SORT,v=>{ SORT=v; renderChips(); renderGrid(); }); }
     return; }
   if(DD && !e.target.closest("#ddPop")) closeDD();
@@ -1334,11 +1358,14 @@ $("#prev").onclick=()=>go(SHOW_I+(LANG==="ar"?1:-1)); $("#next").onclick=()=>go(
 let st; $("#track").addEventListener("scroll",()=>{ cancelAnimationFrame(st); st=requestAnimationFrame(mark); },{passive:true});
 addEventListener("resize",()=>go(SHOW_I,false));
 /* tyre size: type freely or pick a size we stock */
-$("#sizeList").innerHTML=[...new Set(P.filter(p=>p.cat==="tire").map(p=>p.size))].sort().map(v=>`<option value="${v}">`).join("");
-/* battery requests don't need a tyre size */
-$("#contactForm").addEventListener("change",e=>{ if(e.target.name!=="svc") return; const f=$("#contactForm"), bat=e.target.value==="b"; f.classList.toggle("no-size",bat); f.size.disabled=bat; });
+const SIZES=[...new Set(P.filter(p=>p.cat==="tire").map(p=>p.size))].sort();
+function setSize(v){ $("#sizeIn").value=v; $("#sizeVal").textContent = !v?"" : v==="?"?t("size_unk") : v;
+  $("#contactForm .fl-sel").classList.toggle("has",!!v); }
+/* tyre size only when tyres are among the chosen services */
+$("#contactForm").addEventListener("change",e=>{ if(e.target.name!=="svc") return; const f=$("#contactForm"), tyre=f.querySelector('[name="svc"][value="t"]').checked; f.classList.toggle("no-size",!tyre); f.size.disabled=!tyre; });
 $("#contactForm").onsubmit=e=>{ e.preventDefault(); const d=Object.fromEntries(new FormData(e.target));
-  const msg=`${t("wa_hi")}\n${t("form_q1")} ${t("svc_"+(d.svc||"o"))}\n${t("ph_name")}: ${d.name}\n${t("ph_phone")}: ${d.phone}${d.car?`\n${t("ph_car")}: ${d.car}`:""}${d.size?`\n${t("ph_size2")}: ${d.size}`:""}${d.msg?`\n${d.msg}`:""}`;
+  const svcs=new FormData(e.target).getAll("svc").map(v=>t("svc_"+v)).join(LANG==="ar"?"، ":", ");
+  const msg=`${t("wa_hi")}${svcs?`\n${t("form_q1")} ${svcs}`:""}\n${t("ph_name")}: ${d.name}\n${t("ph_phone")}: ${d.phone}${d.car?`\n${t("ph_car")}: ${d.car}`:""}${(()=>{ const z=d.size==="?"?t("size_unk"):d.size; return z?`\n${t("ph_size2")}: ${z}`:""; })()}${d.msg?`\n${d.msg}`:""}`;
   window.open(wa(msg),"_blank","noopener"); };
 
 /* hero: video if configured, otherwise cinematic Ken Burns slideshow */
