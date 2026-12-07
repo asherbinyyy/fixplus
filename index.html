@@ -24,8 +24,10 @@
 }
 html[lang="ar"]{--display:"Cairo","Chivo",system-ui,sans-serif;--wide:"Cairo","Archivo",system-ui,sans-serif;--body:"Cairo","Geist",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overscroll-behavior-x:none}
+html,body{max-width:100%;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
 img,svg{display:block;max-width:100%}
 svg{direction:ltr;unicode-bidi:isolate}
 button,select,input,textarea{font:inherit;color:inherit}
@@ -91,8 +93,8 @@ html[lang="ar"] .nav{letter-spacing:0;font-size:15px}
 .call-pill svg{width:15px;height:15px}
 @media (max-width:980px){.nav{display:none}.burger{display:grid}.hdr{grid-template-columns:auto auto;justify-content:space-between}}
 
-.drawer-nav{position:fixed;inset:0;z-index:60;background:var(--ink);color:#fff;padding:96px var(--pad) 32px;display:flex;flex-direction:column;gap:6px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.22,1,.36,1)}
-.drawer-nav.open{transform:none}
+.drawer-nav{position:fixed;inset:0;z-index:60;background:var(--ink);color:#fff;padding:96px var(--pad) 32px;display:flex;flex-direction:column;gap:6px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.22,1,.36,1),visibility 0s .5s;visibility:hidden}
+.drawer-nav.open{transform:none;visibility:visible;transition-delay:0s}
 .drawer-nav a{font-family:var(--display);font-size:34px;font-weight:800;padding:8px 0;border-bottom:1px solid var(--line-d)}
 .drawer-nav .close{position:absolute;top:18px;inset-inline-end:var(--pad)}
 
@@ -368,7 +370,7 @@ html[dir="rtl"] .count{justify-content:flex-end}
 @media (max-width:560px){.svc-grid{grid-template-columns:1fr}.svc.wide{grid-column:auto}.svc{min-height:230px}}
 
 /* why (from his "اختار اللي يعيش معاك" post) */
-.why{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
 .why-art{position:relative;aspect-ratio:1;background:#141416;box-shadow:inset 0 -6px 0 var(--red);border-radius:28px;overflow:hidden;display:grid;place-items:center}
 .why-art::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 55%,#4a4a4e 0%,#1c1c1e 70%)}
 .why-art .pair{position:relative;display:flex;gap:0;width:92%;margin-top:4%}
@@ -377,12 +379,12 @@ html[dir="rtl"] .count{justify-content:flex-end}
 .why-art .l1{top:12%;inset-inline-start:8%}.why-art .l2{top:12%;inset-inline-end:8%}.why-art .l3{bottom:9%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff}
 .why h2{font-size:clamp(40px,5.4vw,76px)}
 .why-list{margin-top:30px;display:grid;gap:4px}
-.why-item{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.why-item{display:grid;grid-template-columns:52px minmax(0,1fr);overflow-wrap:break-word;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
 .why-item i{width:52px;height:52px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center}
 .why-item i svg{width:24px;height:24px}
 .why-item h4{font-family:var(--display);font-weight:800;font-size:19px}
 .why-item p{color:var(--ink-2);font-size:14.5px}
-@media (max-width:860px){.why{grid-template-columns:1fr}}
+@media (max-width:860px){.why{grid-template-columns:minmax(0,1fr)}}
 
 /* tire size explainer */
 .decode{background:var(--paper-2);border-radius:28px;padding:clamp(24px,5vw,60px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:center}
@@ -522,9 +524,9 @@ main:has(#visit:last-child)+footer{margin-top:0;border-top:1px solid rgba(255,25
 /* cart drawer */
 .scrim{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 .scrim.on{opacity:1;visibility:visible;transition:opacity .35s}
-.cart{position:fixed;top:0;bottom:0;inset-inline-end:0;z-index:71;width:min(440px,100%);background:var(--paper);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.cart{position:fixed;top:0;bottom:0;inset-inline-end:0;z-index:71;width:min(440px,100%);background:var(--paper);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .5s cubic-bezier(.22,1,.36,1),visibility 0s .5s;visibility:hidden}
 html[dir="rtl"] .cart{transform:translateX(-100%)}
-.cart.on{transform:none!important}
+.cart.on{transform:none!important;visibility:visible;transition-delay:0s}
 .cart-h{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
 .cart-h h3{font-family:var(--display);font-weight:900;font-size:24px}
 .cart-body{flex:1;overflow:auto;padding:12px 22px}
