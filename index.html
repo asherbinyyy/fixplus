@@ -887,6 +887,14 @@ html.d2 .newstore{display:block}
 .ns-t li::before{content:"";width:14px;height:8px;flex:none;background:var(--red);transform:skewX(-18deg)}
 @media (max-width:860px){.ns{grid-template-columns:1fr}.ns figure{aspect-ratio:4/3}}
 .szs-voice[hidden],.szs-voice:empty{display:none!important}
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:clamp(20px,3vw,32px)}
+.pager button{min-width:44px;height:44px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:15px;color:var(--ink);display:grid;place-items:center;transition:background .2s,color .2s,border-color .2s}
+.pager .pg-n.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.pager .pg-a svg{width:18px;height:18px}
+html[dir="rtl"] .pager .pg-a:not(.nx) svg,html[dir="ltr"] .pager .pg-a.nx svg{transform:none}
+html[dir="ltr"] .pager .pg-a:not(.nx) svg,html[dir="rtl"] .pager .pg-a.nx svg{transform:scaleX(-1)}
+.pager button:disabled{opacity:.35}
+.pager .pg-i{flex-basis:100%;text-align:center;font-size:13px;color:var(--mute);font-weight:600}
 </style>
 </head>
 <body>
@@ -1135,6 +1143,7 @@ html.d2 .newstore{display:block}
     </div>
     <div class="active-filter" id="activeFilter"><svg width="16" height="16"><use href="#i-wheel"/></svg><span id="afText"></span><button id="afClear" data-t="clear"></button></div>
     <div class="grid" id="grid"></div>
+    <nav class="pager" id="pager" aria-label="Pages" hidden></nav>
   </section>
 
   <!-- ===== OFFER ===== -->
@@ -1426,7 +1435,7 @@ ar:{
   rights:"كل الحقوق محفوظة",credit:"تصميم وتطوير 3XA Digital",
   demo:"وضع العرض:",demo_shop:"بالأسعار",demo_contact:"تواصل فقط",
   cart_h:"السلة",subtotal:"الإجمالي",fitting:"التركيب",free:"مجاني",checkout:"أكّد الطلب على واتساب",checkout_note:"الدفع عند الاستلام في الفرع.",empty:"السلة فاضية لسه.",
-  cls:"النوع",cls_car:"ملاكي",cls_4x4:"دفع رباعي",ls:"الحمولة/السرعة",load:"مؤشر الحمولة",speed:"مؤشر السرعة",warranty_v:"ضد عيوب الصناعة",more_b:"اعرف أكتر عن النقشة",more_pat:"عن النقشة",more_brand:"عن الماركة",made_in:"صنع في",back:"رجوع",v_btn:"بحث بالصوت",dz:"التصميم:",dz1:"الحالي",dz2:"المحل الجديد",d2_hero_pill:"ماركات أصلية · خدمة محترفة · رحلة أنعم",d2_hero_h1:"سوق <span class='red'>بأمان</span><br>لمسافة أبعد",d2_hero_lede:"إطارات وبطاريات من أكبر الماركات، بتركيب وترصيص على إيد فنيين فاهمين. FixPlus · إطارات وبطاريات.",pl1:"إطارات",pl1s:"كل الماركات",pl2:"بطاريات",pl2s:"فحص مجاني",pl3:"تركيب وترصيص",pl3s:"في نفس اليوم",pb_h:"طريق أحسن<br>قدامك",pv1:"ماركات أصلية",pv2:"خدمة محترفة",pv3:"رحلة أنعم",ns_eye:"قريبًا",ns_h:"فرعنا <span class='red'>الجديد</span>",ns_p:"محل جديد بالكامل، فيه كل الماركات قدامك على الرفوف، وركن انتظار مريح وانت بتركّب.",ns_1:"إطارات ميشلان وجوديير ومارشال وبيتلاس وكروسويند",ns_2:"بطاريات أصلية بضمان",ns_3:"تركيب وترصيص كمبيوتر",v_notyet:"{x} مش في قائمتنا لسه.",v_notyet2:"اختار مقاس الإطار المكتوب على جنب الإطار، أو ابعتلنا ونقولك المقاس:",v_orpick:"أو اختار موديل قريب:",v_hero:"دوّر بصوتك",v_hero_s:"قول موديل عربيتك",v_new:"جديد",v_ban:"اتكلم بدل ما تكتب",v_ban_s:"دوس وقول: «كورولا 2018»",v_try:"جرّب",v_ov_t:"بسمعك… قول موديل عربيتك وسنة الصنع",v_ex:"أو اختار مثال:",v_done:"خلصت",v_nosup:"البحث بالصوت مش متاح في المتصفح ده، اكتب موديل عربيتك.",v_for:"بندوّر على",v_listen:"بسمعك… قول موديل عربيتك (مثلًا: تويوتا كورولا) أو المقاس (مثلًا: ٢٠٥ ٥٥ ١٦)",v_heard:"سمعت",v_car_ok:"لقينا {n} إطار مناسب لعربيتك",v_size_ok:"لقينا {n} إطار بالمقاس ده",v_none:"المقاس ده مش متوفر دلوقتي، كلّمنا على واتساب ونوفّرهولك.",v_which:"أنهي موديل؟",v_miss:"ملقيناش العربية دي في القائمة.",v_wa:"ابعتها لنا على واتساب",v_perm:"لازم تسمح للموقع يستخدم المايك من إعدادات المتصفح.",v_err:"معرفناش نسمعك كويس، جرّب تاني.",cf_ph:"اكتب عربيتك وسنة الصنع… مثلًا: النترا 2017",cf_hint:"اكتب أو قول موديل عربيتك وسنة الصنع، ونقولك المقاس الأصلي وأنسب إطار ليها.",cf_year:"سنة الصنع؟",cf_oe:"المقاس الأصلي:",cf_all:"لقينا {n} إطار مناسب لعربيتك ↓",cf_none:"المقاسات دي مش متوفرة دلوقتي.",cf_note:"المقاسات تقريبية حسب الفئة؛ اتأكد من المكتوب على جنب الإطار.",cf_change:"تغيير",cf_now:"لحد دلوقتي",rec_best:"الأفضل لعربيتك",rec_value:"الأوفر",rec_bal:"اختيار متوازن",v_nospeech:"مسمعناش حاجة، دوس على المايك وجرّب تاني.",sz_t1:"بحث بمقاس الإطار",sz_t2:"ابحث بعربيتك",sz_beta:"تجربة",sz_w:"عرض قطاع الإطار",sz_r:"نسبة ارتفاع الإطار",sz_d:"قُطر الإطار",tech_normal:"إطار عادي",tech_rf:"إطار رن فلات",tech_mo:"إطار سيارة مرسيدس",tech_morf:"إطار سيارة مرسيدس رن فلات",tech_pncs:"إطار بتكنولوجيا الـ PNCS",tech_seal:"إطار بتكنولوجيا الـ Seal Inside",sz_c:"نوع الإطار",sz_pick:"اختار",sz_any:"الكل",sz_apply:"تطبيق الفلاتر",sz_clear:"إزالة الفلاتر",sz_help:"إزاي أعرف مقاس الإطار؟",sz_car:"العربية",sz_car_p:"اختار عربيتك ونطلعلك المقاسات المناسبة (تقريبية، اتأكد من جنب الإطار).",sz_fits:"المقاسات المناسبة",sz_for:"مقاسات",qty_set:"العدد",origin:"بلد الصنع",warranty:"الضمان",size:"المقاس",capacity:"السعة",add:"أضف للسلة",
+  cls:"النوع",cls_car:"ملاكي",cls_4x4:"دفع رباعي",ls:"الحمولة/السرعة",load:"مؤشر الحمولة",speed:"مؤشر السرعة",warranty_v:"ضد عيوب الصناعة",more_b:"اعرف أكتر عن النقشة",more_pat:"عن النقشة",more_brand:"عن الماركة",made_in:"صنع في",back:"رجوع",v_btn:"بحث بالصوت",dz:"التصميم:",dz1:"الحالي",dz2:"المحل الجديد",d2_hero_pill:"ماركات أصلية · خدمة محترفة · رحلة أنعم",d2_hero_h1:"سوق <span class='red'>بأمان</span><br>لمسافة أبعد",d2_hero_lede:"إطارات وبطاريات من أكبر الماركات، بتركيب وترصيص على إيد فنيين فاهمين. FixPlus · إطارات وبطاريات.",pl1:"إطارات",pl1s:"كل الماركات",pl2:"بطاريات",pl2s:"فحص مجاني",pl3:"تركيب وترصيص",pl3s:"في نفس اليوم",pb_h:"طريق أحسن<br>قدامك",pv1:"ماركات أصلية",pv2:"خدمة محترفة",pv3:"رحلة أنعم",ns_eye:"قريبًا",ns_h:"فرعنا <span class='red'>الجديد</span>",ns_p:"محل جديد بالكامل، فيه كل الماركات قدامك على الرفوف، وركن انتظار مريح وانت بتركّب.",ns_1:"إطارات ميشلان وجوديير ومارشال وبيتلاس وكروسويند",ns_2:"بطاريات أصلية بضمان",ns_3:"تركيب وترصيص كمبيوتر",v_notyet:"{x} مش في قائمتنا لسه.",v_notyet2:"اختار مقاس الإطار المكتوب على جنب الإطار، أو ابعتلنا ونقولك المقاس:",v_orpick:"أو اختار موديل قريب:",v_hero:"دوّر بصوتك",v_hero_s:"قول موديل عربيتك",v_new:"جديد",v_ban:"اتكلم بدل ما تكتب",v_ban_s:"دوس وقول: «كورولا 2018»",v_try:"جرّب",v_ov_t:"بسمعك… قول موديل عربيتك وسنة الصنع",v_ex:"أو اختار مثال:",v_done:"خلصت",v_nosup:"البحث بالصوت مش متاح في المتصفح ده، اكتب موديل عربيتك.",v_for:"بندوّر على",v_listen:"بسمعك… قول موديل عربيتك (مثلًا: تويوتا كورولا) أو المقاس (مثلًا: ٢٠٥ ٥٥ ١٦)",v_heard:"سمعت",v_car_ok:"لقينا {n} إطار مناسب لعربيتك",v_size_ok:"لقينا {n} إطار بالمقاس ده",v_none:"المقاس ده مش متوفر دلوقتي، كلّمنا على واتساب ونوفّرهولك.",v_which:"أنهي موديل؟",v_miss:"ملقيناش العربية دي في القائمة.",v_wa:"ابعتها لنا على واتساب",v_perm:"لازم تسمح للموقع يستخدم المايك من إعدادات المتصفح.",v_err:"معرفناش نسمعك كويس، جرّب تاني.",cf_ph:"اكتب عربيتك وسنة الصنع… مثلًا: النترا 2017",cf_hint:"اكتب أو قول موديل عربيتك وسنة الصنع، ونقولك المقاس الأصلي وأنسب إطار ليها.",cf_year:"سنة الصنع؟",cf_oe:"المقاس الأصلي:",cf_all:"لقينا {n} إطار مناسب لعربيتك ↓",cf_none:"المقاسات دي مش متوفرة دلوقتي.",cf_note:"المقاسات تقريبية حسب الفئة؛ اتأكد من المكتوب على جنب الإطار.",cf_change:"تغيير",cf_now:"لحد دلوقتي",rec_best:"الأفضل لعربيتك",rec_value:"الأوفر",rec_bal:"اختيار متوازن",v_nospeech:"مسمعناش حاجة، دوس على المايك وجرّب تاني.",sz_t1:"بحث بمقاس الإطار",sz_t2:"ابحث بعربيتك",pg_prev:"الصفحة السابقة",pg_next:"الصفحة التالية",pg_of:"من",sz_beta:"تجربة",sz_w:"عرض قطاع الإطار",sz_r:"نسبة ارتفاع الإطار",sz_d:"قُطر الإطار",tech_normal:"إطار عادي",tech_rf:"إطار رن فلات",tech_mo:"إطار سيارة مرسيدس",tech_morf:"إطار سيارة مرسيدس رن فلات",tech_pncs:"إطار بتكنولوجيا الـ PNCS",tech_seal:"إطار بتكنولوجيا الـ Seal Inside",sz_c:"نوع الإطار",sz_pick:"اختار",sz_any:"الكل",sz_apply:"تطبيق الفلاتر",sz_clear:"إزالة الفلاتر",sz_help:"إزاي أعرف مقاس الإطار؟",sz_car:"العربية",sz_car_p:"اختار عربيتك ونطلعلك المقاسات المناسبة (تقريبية، اتأكد من جنب الإطار).",sz_fits:"المقاسات المناسبة",sz_for:"مقاسات",qty_set:"العدد",origin:"بلد الصنع",warranty:"الضمان",size:"المقاس",capacity:"السعة",add:"أضف للسلة",
   desc_tire:"إطار {b} {n} مقاس {s}. تركيب وترصيص مجاني في الفرع.",
   desc_batt:"بطارية {b} {n} — ١٢ فولت، {a} أمبير. تركيب وفحص دينامو مجاني.",
   wa_hi:"مرحبًا FixPlus 👋",wa_order:"أود طلب:",wa_total:"الإجمالي",wa_ask:"أود معرفة سعر وتوفر",wa_cfm:"برجاء تأكيد التوفر وموعد التركيب. شكرًا.",wa_q:"أود الحصول على عرض سعر لـ:",wa_q0:"أود الحصول على عرض سعر.",wa_name:"الاسم",wa_phone:"رقم الموبايل",wa_car:"السيارة",wa_size:"مقاس الإطار",wa_unk:"غير متأكد، برجاء المساعدة",wa_note:"ملاحظات",wa_thx:"شكرًا.",
@@ -1474,7 +1483,7 @@ en:{
   rights:"All rights reserved",credit:"Designed & built by 3XA Digital",
   demo:"Demo mode:",demo_shop:"With prices",demo_contact:"Contact only",
   cart_h:"Your cart",subtotal:"Subtotal",fitting:"Fitting",free:"Free",checkout:"Confirm order on WhatsApp",checkout_note:"Pay on collection at the branch.",empty:"Your cart is empty.",
-  cls:"Type",cls_car:"Passenger",cls_4x4:"4x4 / SUV",ls:"Load / speed",load:"Load index",speed:"Speed rating",warranty_v:"Manufacturing defects",more_b:"More about this tread",more_pat:"About the tread",more_brand:"About the brand",made_in:"Made in",back:"Back",v_btn:"Voice search",dz:"Design:",dz1:"Current",dz2:"New store",d2_hero_pill:"Quality brands · Expert service · A smoother journey",d2_hero_h1:"Drive <span class='red'>safer</span><br>further",d2_hero_lede:"Tires and batteries from the world's top brands, fitted and balanced by people who know cars. FixPlus · Tires & Batteries.",pl1:"Tires",pl1s:"All brands",pl2:"Batteries",pl2s:"Free check",pl3:"Fitting & balancing",pl3s:"Same day",pb_h:"Better roads<br>ahead",pv1:"Quality brands",pv2:"Expert service",pv3:"A smoother journey",ns_eye:"Coming soon",ns_h:"Our <span class='red'>new</span> store",ns_p:"A brand-new shop with every brand on the shelves in front of you, and a comfortable lounge while we fit your tires.",ns_1:"Michelin, Goodyear, Marshal, Petlas and Crosswind tires",ns_2:"Genuine batteries with warranty",ns_3:"Fitting and computer balancing",v_notyet:"{x} isn't on our list yet.",v_notyet2:"Search by the size printed on your tire, or message us and we'll tell you:",v_orpick:"Or pick a close model:",v_hero:"Search by voice",v_hero_s:"Just say your car",v_new:"New",v_ban:"Talk instead of typing",v_ban_s:"Tap and say: “Corolla 2018”",v_try:"Try it",v_ov_t:"Listening… say your car and year",v_ex:"Or pick an example:",v_done:"Done",v_nosup:"Voice search isn't available in this browser. Type your car instead.",v_for:"Searching for",v_listen:"Listening… say your car (e.g. Toyota Corolla) or a size (e.g. 205 55 16)",v_heard:"Heard",v_car_ok:"Found {n} tires that fit your car",v_size_ok:"Found {n} tires in that size",v_none:"That size isn't in stock right now. Message us on WhatsApp and we'll get it for you.",v_which:"Which model?",v_miss:"We couldn't find that car on our list.",v_wa:"Send it to us on WhatsApp",v_perm:"Please allow microphone access for this site in your browser settings.",v_err:"We couldn't hear you clearly. Try again.",cf_ph:"Type your car and year… e.g. Elantra 2017",cf_hint:"Type or say your car and year, and we'll show its factory size and the best tires for it.",cf_year:"Which year?",cf_oe:"Factory size:",cf_all:"{n} tires fit your car ↓",cf_none:"Those sizes aren't in stock right now.",cf_note:"Sizes are typical for most trims; check the size printed on your tire's sidewall.",cf_change:"Change",cf_now:"now",rec_best:"Top pick",rec_value:"Best value",rec_bal:"Balanced choice",v_nospeech:"We didn't hear anything. Tap the mic and try again.",sz_t1:"Search by tire size",sz_t2:"Search by car",sz_beta:"Beta",sz_w:"Section width",sz_r:"Aspect ratio",sz_d:"Rim diameter",tech_normal:"Standard tire",tech_rf:"Run-flat tire",tech_mo:"Mercedes (MO) tire",tech_morf:"Mercedes run-flat (MOE) tire",tech_pncs:"PNCS (noise-cancelling) tire",tech_seal:"Seal Inside tire",sz_c:"Tire type",sz_pick:"Select",sz_any:"Any",sz_apply:"Apply filters",sz_clear:"Clear filters",sz_help:"How do I check my tire size?",sz_car:"Car",sz_car_p:"Pick your car and we'll show the sizes that usually fit (check your tire's sidewall to be sure).",sz_fits:"Usual sizes",sz_for:"Sizes for",qty_set:"Qty",origin:"Made in",warranty:"Warranty",size:"Size",capacity:"Capacity",add:"Add to cart",
+  cls:"Type",cls_car:"Passenger",cls_4x4:"4x4 / SUV",ls:"Load / speed",load:"Load index",speed:"Speed rating",warranty_v:"Manufacturing defects",more_b:"More about this tread",more_pat:"About the tread",more_brand:"About the brand",made_in:"Made in",back:"Back",v_btn:"Voice search",dz:"Design:",dz1:"Current",dz2:"New store",d2_hero_pill:"Quality brands · Expert service · A smoother journey",d2_hero_h1:"Drive <span class='red'>safer</span><br>further",d2_hero_lede:"Tires and batteries from the world's top brands, fitted and balanced by people who know cars. FixPlus · Tires & Batteries.",pl1:"Tires",pl1s:"All brands",pl2:"Batteries",pl2s:"Free check",pl3:"Fitting & balancing",pl3s:"Same day",pb_h:"Better roads<br>ahead",pv1:"Quality brands",pv2:"Expert service",pv3:"A smoother journey",ns_eye:"Coming soon",ns_h:"Our <span class='red'>new</span> store",ns_p:"A brand-new shop with every brand on the shelves in front of you, and a comfortable lounge while we fit your tires.",ns_1:"Michelin, Goodyear, Marshal, Petlas and Crosswind tires",ns_2:"Genuine batteries with warranty",ns_3:"Fitting and computer balancing",v_notyet:"{x} isn't on our list yet.",v_notyet2:"Search by the size printed on your tire, or message us and we'll tell you:",v_orpick:"Or pick a close model:",v_hero:"Search by voice",v_hero_s:"Just say your car",v_new:"New",v_ban:"Talk instead of typing",v_ban_s:"Tap and say: “Corolla 2018”",v_try:"Try it",v_ov_t:"Listening… say your car and year",v_ex:"Or pick an example:",v_done:"Done",v_nosup:"Voice search isn't available in this browser. Type your car instead.",v_for:"Searching for",v_listen:"Listening… say your car (e.g. Toyota Corolla) or a size (e.g. 205 55 16)",v_heard:"Heard",v_car_ok:"Found {n} tires that fit your car",v_size_ok:"Found {n} tires in that size",v_none:"That size isn't in stock right now. Message us on WhatsApp and we'll get it for you.",v_which:"Which model?",v_miss:"We couldn't find that car on our list.",v_wa:"Send it to us on WhatsApp",v_perm:"Please allow microphone access for this site in your browser settings.",v_err:"We couldn't hear you clearly. Try again.",cf_ph:"Type your car and year… e.g. Elantra 2017",cf_hint:"Type or say your car and year, and we'll show its factory size and the best tires for it.",cf_year:"Which year?",cf_oe:"Factory size:",cf_all:"{n} tires fit your car ↓",cf_none:"Those sizes aren't in stock right now.",cf_note:"Sizes are typical for most trims; check the size printed on your tire's sidewall.",cf_change:"Change",cf_now:"now",rec_best:"Top pick",rec_value:"Best value",rec_bal:"Balanced choice",v_nospeech:"We didn't hear anything. Tap the mic and try again.",sz_t1:"Search by tire size",sz_t2:"Search by car",pg_prev:"Previous page",pg_next:"Next page",pg_of:"of",sz_beta:"Beta",sz_w:"Section width",sz_r:"Aspect ratio",sz_d:"Rim diameter",tech_normal:"Standard tire",tech_rf:"Run-flat tire",tech_mo:"Mercedes (MO) tire",tech_morf:"Mercedes run-flat (MOE) tire",tech_pncs:"PNCS (noise-cancelling) tire",tech_seal:"Seal Inside tire",sz_c:"Tire type",sz_pick:"Select",sz_any:"Any",sz_apply:"Apply filters",sz_clear:"Clear filters",sz_help:"How do I check my tire size?",sz_car:"Car",sz_car_p:"Pick your car and we'll show the sizes that usually fit (check your tire's sidewall to be sure).",sz_fits:"Usual sizes",sz_for:"Sizes for",qty_set:"Qty",origin:"Made in",warranty:"Warranty",size:"Size",capacity:"Capacity",add:"Add to cart",
   desc_tire:"{b} {n} in {s}. Free fitting and balancing at the branch.",
   desc_batt:"{b} {n} battery — 12V, {a}Ah. Free fitting and alternator check.",
   wa_hi:"Hi FixPlus 👋",wa_order:"I'd like to order:",wa_total:"Total",wa_ask:"Could you share the price and availability of",wa_cfm:"Please confirm availability and a fitting time. Thanks.",wa_q:"I'd like a quote for:",wa_q0:"I'd like a quote.",wa_name:"Name",wa_phone:"Mobile",wa_car:"Car",wa_size:"Tire size",wa_unk:"Not sure, please advise",wa_note:"Notes",wa_thx:"Thanks.",
@@ -1660,11 +1669,22 @@ function renderChips(){
   af.classList.remove("on");
   $("#szs").style.display=CAT==="tire"?"":"none"; if(!$("#szsRow").innerHTML||SZT==="size") renderSZ(); else if($("#carRes")) $("#carRes").innerHTML=carRes();
 }
+const PER=8; let PAGE=1, PSIG="";
+function goPage(n){ PAGE=n; renderGrid(); const g=$("#sbSum"); scrollTo({top:g.getBoundingClientRect().top+scrollY-90,behavior:"smooth"}); }
 function renderGrid(){
-  const items=list();
+  let items=list();
   const RK={}; if(SIZEF&&SIZEF.car&&SIZEF.sz) picks(SIZEF.sz).out.forEach(([p,k],i)=>RK[p.id]=[k,i]);
   if(SORT==="lo") items.sort((a,b)=>a.price-b.price); else if(SORT==="hi") items.sort((a,b)=>b.price-a.price); else items.sort((a,b)=>(RK[a.id]?RK[a.id][1]:9)-(RK[b.id]?RK[b.id][1]:9)||(b.best?1:0)-(a.best?1:0));
   $("#sbSum").innerHTML=`<b>${items.length}</b> ${t("sb_n")}${BRANDF?` · <span class="wm" style="font-weight:700;color:var(--ink)">${BRANDF}</span>`:""}`;
+  const sig=items.map(p=>p.id).join(",")+SORT; if(sig!==PSIG){ PSIG=sig; PAGE=1; }   // new search/filter/sort → back to page 1
+  const pages=Math.max(1,Math.ceil(items.length/PER)); PAGE=Math.min(PAGE,pages);
+  const pg=$("#pager"); pg.hidden=pages<2;
+  if(pages>1){ const nums=Array.from({length:pages},(_,i)=>i+1);
+    pg.innerHTML=`<button class="pg-a" data-pg="${PAGE-1}" ${PAGE===1?"disabled":""} aria-label="${t("pg_prev")}"><svg><use href="#i-arrow"/></svg></button>`
+      +nums.map(n=>`<button class="pg-n ${n===PAGE?"on":""}" data-pg="${n}" ${n===PAGE?'aria-current="page"':""}>${n}</button>`).join("")
+      +`<button class="pg-a nx" data-pg="${PAGE+1}" ${PAGE===pages?"disabled":""} aria-label="${t("pg_next")}"><svg><use href="#i-arrow"/></svg></button>`
+      +`<span class="pg-i">${(PAGE-1)*PER+1}–${Math.min(PAGE*PER,items.length)} ${t("pg_of")} ${items.length}</span>`; }
+  items=items.slice((PAGE-1)*PER,PAGE*PER);
   if(!items.length&&SIZEF&&SIZEF.car){ $("#grid").innerHTML=""; return; }
   if(!items.length){ $("#grid").innerHTML=`<div class="empty"><p style="margin-bottom:16px">${t("no_res")}</p><a href="#" class="btn btn-wa js-wa"><svg><use href="#i-wa"/></svg>${t("c_wa_v")}</a></div>`; bindWA(); return; }
   $("#grid").innerHTML=items.map(p=>{
@@ -1839,6 +1859,9 @@ function initMic(){
   const btn=$("#szsMic"); if(!SR||!btn) return; btn.hidden=false; btn.classList.toggle("on",!!REC);
   btn.onclick=()=>{ if(REC){ STOPREC(); return; } startRec(); };
 }
+const VDBG=/[?&]vdebug=1/.test(location.search);
+function vlog(m){ if(!VDBG) return; let b=document.getElementById("vdbg"); if(!b){ b=document.createElement("pre"); b.id="vdbg"; b.style.cssText="position:fixed;left:6px;right:6px;bottom:6px;z-index:9999;max-height:34vh;overflow:auto;background:rgba(0,0,0,.85);color:#7CFC9A;font:11px/1.35 ui-monospace,monospace;padding:8px;border-radius:8px;direction:ltr;text-align:left;white-space:pre-wrap;margin:0"; document.body.appendChild(b); }
+  b.textContent+=((performance.now()/1000).toFixed(2))+"s "+m+"\n"; b.scrollTop=1e9; }
 let VSID=0, VPEND=null, RECI=null, RUN=false, NEXT=null;
 /* One recognizer reused for every search (iPhone handles that far better than a new one each time).
    We never abort a session that already ended, we wait for the old one to finish before starting,
@@ -1849,16 +1872,17 @@ function getRec(fresh){
   return RECI;
 }
 function startRec(retry){
-  const sid=++VSID; clearTimeout(VPEND); clearTimeout(RECT); NEXT=null;
+  const sid=++VSID; clearTimeout(VPEND); clearTimeout(RECT); NEXT=null; vlog(`#${sid} tap${retry?' (retry)':''} RUN=${RUN} REC=${!!REC}`);
   const say=h=>{ const v=$("#szsVoice"); if(v){ v.hidden=!h; v.innerHTML=h||""; } };
   const ov=$("#vov"), ovT=$("#vovT"), ovH=$("#vovH"), mic=()=>$("#szsMic");
   const ovClose=()=>{ ov.classList.remove("on"); if(!$("#qv").classList.contains("on")) document.documentElement.classList.remove("lock"); };
   if(!retry){ ovT.textContent=t("v_ov_t"); ovH.textContent=""; ov.classList.remove("got"); ov.classList.add("on"); document.documentElement.classList.add("lock"); }
-  const rec=getRec(!!retry); REC=rec; let heard="", done=false, started=false, t0=0, wd=null;
+  // if the old one is still open, drop it and start a new one right inside this tap
+  const rec=getRec(!!retry||RUN); REC=rec; let heard="", done=false, started=false, t0=0, wd=null;
   rec.lang=LANG==="ar"?"ar-EG":"en-US";
   const live=()=>sid===VSID;
   const release=()=>{ clearTimeout(wd); if(REC===rec) REC=null; mic()&&mic().classList.remove("on"); };
-  const finish=()=>{ if(done||!live()) return;
+  const finish=()=>{ vlog(`#${sid} finish done=${done} live=${live()} heard="${heard}" started=${started}`); if(done||!live()) return;
     // ended almost at once with nothing heard: the recognizer is stuck, start over once with a new one
     if(!heard && !retry && (!started || Date.now()-t0<1200)){ done=true; clearTimeout(RECT); release(); startRec(true); return; }
     done=true; clearTimeout(RECT); release();
@@ -1867,23 +1891,22 @@ function startRec(retry){
       VPEND=setTimeout(()=>{ if(!live()) return; ovClose(); window.fpVoice(q); voiceScroll(); },600); }
     else { ovT.textContent=t("v_nospeech"); ov.classList.add("got"); VPEND=setTimeout(()=>{ if(live()) ovClose(); },1500); say(`<b>${t("v_nospeech")}</b>`); } };
   STOPREC=()=>{ if(!live()) return; if(RUN){ try{rec.stop();}catch(_){} } setTimeout(finish,700); };
-  rec.onstart=()=>{ RUN=true; if(!live()) return; started=true; t0=Date.now(); clearTimeout(wd); };
-  rec.onresult=e=>{ if(!live()) return;
+  rec.onstart=()=>{ vlog(`#${sid} onstart`); RUN=true; if(!live()) return; started=true; t0=Date.now(); clearTimeout(wd); };
+  rec.onresult=e=>{ vlog(`#${sid} result live=${live()} final=${e.results[e.results.length-1].isFinal} "${e.results[e.results.length-1][0].transcript}"`); if(!live()) return;
     const last=e.results[e.results.length-1], tr=last[0].transcript.trim(); if(tr) heard=tr;
     if($("#carIn")) $("#carIn").value=heard; ovH.textContent=heard;
     if(last.isFinal){ if(RUN){ try{rec.stop();}catch(_){} } setTimeout(finish,350); } };
-  rec.onerror=e=>{ if(!live()) return;
+  rec.onerror=e=>{ vlog(`#${sid} error ${e.error} live=${live()}`); if(!live()) return;
     if(e.error==="not-allowed"||e.error==="service-not-allowed"){ done=true; clearTimeout(RECT); release(); ovT.textContent=t("v_perm"); ov.classList.add("got"); VPEND=setTimeout(()=>{ if(live()) ovClose(); },2600); say(`<b>${t("v_perm")}</b>`); }
     else if(e.error!=="aborted") finish(); };
-  rec.onend=()=>{ RUN=false; const n=NEXT; NEXT=null; if(n) return n(); if(live()) finish(); };
+  rec.onend=()=>{ vlog(`#${sid} onend live=${live()}`); RUN=false; const n=NEXT; NEXT=null; if(n) return n(); if(live()) finish(); };
   RECT=setTimeout(()=>{ if(!live()) return; if(RUN){ try{rec.stop();}catch(_){} } setTimeout(finish,800); },8000);
   mic()&&mic().classList.add("on"); if(!retry) say("");
   const go=()=>{ if(!live()) return;
-    try{ rec.start(); }catch(err){ if(!retry){ done=true; release(); startRec(true); } else { done=true; release(); ovClose(); say(`<b>${t("v_err")}</b>`); } return; }
+    vlog(`#${sid} start()`); try{ rec.start(); }catch(err){ vlog(`#${sid} start threw ${err.name}`); if(!retry){ done=true; release(); startRec(true); } else { done=true; release(); ovClose(); say(`<b>${t("v_err")}</b>`); } return; }
     // no "start" from the phone within 2.5s: it silently refused, so retry once with a fresh recognizer
     wd=setTimeout(()=>{ if(live()&&!started) finish(); },2500); };
-  if(RUN){ NEXT=go; try{rec.stop();}catch(_){} setTimeout(()=>{ if(NEXT===go){ NEXT=null; RUN=false; go(); } },900); }   // previous one still closing
-  else go();
+  go();
 }
 
 /* ================= INTERACTIONS ================= */
@@ -1972,6 +1995,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#szsClr")){ SZ={w:"",r:"",d:"",c:"",car:"",sz:[]}; CARSEL=null; SIZEF=null; renderSZ(); renderChips(); renderGrid(); return; }
   const sfx=e.target.closest("[data-sfx]"); if(sfx){ SF[sfx.dataset.sfx]=""; fillShowFilters(); renderShow(); return; }
   if(e.target.closest("[data-sfclear]")){ SF={b:"",t:"",r:""}; fillShowFilters(); renderShow(); return; }
+  const pgb=e.target.closest("[data-pg]"); if(pgb&&!pgb.disabled){ goPage(+pgb.dataset.pg); return; }
   const dt=e.target.closest("[data-dot]"); if(dt){ go(+dt.dataset.dot); return; }
   const hs=e.target.closest("[data-slide]"); if(hs){ slideTo(+hs.dataset.slide); return; }
   const pt=e.target.closest("[data-k]"); if(pt){ const k=pt.dataset.k; $$("#code span[data-k]").forEach(s=>s.classList.toggle("on",s.dataset.k===k)); $$(".part").forEach(s=>s.classList.toggle("on",s.dataset.k===k)); }
