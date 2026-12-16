@@ -1866,9 +1866,11 @@ let VSID=0, VPEND=null, RECI=null, RUN=false, NEXT=null;
 /* One recognizer reused for every search (iPhone handles that far better than a new one each time).
    We never abort a session that already ended, we wait for the old one to finish before starting,
    and if a start silently does nothing we throw that recognizer away and try once with a fresh one. */
-function getRec(fresh){
-  if(fresh&&RECI){ try{RECI.onstart=RECI.onresult=RECI.onerror=RECI.onend=null; if(RUN) RECI.abort();}catch(_){} RECI=null; RUN=false; }
-  if(!RECI){ RECI=new SR(); RECI.maxAlternatives=1; RECI.continuous=false; RECI.interimResults=true; }
+function getRec(){
+  // iPhone: a recognizer that already finished starts again but hears nothing, so every search gets a new one.
+  // The old one is only cancelled if it's still open; one that already ended is left alone.
+  if(RECI){ const o=RECI; o.onstart=o.onresult=o.onerror=o.onend=null; if(RUN){ try{o.abort();}catch(_){} } }
+  RUN=false; RECI=new SR(); RECI.maxAlternatives=1; RECI.continuous=false; RECI.interimResults=true;
   return RECI;
 }
 function startRec(retry){
@@ -1878,10 +1880,10 @@ function startRec(retry){
   const ovClose=()=>{ ov.classList.remove("on"); if(!$("#qv").classList.contains("on")) document.documentElement.classList.remove("lock"); };
   if(!retry){ ovT.textContent=t("v_ov_t"); ovH.textContent=""; ov.classList.remove("got"); ov.classList.add("on"); document.documentElement.classList.add("lock"); }
   // if the old one is still open, drop it and start a new one right inside this tap
-  const rec=getRec(!!retry||RUN); REC=rec; let heard="", done=false, started=false, t0=0, wd=null;
+  const rec=getRec(); REC=rec; let heard="", done=false, started=false, t0=0, wd=null, deaf=null;
   rec.lang=LANG==="ar"?"ar-EG":"en-US";
   const live=()=>sid===VSID;
-  const release=()=>{ clearTimeout(wd); if(REC===rec) REC=null; mic()&&mic().classList.remove("on"); };
+  const release=()=>{ clearTimeout(wd); clearTimeout(deaf); if(REC===rec) REC=null; mic()&&mic().classList.remove("on"); };
   const finish=()=>{ vlog(`#${sid} finish done=${done} live=${live()} heard="${heard}" started=${started}`); if(done||!live()) return;
     // ended almost at once with nothing heard: the recognizer is stuck, start over once with a new one
     if(!heard && !retry && (!started || Date.now()-t0<1200)){ done=true; clearTimeout(RECT); release(); startRec(true); return; }
@@ -1891,9 +1893,10 @@ function startRec(retry){
       VPEND=setTimeout(()=>{ if(!live()) return; ovClose(); window.fpVoice(q); voiceScroll(); },600); }
     else { ovT.textContent=t("v_nospeech"); ov.classList.add("got"); VPEND=setTimeout(()=>{ if(live()) ovClose(); },1500); say(`<b>${t("v_nospeech")}</b>`); } };
   STOPREC=()=>{ if(!live()) return; if(RUN){ try{rec.stop();}catch(_){} } setTimeout(finish,700); };
-  rec.onstart=()=>{ vlog(`#${sid} onstart`); RUN=true; if(!live()) return; started=true; t0=Date.now(); clearTimeout(wd); };
+  rec.onstart=()=>{ vlog(`#${sid} onstart`); RUN=true; if(!live()) return; started=true; t0=Date.now(); clearTimeout(wd);
+    if(!retry) deaf=setTimeout(()=>{ if(live()&&!heard&&!done){ vlog(`#${sid} deaf → fresh`); done=true; clearTimeout(RECT); release(); startRec(true); } },4000); };
   rec.onresult=e=>{ vlog(`#${sid} result live=${live()} final=${e.results[e.results.length-1].isFinal} "${e.results[e.results.length-1][0].transcript}"`); if(!live()) return;
-    const last=e.results[e.results.length-1], tr=last[0].transcript.trim(); if(tr) heard=tr;
+    clearTimeout(deaf); const last=e.results[e.results.length-1], tr=last[0].transcript.trim(); if(tr) heard=tr;
     if($("#carIn")) $("#carIn").value=heard; ovH.textContent=heard;
     if(last.isFinal){ if(RUN){ try{rec.stop();}catch(_){} } setTimeout(finish,350); } };
   rec.onerror=e=>{ vlog(`#${sid} error ${e.error} live=${live()}`); if(!live()) return;
