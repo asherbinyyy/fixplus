@@ -708,6 +708,111 @@ html[lang="ar"] .qv-eye{letter-spacing:0}
 .szs-voice .vm{height:32px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:13px;direction:ltr}
 .szs-voice .vm:hover{border-color:var(--ink)}
 @media (max-width:760px){.szs-mic span{display:none}.szs-mic{width:38px;padding:0;justify-content:center}}
+
+/* quick view: tap-safe close + back (iOS) */
+button svg,button use,a svg,a use{pointer-events:none}
+button,a{-webkit-tap-highlight-color:transparent}
+.qv.on{pointer-events:auto}
+.qv-card{position:relative}
+.qv-card>.x{position:absolute;top:12px;inset-inline-end:12px;z-index:5;width:42px;height:42px;border-radius:50%;background:rgba(245,243,239,.95);display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.12);touch-action:manipulation}
+.qv-th{pointer-events:none}.qv-th button{pointer-events:auto;touch-action:manipulation}
+.qv-back{min-height:40px;padding:6px 0;touch-action:manipulation}
+.qv-more-b{touch-action:manipulation}
+/* car finder */
+.cf{position:relative;grid-column:1/-1}
+.cf-in{display:flex;align-items:center;gap:10px;height:58px;border:1.5px solid var(--line);border-radius:16px;background:var(--paper);padding:0 8px 0 14px;transition:border-color .2s}
+html[dir="rtl"] .cf-in{padding:0 14px 0 8px}
+.cf-in:focus-within{border-color:var(--ink);background:#fff}
+.cf-in .ic{width:20px;height:20px;color:var(--red);flex:none}
+.cf-in input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;font-weight:600;color:var(--ink);outline:none;height:100%}
+.cf-in input::-webkit-search-cancel-button{display:none}
+.cf-mic{width:44px;height:44px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none;touch-action:manipulation}
+.cf-mic svg{width:20px;height:20px}
+.cf-mic.on{background:var(--red);animation:micPulse 1.2s ease-out infinite}
+.cf-sug{position:absolute;inset-inline:0;top:calc(100% + 6px);z-index:20;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.3);overflow:hidden}
+.cf-sug:empty{display:none}
+.cf-sug button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:12px 14px;text-align:start;font-size:15px}
+.cf-sug button+button{border-top:1px solid var(--line)}
+.cf-sug button:hover{background:var(--paper)}
+.cf-sug small{color:var(--mute);font-weight:600;font-size:12px;direction:ltr}
+#carRes{grid-column:1/-1}
+.szs-row:has(.cf){display:block}
+#szs>.szs-voice{margin:0 0 12px}
+.szs-voice b bdi{color:var(--red)}
+.cf-hint,.cf-note{font-size:13px;color:var(--mute);line-height:1.5;margin-top:10px}
+.cf-car{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:18px}
+.cf-chg{font-size:13px;font-weight:700;color:var(--red);text-decoration:underline}
+.cf-q{font-weight:700;margin-top:8px}
+.cf-yrs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.cf-yrs button{height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);font-weight:700;background:#fff}
+.cf-yrs button:hover{border-color:var(--ink)}
+.cf-oe{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:13.5px;color:var(--mute);font-weight:600}
+.cf-oe i{font-style:normal;background:var(--ink);color:#fff;border-radius:8px;padding:4px 9px;font-weight:700;font-size:13px}
+.rcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.rc{position:relative;display:flex;flex-direction:column;text-align:start;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;transition:border-color .2s,transform .2s}
+.rc:hover{border-color:var(--ink);transform:translateY(-2px)}
+.rc:first-child{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.rc-l{position:absolute;top:8px;inset-inline-start:8px;z-index:2;background:var(--ink);color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px}
+.rc:first-child .rc-l{background:var(--red)}
+.rc-im{position:relative;aspect-ratio:4/3;background:#fff}
+.rc-im .pimg{position:absolute;inset:0;width:100%;height:100%}
+.rc-t{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
+.rc-t small{font-size:11px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
+.rc-t b{font-size:15px;line-height:1.2;text-align:start}
+.rc-s{font-size:12px;color:var(--mute);font-weight:600;text-align:start}
+.rc-p{font-weight:800;font-size:15px;margin-top:4px;direction:ltr;text-align:start}
+html[dir="rtl"] .rc-p,html[dir="rtl"] .rc-s,html[dir="rtl"] .rc-t b{text-align:right}
+.szs-go.wide{width:100%;margin-top:12px;height:52px}
+.cf-none{margin-top:12px;font-weight:600}
+.cf-none a{color:var(--red);text-decoration:underline}
+@media (max-width:760px){.rcs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}.rc{scroll-snap-align:start}.cf-in{height:54px}}
+
+/* ===== voice search, made to stand out ===== */
+.btn-voice{height:auto;min-height:50px;padding:6px 18px 6px 8px;background:linear-gradient(135deg,#fff,#f1ede6);color:var(--ink);gap:10px;text-align:start;box-shadow:0 10px 30px -10px rgba(227,20,27,.55)}
+html[dir="rtl"] .btn-voice{padding:6px 8px 6px 18px}
+.btn-voice .bv-ic{position:relative;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.btn-voice .bv-ic::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--red);opacity:0;animation:vRing 2s ease-out infinite}
+.btn-voice .bv-ic svg{width:19px;height:19px}
+.btn-voice b{display:block;font-size:14.5px;line-height:1.15}
+.btn-voice small{display:block;font-size:11.5px;font-weight:600;color:var(--mute);line-height:1.2}
+@keyframes vRing{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.v-ban{display:flex;align-items:center;gap:12px;width:100%;text-align:start;margin-bottom:12px;padding:10px 12px;border-radius:16px;background:linear-gradient(120deg,var(--ink),#2a2a2e);color:#fff;position:relative;overflow:hidden}
+.v-ban::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 50%,rgba(227,20,27,.45),transparent 45%);pointer-events:none}
+html[dir="rtl"] .v-ban::before{background:radial-gradient(circle at 88% 50%,rgba(227,20,27,.45),transparent 45%)}
+.v-ban .v-ic{position:relative;width:44px;height:44px;border-radius:50%;background:var(--red);display:grid;place-items:center;flex:none}
+.v-ban .v-ic::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--red);animation:vRing 2s ease-out infinite}
+.v-ban .v-ic svg{width:21px;height:21px}
+.v-ban .v-tx{flex:1;min-width:0;position:relative}
+.v-ban em{font-style:normal;font-size:10.5px;font-weight:800;background:#fff;color:var(--red);padding:2px 8px;border-radius:999px;margin-inline-end:6px;vertical-align:2px}
+.v-ban b{font-size:15px}
+.v-ban small{display:block;font-size:12.5px;color:rgba(255,255,255,.7);margin-top:2px}
+.v-ban .v-go{position:relative;height:36px;padding:0 16px;border-radius:999px;background:#fff;color:var(--ink);font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+.vov{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(11,11,12,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.vov.on{opacity:1;visibility:visible;transition:opacity .25s}
+.vov-card{position:relative;width:min(420px,100%);background:#fff;border-radius:26px;padding:34px 22px 22px;text-align:center;transform:translateY(16px) scale(.97);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.vov.on .vov-card{transform:none}
+.vov-x{position:absolute;top:12px;inset-inline-end:12px;width:38px;height:38px;border-radius:50%;background:var(--paper);display:grid;place-items:center}
+.vov-mic{position:relative;width:96px;height:96px;margin:0 auto 14px;display:grid;place-items:center}
+.vov-mic span{position:relative;z-index:2;width:84px;height:84px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px -10px rgba(227,20,27,.7)}
+.vov-mic span svg{width:36px;height:36px}
+.vov-mic i{position:absolute;inset:6px;border-radius:50%;background:rgba(227,20,27,.22);animation:vPulse 1.8s ease-out infinite}
+.vov-mic i:nth-child(2){animation-delay:.6s}.vov-mic i:nth-child(3){animation-delay:1.2s}
+@keyframes vPulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+.vov.got .vov-mic i{animation:none;opacity:0}
+.vov-wave{display:flex;justify-content:center;align-items:center;gap:4px;height:26px;margin-bottom:8px}
+.vov-wave b{width:4px;height:8px;border-radius:4px;background:var(--red);animation:vWave 1s ease-in-out infinite}
+.vov-wave b:nth-child(2){animation-delay:.1s}.vov-wave b:nth-child(3){animation-delay:.2s}.vov-wave b:nth-child(4){animation-delay:.3s}.vov-wave b:nth-child(5){animation-delay:.2s}.vov-wave b:nth-child(6){animation-delay:.1s}
+@keyframes vWave{0%,100%{height:6px}50%{height:24px}}
+.vov.got .vov-wave{visibility:hidden}
+.vov-t{font-weight:700;font-size:16px;color:var(--ink)}
+.vov-h{min-height:32px;margin-top:6px;font-family:"Chivo";font-size:22px;font-weight:800;color:var(--red);unicode-bidi:plaintext}
+.vov-e{font-size:12.5px;color:var(--mute);margin-top:14px}
+.vov-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}
+.vov-chips button{height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:13px;background:var(--paper);unicode-bidi:plaintext}
+.vov-done{width:100%;margin-top:16px}
+@media (max-width:640px){.hero .ctas .btn-voice{width:100%;justify-content:flex-start;min-height:58px}}
+.hero .ctas .btn-voice{flex-basis:100%;max-width:340px;justify-content:flex-start}
+@media (prefers-reduced-motion:reduce){.vov-mic i,.vov-wave b,.v-ban .v-ic::after,.btn-voice .bv-ic::after{animation:none}}
 </style>
 </head>
 <body>
@@ -856,6 +961,7 @@ html[lang="ar"] .qv-eye{letter-spacing:0}
         <h1 class="display" data-t-html="hero_h1"></h1>
         <p class="lede" data-t="hero_lede"></p>
         <div class="ctas">
+          <button type="button" class="btn btn-voice" data-voice><span class="bv-ic"><svg><use href="#i-mic"/></svg></span><span><b data-t="v_hero"></b><small data-t="v_hero_s"></small></span></button>
           <a href="#tyres" class="btn btn-red"><span data-t="hero_cta"></span><svg class="flip"><use href="#i-arrow"/></svg></a>
           <a href="#" class="btn btn-glass js-wa"><svg><use href="#i-wa"/></svg><span data-t="hero_cta2"></span></a>
         </div>
@@ -898,6 +1004,19 @@ html[lang="ar"] .qv-eye{letter-spacing:0}
     <div class="show-cta"><a href="#shop" class="btn btn-glass" data-tab="tire"><span id="shopAll"></span><svg class="flip"><use href="#i-arrow"/></svg></a></div>
   </section>
 
+  <div class="vov" id="vov" role="dialog" aria-modal="true" aria-live="polite">
+    <div class="vov-card">
+      <button type="button" class="vov-x" data-vstop aria-label="Close"><svg width="18" height="18"><use href="#i-x"/></svg></button>
+      <div class="vov-mic"><i></i><i></i><i></i><span><svg><use href="#i-mic"/></svg></span></div>
+      <div class="vov-wave"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+      <p class="vov-t" id="vovT"></p>
+      <p class="vov-h" id="vovH"></p>
+      <p class="vov-e" data-t="v_ex"></p>
+      <div class="vov-chips" id="vovChips"></div>
+      <button type="button" class="btn btn-red vov-done" data-vstop><span data-t="v_done"></span></button>
+    </div>
+  </div>
+
   <!-- brands -->
   <section class="brands" aria-label="Brands">
     <div class="brands-row"><div class="brands-track" id="brandsA"></div><div class="brands-track" id="brandsB" aria-hidden="true"></div></div>
@@ -911,10 +1030,10 @@ html[lang="ar"] .qv-eye{letter-spacing:0}
     </div>
     <div class="szs rv" id="szs">
       <div class="szs-tabs" role="tablist">
-        <button class="szs-tab" role="tab" data-szt="size" aria-selected="true"><svg><use href="#i-wheel"/></svg><span data-t="sz_t1"></span></button>
-        <button class="szs-tab" role="tab" data-szt="car" aria-selected="false"><svg><use href="#i-truck"/></svg><span data-t="sz_t2"></span><em data-t="sz_beta"></em></button>
-        <button class="szs-mic" id="szsMic" hidden><svg><use href="#i-mic"/></svg><span data-t="v_btn"></span></button>
+        <button class="szs-tab" role="tab" data-szt="car" aria-selected="true"><svg><use href="#i-truck"/></svg><span data-t="sz_t2"></span></button>
+        <button class="szs-tab" role="tab" data-szt="size" aria-selected="false"><svg><use href="#i-wheel"/></svg><span data-t="sz_t1"></span></button>
       </div>
+      <button type="button" class="v-ban" data-voice><span class="v-ic"><svg><use href="#i-mic"/></svg></span><span class="v-tx"><em data-t="v_new"></em><b data-t="v_ban"></b><small data-t="v_ban_s"></small></span><span class="v-go" data-t="v_try"></span></button>
       <div class="szs-voice" id="szsVoice" hidden></div>
       <div class="szs-row" id="szsRow"></div>
       <div class="szs-foot"><button id="szsClr" data-t="sz_clear"></button><a href="#decode"><span class="q">?</span><span data-t="sz_help"></span></a></div>
@@ -1099,6 +1218,7 @@ html[lang="ar"] .qv-eye{letter-spacing:0}
 <div class="qv" id="qv" role="dialog" aria-modal="true"><div class="qv-card" id="qvCard"></div></div>
 <div class="toast" id="toast"><i><svg><use href="#i-check"/></svg></i><span id="toastText"></span></div>
 
+<script src="data/cars.js"></script>
 <script>
 /* ================= CONFIG ================= */
 const PHONE = "201276172120";          // WhatsApp / call number from his posts
@@ -1116,7 +1236,6 @@ const BRAND = {
 };
 const PAT={"michelin-primacy-4": {"ar": ["أمان يدوم لآخر عمر الإطار", ["كبح ممتاز على الطرق المبللة حتى بعد التآكل", "عمر أطول بفضل تقنية MaxTouch", "قيادة هادئة ومريحة في المدينة والطريق السريع"]], "en": ["Safety that lasts to the last kilometre", ["Strong wet braking, even when worn", "Longer life with MaxTouch construction", "Quiet, comfortable ride in town and on the highway"]]}, "michelin-primacy-4-plus": {"ar": ["الجيل الأحدث من Primacy… أمان أكبر لمدة أطول", ["مركب EverGrip لتماسك ثابت على المبلول", "توزيع متساوٍ للضغط يطيل عمر المداس", "راحة وهدوء للمشاوير العائلية"]], "en": ["The newest Primacy: more safety for longer", ["EverGrip compound for steady wet grip", "Even pressure spread for longer tread life", "Calm, comfortable family touring"]]}, "michelin-primacy-3": {"ar": ["أمان وعمر طويل بثقة الخبراء", ["ثبات وكبح قوي على الناشف والمبلول", "متانة لمسافات طويلة", "راحة مثالية في السفر"]], "en": ["Proven safety and long life", ["Confident braking, wet or dry", "Built to go the distance", "Comfortable on long trips"]]}, "michelin-energy-saver-plus": {"ar": ["بطل التوفير… بنزين أقل وكيلومترات أكتر", ["مقاومة دوران منخفضة توفر الوقود", "تماسك آمن على الطرق المبللة", "عمر طويل وقيمة ممتازة مقابل السعر"]], "en": ["The fuel-saving champion", ["Low rolling resistance saves fuel", "Safe grip on wet roads", "Long life and great value"]]}, "michelin-energy-saver": {"ar": ["توفير في البنزين وأمان كل يوم", ["استهلاك وقود أقل", "كبح ثابت على المبلول", "عمر طويل للمداس"]], "en": ["Fuel savings and everyday safety", ["Lower fuel use", "Steady wet braking", "Long tread life"]]}, "michelin-latitude-cross": {"ar": ["حرية على الأسفلت والطرق الوعرة", ["نقشة بتمسك في التراب والحصى", "هدوء وراحة على الطريق العادي", "جوانب متينة ضد الخبطات"]], "en": ["Freedom on and off the tarmac", ["Tread that bites on dirt and gravel", "Quiet and comfortable on the road", "Tough sidewalls against knocks"]]}, "michelin-pilot-sport-4-suv": {"ar": ["أداء رياضي مخصوص لعربيات الـ SUV", ["تحكم دقيق في السرعات العالية", "كبح قوي على الناشف والمبلول", "متانة تناسب وزن الـ SUV"]], "en": ["Sports performance built for SUVs", ["Precise control at speed", "Strong braking, wet or dry", "Durability for heavier SUVs"]]}, "michelin-pilot-sport-4": {"ar": ["تحكم فائق واستجابة فورية", ["دقة توجيه واستجابة سريعة للدركسيون", "أمان ممتاز على المبلول", "عمر أطول من أغلب الإطارات الرياضية"]], "en": ["Sharp handling, instant response", ["Precise, responsive steering", "Excellent wet safety", "Lasts longer than most sport tires"]]}, "petlas-imperium-pt-515": {"ar": ["تكنولوجيا حديثة لأداء وأمان كل يوم", ["نقشة غير متماثلة لثبات في الدوران", "قيادة هادئة", "قنوات واسعة ضد الانزلاق المائي"]], "en": ["Modern tech for everyday safety", ["Asymmetric tread for cornering grip", "Quiet ride", "Wide grooves against aquaplaning"]]}, "petlas-velox-sport-pt741": {"ar": ["أداء رياضي وثبات على كل الطرق", ["كتلة وسطى لثبات في السرعات العالية", "أكتاف عريضة لتحكم أفضل في المنحنيات", "٣ قنوات لتصريف المياه بسرعة"]], "en": ["Sporty performance and stability", ["Centre block for high-speed stability", "Wide shoulders for cornering", "Three channels clear water fast"]]}, "petlas-explero-pt411": {"ar": ["أداء لعربيات الـ SUV طول السنة", ["أكتاف مصممة للمنحنيات الحادة", "٤ قنوات لتصريف المياه", "هدوء وراحة على الطريق السريع"]], "en": ["All-season performance for SUVs", ["Shoulders shaped for sharp corners", "Four grooves for water clearance", "Quiet highway comfort"]]}, "petlas-elegant-pt311": {"ar": ["راحة وهدوء للمشاوير اليومية", ["تحكم دقيق وكبح آمن", "نقشة مصممة لتقليل الصوت", "تصريف جيد للمياه"]], "en": ["Comfort for the daily drive", ["Precise control and safe braking", "Tread designed for low noise", "Good water clearance"]]}, "petlas-explero-pt431": {"ar": ["قوة وثبات لعربيات الـ SUV", ["تلامس متوازن مع الطريق", "أكتاف قوية للمناورة", "هدوء وراحة"]], "en": ["Strength and stability for SUVs", ["Balanced road contact", "Strong shoulders for manoeuvres", "Quiet and comfortable"]]}, "petlas-velox-sport-pt711": {"ar": ["مظهر رياضي وسعر اقتصادي", ["نقشة اتجاهية بشكل رياضي", "تماسك جيد على الناشف", "مناسب للعربيات الصغيرة"]], "en": ["Sporty look, easy price", ["Directional, sporty tread", "Good dry grip", "Made for small cars"]]}, "marshal-mh12": {"ar": ["تحكم دقيق وكبح قوي", ["مركب سيليكا لتماسك أفضل", "نقشة ثابتة غير اتجاهية", "أداء ثابت في كل الظروف"]], "en": ["Precise control, strong braking", ["Silica compound for better grip", "Stable non-directional tread", "Consistent in all conditions"]]}, "marshal-mu12": {"ar": ["دقة القيادة الرياضية بقيمة ذكية", ["ثبات عالي في السرعات", "مركب خاص للطرق المبللة", "قيادة هادئة"]], "en": ["Sporty precision, smart value", ["High-speed stability", "Special wet-road compound", "Quiet ride"]]}, "marshal-ht51": {"ar": ["موثوقية لعربيات الدفع الرباعي طول السنة", ["شرائح ثلاثية الأبعاد لتماسك أكبر", "نقشة مفتوحة تقاوم الانزلاق المائي", "للطرق السريعة والوعرة الخفيفة"]], "en": ["All-year reliability for 4x4s", ["3D sipes for more grip", "Open tread resists aquaplaning", "For highway and light off-road"]]}, "marshal-hp91": {"ar": ["ثبات وتحكم لعربيات الـ SUV الحديثة", ["ثبات معزز في المنحنيات", "٤ قنوات لطرد المياه", "هدوء وراحة"]], "en": ["Stability for modern SUVs", ["Extra cornering stability", "Four water channels", "Quiet comfort"]]}, "marshal-at51": {"ar": ["توازن بين المغامرة والراحة اليومية", ["نقشة All-Terrain للطرق الوعرة", "قيادة هادئة على الأسفلت", "متانة وعمر طويل"]], "en": ["Adventure and daily comfort", ["All-terrain tread for rough roads", "Quiet on tarmac", "Tough and long-lasting"]]}, "marshal-kl21": {"ar": ["إطار طرق سريعة لعربيات الدفع الرباعي", ["راحة وهدوء في السفر", "تماسك ثابت على الناشف والمبلول", "عمر طويل للمداس"]], "en": ["Highway tire for 4x4s", ["Comfortable, quiet cruising", "Steady grip, wet or dry", "Long tread life"]]}, "bridgestone-turanza-t005-r": {"ar": ["راحة فاخرة وتحكم ثابت", ["تحكم جيد وثبات في المنحنيات", "أداء ثابت في كل الأجواء", "تركيب أصلي على عربيات فاخرة"]], "en": ["Premium comfort, steady control", ["Good control and cornering stability", "Consistent in all weather", "Fitted as original on premium cars"]]}, "bridgestone-turanza-t005": {"ar": ["أمان على المبلول وراحة في السفر", ["كبح ممتاز على الطرق المبللة", "قيادة هادئة", "عمر طويل"]], "en": ["Wet safety and touring comfort", ["Excellent wet braking", "Quiet ride", "Long life"]]}, "bridgestone-turanza-er300-r": {"ar": ["راحة كلاسيكية لعربيات السيدان", ["قيادة ناعمة وهادئة", "ثبات على الطريق السريع", "تماسك ثابت"]], "en": ["Classic comfort for saloons", ["Smooth, quiet ride", "Highway stability", "Steady grip"]]}, "bridgestone-dueler-d840": {"ar": ["متانة لعربيات الدفع الرباعي", ["نقشة قوية للطرق السريعة والوعرة الخفيفة", "متانة عالية", "راحة في السفر"]], "en": ["Toughness for 4x4s", ["Strong tread for highway and light off-road", "Highly durable", "Comfortable on long trips"]]}, "bf-goodrich-advantage": {"ar": ["تحكم كامل في كل الأجواء", ["شقوق 3D لثبات أكبر", "قنوات Aqua-Flume لتصريف المياه", "عمر طويل وقيادة هادئة"]], "en": ["Full control in all weather", ["3D sipes for extra stability", "Aqua-Flume grooves clear water", "Long life, quiet ride"]]}, "bf-goodrich-ko-2": {"ar": ["أسطورة الطرق الوعرة", ["جوانب CoreGard ضد القطع والخبطات", "تماسك قوي في الطين والرمل والصخور", "عمر طويل حتى في الاستخدام الشاق"]], "en": ["The off-road legend", ["CoreGard sidewalls resist cuts and bruises", "Strong grip in mud, sand and rock", "Long life, even under hard use"]]}, "firestone-roadhawk": {"ar": ["أمان وثبات للقيادة اليومية", ["كبح قوي على المبلول", "تحكم ثابت في المنحنيات", "عمر جيد للمداس"]], "en": ["Safety and stability every day", ["Strong wet braking", "Steady cornering control", "Good tread life"]]}, "firestone-multihawk-2": {"ar": ["اقتصادي وتقدر تعتمد عليه", ["مناسب للعربيات الصغيرة والمتوسطة", "تماسك جيد في المدينة", "سعر مناسب وعمر جيد"]], "en": ["Affordable and dependable", ["For small and mid-size cars", "Good grip around town", "Fair price, good life"]]}};
 const BRAND_INFO={"Michelin": {"ar": "ماركة فرنسية من سنة ١٨٨٩، من أشهر صناع الإطارات في العالم.", "en": "French maker since 1889, one of the best-known tire brands in the world."}, "Bridgestone": {"ar": "ماركة يابانية، من أكبر صناع الإطارات في العالم.", "en": "Japanese brand and one of the largest tire makers in the world."}, "BFGoodrich": {"ar": "ماركة أمريكية مشهورة بإطارات الطرق الوعرة، تابعة لمجموعة ميشلان.", "en": "American brand famous for off-road tires, part of the Michelin group."}, "Firestone": {"ar": "ماركة أمريكية عريقة من سنة ١٩٠٠، تابعة لبريدجستون.", "en": "Classic American brand since 1900, part of Bridgestone."}, "Petlas": {"ar": "ماركة تركية بتقدم جودة كويسة بسعر مناسب.", "en": "Turkish brand offering good quality at a fair price."}, "Marshal": {"ar": "ماركة كورية من إنتاج كومهو، قيمة ممتازة مقابل السعر.", "en": "Korean brand made by Kumho, with excellent value for money."}};
-const CARS=[["Toyota", "Corolla", ["195/65R15", "205/55R16"]], ["Hyundai", "Elantra", ["195/65R15", "205/55R16"]], ["Hyundai", "Accent", ["175/70R14", "185/65R15"]], ["Kia", "Cerato", ["195/65R15", "205/55R16"]], ["Nissan", "Sunny", ["175/70R14", "185/65R15"]], ["Mitsubishi", "Lancer", ["195/65R15", "205/60R16"]], ["Renault", "Logan", ["185/65R15"]], ["Skoda", "Octavia", ["205/55R16", "225/45R17"]], ["Toyota", "Fortuner", ["265/65R17"]], ["Toyota", "Hilux", ["265/65R17"]], ["Nissan", "Qashqai", ["215/65R16", "215/60R17"]], ["Kia", "Sportage", ["225/60R17", "225/55R18"]], ["Hyundai", "Tucson", ["225/60R17", "225/55R18"]]];
 /* Tires: ~30 in-stock picks from the Tamco catalogue (photos from tamcoshop.com) */
 const P = [
   {id:"t1",cat:"tire",brand:"Michelin",name:"Primacy 4",size:"185/65R15",li:"88",si:"T",price:5577,origin:"Poland",type:"comfort",cls:"car",pat:"michelin-primacy-4",n:3,best:true},
@@ -1202,7 +1321,7 @@ ar:{
   rights:"كل الحقوق محفوظة",credit:"تصميم وتطوير 3XA Digital",
   demo:"وضع العرض:",demo_shop:"بالأسعار",demo_contact:"تواصل فقط",
   cart_h:"السلة",subtotal:"الإجمالي",fitting:"التركيب",free:"مجاني",checkout:"أكّد الطلب على واتساب",checkout_note:"الدفع عند الاستلام في الفرع.",empty:"السلة فاضية لسه.",
-  cls_car:"ملاكي",cls_4x4:"دفع رباعي",ls:"الحمولة/السرعة",load:"مؤشر الحمولة",speed:"مؤشر السرعة",warranty_v:"ضد عيوب الصناعة",more_b:"اعرف أكتر عن النقشة",more_pat:"عن النقشة",more_brand:"عن الماركة",made_in:"صنع في",back:"رجوع",v_btn:"بحث بالصوت",v_listen:"بسمعك… قول موديل عربيتك (مثلًا: تويوتا كورولا) أو المقاس (مثلًا: ٢٠٥ ٥٥ ١٦)",v_heard:"سمعت",v_car_ok:"لقينا {n} إطار مناسب لعربيتك",v_size_ok:"لقينا {n} إطار بالمقاس ده",v_none:"المقاس ده مش متوفر دلوقتي، كلّمنا على واتساب ونوفّرهولك.",v_which:"أنهي موديل؟",v_miss:"ملقيناش العربية دي في القائمة.",v_wa:"ابعتها لنا على واتساب",v_perm:"لازم تسمح للموقع يستخدم المايك من إعدادات المتصفح.",v_err:"معرفناش نسمعك كويس، جرّب تاني.",sz_t1:"بحث بمقاس الإطار",sz_t2:"بحث بالعربية",sz_beta:"تجربة",sz_w:"عرض الإطار",sz_r:"نسبة الارتفاع",sz_d:"قطر الجنط",sz_c:"نوع الإطار",sz_pick:"اختار",sz_any:"الكل",sz_apply:"تطبيق الفلاتر",sz_clear:"إزالة الفلاتر",sz_help:"إزاي أعرف مقاس الإطار؟",sz_car:"العربية",sz_car_p:"اختار عربيتك ونطلعلك المقاسات المناسبة (تقريبية، اتأكد من جنب الإطار).",sz_fits:"المقاسات المناسبة",sz_for:"مقاسات",qty_set:"العدد",origin:"بلد الصنع",warranty:"الضمان",size:"المقاس",capacity:"السعة",add:"أضف للسلة",
+  cls_car:"ملاكي",cls_4x4:"دفع رباعي",ls:"الحمولة/السرعة",load:"مؤشر الحمولة",speed:"مؤشر السرعة",warranty_v:"ضد عيوب الصناعة",more_b:"اعرف أكتر عن النقشة",more_pat:"عن النقشة",more_brand:"عن الماركة",made_in:"صنع في",back:"رجوع",v_btn:"بحث بالصوت",v_hero:"دوّر بصوتك",v_hero_s:"قول موديل عربيتك",v_new:"جديد",v_ban:"اتكلم بدل ما تكتب",v_ban_s:"دوس وقول: «كورولا 2018»",v_try:"جرّب",v_ov_t:"بسمعك… قول موديل عربيتك وسنة الصنع",v_ex:"أو اختار مثال:",v_done:"خلصت",v_nosup:"البحث بالصوت مش متاح في المتصفح ده، اكتب موديل عربيتك.",v_for:"بندوّر على",v_listen:"بسمعك… قول موديل عربيتك (مثلًا: تويوتا كورولا) أو المقاس (مثلًا: ٢٠٥ ٥٥ ١٦)",v_heard:"سمعت",v_car_ok:"لقينا {n} إطار مناسب لعربيتك",v_size_ok:"لقينا {n} إطار بالمقاس ده",v_none:"المقاس ده مش متوفر دلوقتي، كلّمنا على واتساب ونوفّرهولك.",v_which:"أنهي موديل؟",v_miss:"ملقيناش العربية دي في القائمة.",v_wa:"ابعتها لنا على واتساب",v_perm:"لازم تسمح للموقع يستخدم المايك من إعدادات المتصفح.",v_err:"معرفناش نسمعك كويس، جرّب تاني.",cf_ph:"اكتب عربيتك وسنة الصنع… مثلًا: النترا 2017",cf_hint:"اكتب أو قول موديل عربيتك وسنة الصنع، ونقولك المقاس الأصلي وأنسب إطار ليها.",cf_year:"سنة الصنع؟",cf_oe:"المقاس الأصلي:",cf_all:"اعرض كل الإطارات المناسبة ({n})",cf_none:"المقاسات دي مش متوفرة دلوقتي.",cf_note:"المقاسات تقريبية حسب الفئة؛ اتأكد من المكتوب على جنب الإطار.",cf_change:"تغيير",cf_now:"لحد دلوقتي",rec_best:"الأفضل لعربيتك",rec_value:"الأوفر",rec_bal:"اختيار متوازن",v_nospeech:"مسمعناش حاجة، دوس على المايك وجرّب تاني.",sz_t1:"بحث بمقاس الإطار",sz_t2:"ابحث بعربيتك",sz_beta:"تجربة",sz_w:"عرض الإطار",sz_r:"نسبة الارتفاع",sz_d:"قطر الجنط",sz_c:"نوع الإطار",sz_pick:"اختار",sz_any:"الكل",sz_apply:"تطبيق الفلاتر",sz_clear:"إزالة الفلاتر",sz_help:"إزاي أعرف مقاس الإطار؟",sz_car:"العربية",sz_car_p:"اختار عربيتك ونطلعلك المقاسات المناسبة (تقريبية، اتأكد من جنب الإطار).",sz_fits:"المقاسات المناسبة",sz_for:"مقاسات",qty_set:"العدد",origin:"بلد الصنع",warranty:"الضمان",size:"المقاس",capacity:"السعة",add:"أضف للسلة",
   desc_tire:"إطار {b} {n} مقاس {s}. تركيب وترصيص مجاني في الفرع.",
   desc_batt:"بطارية {b} {n} — ١٢ فولت، {a} أمبير. تركيب وفحص دينامو مجاني.",
   wa_hi:"مرحبًا FixPlus 👋",wa_order:"أود طلب:",wa_total:"الإجمالي",wa_ask:"أود معرفة سعر وتوفر",wa_cfm:"برجاء تأكيد التوفر وموعد التركيب. شكرًا.",wa_q:"أود الحصول على عرض سعر لـ:",wa_q0:"أود الحصول على عرض سعر.",wa_name:"الاسم",wa_phone:"رقم الموبايل",wa_car:"السيارة",wa_size:"مقاس الإطار",wa_unk:"غير متأكد، برجاء المساعدة",wa_note:"ملاحظات",wa_thx:"شكرًا.",
@@ -1250,7 +1369,7 @@ en:{
   rights:"All rights reserved",credit:"Designed & built by 3XA Digital",
   demo:"Demo mode:",demo_shop:"With prices",demo_contact:"Contact only",
   cart_h:"Your cart",subtotal:"Subtotal",fitting:"Fitting",free:"Free",checkout:"Confirm order on WhatsApp",checkout_note:"Pay on collection at the branch.",empty:"Your cart is empty.",
-  cls_car:"Passenger",cls_4x4:"4x4 / SUV",ls:"Load / speed",load:"Load index",speed:"Speed rating",warranty_v:"Manufacturing defects",more_b:"More about this tread",more_pat:"About the tread",more_brand:"About the brand",made_in:"Made in",back:"Back",v_btn:"Voice search",v_listen:"Listening… say your car (e.g. Toyota Corolla) or a size (e.g. 205 55 16)",v_heard:"Heard",v_car_ok:"Found {n} tires that fit your car",v_size_ok:"Found {n} tires in that size",v_none:"That size isn't in stock right now. Message us on WhatsApp and we'll get it for you.",v_which:"Which model?",v_miss:"We couldn't find that car on our list.",v_wa:"Send it to us on WhatsApp",v_perm:"Please allow microphone access for this site in your browser settings.",v_err:"We couldn't hear you clearly. Try again.",sz_t1:"Search by tire size",sz_t2:"Search by car",sz_beta:"Beta",sz_w:"Width",sz_r:"Aspect ratio",sz_d:"Rim size",sz_c:"Tire type",sz_pick:"Select",sz_any:"Any",sz_apply:"Apply filters",sz_clear:"Clear filters",sz_help:"How do I check my tire size?",sz_car:"Car",sz_car_p:"Pick your car and we'll show the sizes that usually fit (check your tire's sidewall to be sure).",sz_fits:"Usual sizes",sz_for:"Sizes for",qty_set:"Qty",origin:"Made in",warranty:"Warranty",size:"Size",capacity:"Capacity",add:"Add to cart",
+  cls_car:"Passenger",cls_4x4:"4x4 / SUV",ls:"Load / speed",load:"Load index",speed:"Speed rating",warranty_v:"Manufacturing defects",more_b:"More about this tread",more_pat:"About the tread",more_brand:"About the brand",made_in:"Made in",back:"Back",v_btn:"Voice search",v_hero:"Search by voice",v_hero_s:"Just say your car",v_new:"New",v_ban:"Talk instead of typing",v_ban_s:"Tap and say: “Corolla 2018”",v_try:"Try it",v_ov_t:"Listening… say your car and year",v_ex:"Or pick an example:",v_done:"Done",v_nosup:"Voice search isn't available in this browser. Type your car instead.",v_for:"Searching for",v_listen:"Listening… say your car (e.g. Toyota Corolla) or a size (e.g. 205 55 16)",v_heard:"Heard",v_car_ok:"Found {n} tires that fit your car",v_size_ok:"Found {n} tires in that size",v_none:"That size isn't in stock right now. Message us on WhatsApp and we'll get it for you.",v_which:"Which model?",v_miss:"We couldn't find that car on our list.",v_wa:"Send it to us on WhatsApp",v_perm:"Please allow microphone access for this site in your browser settings.",v_err:"We couldn't hear you clearly. Try again.",cf_ph:"Type your car and year… e.g. Elantra 2017",cf_hint:"Type or say your car and year, and we'll show its factory size and the best tires for it.",cf_year:"Which year?",cf_oe:"Factory size:",cf_all:"See all tires that fit ({n})",cf_none:"Those sizes aren't in stock right now.",cf_note:"Sizes are typical for most trims; check the size printed on your tire's sidewall.",cf_change:"Change",cf_now:"now",rec_best:"Top pick",rec_value:"Best value",rec_bal:"Balanced choice",v_nospeech:"We didn't hear anything. Tap the mic and try again.",sz_t1:"Search by tire size",sz_t2:"Search by car",sz_beta:"Beta",sz_w:"Width",sz_r:"Aspect ratio",sz_d:"Rim size",sz_c:"Tire type",sz_pick:"Select",sz_any:"Any",sz_apply:"Apply filters",sz_clear:"Clear filters",sz_help:"How do I check my tire size?",sz_car:"Car",sz_car_p:"Pick your car and we'll show the sizes that usually fit (check your tire's sidewall to be sure).",sz_fits:"Usual sizes",sz_for:"Sizes for",qty_set:"Qty",origin:"Made in",warranty:"Warranty",size:"Size",capacity:"Capacity",add:"Add to cart",
   desc_tire:"{b} {n} in {s}. Free fitting and balancing at the branch.",
   desc_batt:"{b} {n} battery — 12V, {a}Ah. Free fitting and alternator check.",
   wa_hi:"Hi FixPlus 👋",wa_order:"I'd like to order:",wa_total:"Total",wa_ask:"Could you share the price and availability of",wa_cfm:"Please confirm availability and a fitting time. Thanks.",wa_q:"I'd like a quote for:",wa_q0:"I'd like a quote.",wa_name:"Name",wa_phone:"Mobile",wa_car:"Car",wa_size:"Tire size",wa_unk:"Not sure, please advise",wa_note:"Notes",wa_thx:"Thanks.",
@@ -1431,7 +1550,7 @@ function renderChips(){
   $$(".tab").forEach(x=>x.setAttribute("aria-selected",x.dataset.cat===CAT));
   const af=$("#activeFilter");
   if(SIZEF && CAT==="tire"){ af.classList.add("on"); $("#afText").textContent=szLabel(SIZEF); } else af.classList.remove("on");
-  $("#szs").style.display=CAT==="tire"?"":"none"; renderSZ();
+  $("#szs").style.display=CAT==="tire"?"":"none"; if(!$("#szsRow").innerHTML||SZT==="size") renderSZ(); else if($("#carRes")) $("#carRes").innerHTML=carRes();
 }
 function renderGrid(){
   const items=list();
@@ -1477,12 +1596,13 @@ const ltr=v=>LANG==="ar"&&/[A-Za-z0-9]/.test(v)&&!/[\u0600-\u06FF]/.test(v)?"\u2
 function bindWA(){ renderOpen(); $$(".js-wa").forEach(a=>{a.href=wa(t("wa_gen"));a.target="_blank";a.rel="noopener"}); }
 
 
-/* ===== size search, like fitandfix: by tire size or (beta) by car ===== */
-let SZT="size", SZ={w:"",r:"",d:"",c:"",car:"",sz:[]};
+/* ===== tire finder: by car + year (data/cars.js) or by tire size; typed or voice ===== */
+const DB=window.CARS_DB||[];
+let SZT="car", SZ={w:"",r:"",d:"",c:"",car:"",sz:[]}, CARSEL=null;
 const SZK={w:"sz_w",r:"sz_r",d:"sz_d",c:"sz_c"};
 const szMatch=(p,f)=>{ const z=parse(p.size); return (!f.sz||!f.sz.length||f.sz.includes(p.size)) && (!f.w||z.w===f.w)&&(!f.r||z.r===f.r)&&(!f.d||z.d===f.d)&&(!f.c||p.cls===f.c); };
 const szVal=(k,v)=>k==="c"?t("cls_"+v):k==="d"?"R"+v:v;
-function szLabel(f){ if(f.car) return `${t("sz_for")} \u2068${f.car}\u2069: \u2066${f.sz.join(" · ")}\u2069`;
+function szLabel(f){ if(f.car) return `⁨${f.car}⁩: ⁦${f.sz.join(" · ")}⁩`;
   const parts=[]; if(f.w||f.r||f.d) parts.push(`${f.w||"—"}/${f.r||"—"}R${f.d||"—"}`); if(f.c) parts.push(t("cls_"+f.c)); return `${t("filter_size")}: ${parts.join(" · ")}`; }
 function szOpts(k){
   const tires=P.filter(p=>p.cat==="tire"), others=Object.assign({},SZ,{[k]:"",car:"",sz:[]});
@@ -1490,55 +1610,133 @@ function szOpts(k){
   const vals=[...new Set(tires.map(val))].sort((a,b)=>k==="c"?0:+a-+b);
   return [{v:"",label:t("sz_any")}].concat(vals.map(v=>{ const n=tires.filter(p=>szMatch(p,others)&&val(p)===v).length; return {v,label:szVal(k,v),n,dis:!n}; }));
 }
-function renderSZ(){
-  $$("#szs [data-szt]").forEach(b=>b.setAttribute("aria-selected",b.dataset.szt===SZT));
-  if(SZT==="size"){
-    $("#szsRow").innerHTML=Object.keys(SZK).map(k=>`<button class="dd-b ${SZ[k]?"set":""}" data-dd="sz-${k}" aria-haspopup="listbox" aria-expanded="false"><span class="txt"><small>${t(SZK[k])}</small>${SZ[k]?szVal(k,SZ[k]):t("sz_pick")}</span><span class="cv"></span></button>`).join("")+`<button class="szs-go" data-szgo>${t("sz_apply")}</button>`;
-  } else {
-    const makes=[...new Set(CARS.map(c=>c[0]))];
-    $("#szsRow").innerHTML=`<button class="dd-b ${SZ.car?"set":""} wide" data-dd="sz-car" aria-haspopup="listbox" aria-expanded="false"><span class="txt"><small>${t("sz_car")}</small>${SZ.car||t("sz_pick")}</span><span class="cv"></span></button>`+
-      `<div class="szs-car">${SZ.car?`${t("sz_fits")}: <b dir="ltr">${SZ.sz.join(" · ")}</b>`:t("sz_car_p")}</div><button class="szs-go" data-szgo>${t("sz_apply")}</button>`;
-  }
-}
-function szApply(){
+function szApply(scroll=true){
   const f=SZT==="car"?{car:SZ.car,sz:SZ.sz}:{w:SZ.w,r:SZ.r,d:SZ.d,c:SZ.c};
   SIZEF=Object.values(f).some(v=>v&&(!Array.isArray(v)||v.length))?f:null;
   CAT="tire"; BRANDF=null; renderChips(); renderGrid();
-  const g=$("#activeFilter"); scrollTo({top:g.getBoundingClientRect().top+scrollY-90,behavior:"smooth"});
+  if(scroll){ const g=$("#activeFilter"); scrollTo({top:g.getBoundingClientRect().top+scrollY-90,behavior:"smooth"}); }
 }
-
-
-/* ===== voice search: say your car (or tire size) and we filter ===== */
-const CAR_AL={Toyota:"تويوتا",Hyundai:"هيونداي هيونداى هيوندا هيونداي",Kia:"كيا",Nissan:"نيسان",Mitsubishi:"ميتسوبيشي متسوبيشي ميتسوبيشى",Renault:"رينو",Skoda:"سكودا",
-  Corolla:"كورولا كرولا كورلا",Elantra:"النترا النتره النترة الانترا",Accent:"اكسنت اكسينت",Cerato:"سيراتو سراتو",Sunny:"صني صنى سني",Lancer:"لانسر لانسير",Logan:"لوجان لوغان",
-  Octavia:"اوكتافيا اوكتاڤيا",Fortuner:"فورتشنر فورتشن فورشنر فورتشينر",Hilux:"هايلكس هايلوكس هيلوكس",Qashqai:"قشقاي كشكاي كاشكاي",Sportage:"سبورتاج سبورتيج سبورتاچ",Tucson:"توسان توسون"};
-const normV=x=>x.toLowerCase().replace(/[ً-ٟـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
-const hasW=(txt,k)=>(k+" "+(CAR_AL[k]||"")).split(/\s+/).filter(Boolean).some(w=>txt.includes(normV(w)));
-function voiceSay(html){ const v=$("#szsVoice"); v.hidden=false; v.innerHTML=html; }
-function voiceHandle(raw){
-  const txt=normV(raw), heard=`<span class="vh">${t("v_heard")}: “<bdi>${raw.replace(/</g,"")}</bdi>”</span>`;
-  const m=txt.match(/(\d{3})\D{0,12}?(\d{2})\D{0,12}?(\d{2})(?!\d)/);
-  if(m){ SZT="size"; SZ={w:m[1],r:m[2],d:m[3],c:"",car:"",sz:[]}; renderSZ(); szApply();
-    const n=list().length; voiceSay(`${heard}<b>${n?t("v_size_ok").replace("{n}",n):t("v_none")}</b>`); return; }
-  let car=CARS.find(c=>hasW(txt,c[1]));
-  if(!car){ const mk=CARS.filter(c=>hasW(txt,c[0])); if(mk.length===1) car=mk[0];
-    else if(mk.length){ voiceSay(`${heard}<b>${t("v_which")}</b> ${mk.map(c=>`<button class="vm" data-vm="${c[0]} ${c[1]}">${c[1]}</button>`).join("")}`); return; } }
-  if(car){ SZT="car"; SZ={w:"",r:"",d:"",c:"",car:car[0]+" "+car[1],sz:car[2]}; renderSZ(); szApply();
-    const n=list().length; voiceSay(`${heard}<b>${n?t("v_car_ok").replace("{n}",n):t("v_none")}</b> <span class="vs" dir="ltr">${car[2].join(" · ")}</span>`); return; }
-  voiceSay(`${heard}<b>${t("v_miss")}</b> <a href="${wa(`${t("wa_hi")}\n${t("wa_q0")}\n\n${t("wa_car")}: ${ltr(raw)}\n\n${t("wa_thx")}`)}" target="_blank" rel="noopener">${t("v_wa")}</a>`);
+/* --- text matching (Arabic + English) --- */
+const normV=x=>String(x).toLowerCase().replace(/[ً-ٟـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[-_/]/g," ");
+const padT=x=>" "+normV(x).replace(/[^\p{L}\p{N}]+/gu," ").trim()+" ";
+const names=(o,k)=>[o[k],...String(o.ar||"").split("|")].filter(Boolean).map(n=>padT(n).trim()).filter(Boolean);
+const hit=(T,n)=>T.includes(" "+n+" ")||T.includes(" ال"+n+" ")?n.length:0;
+const carName=(mk,md)=>`${mk.make} ${md.model}`;
+const genLabel=g=>g.to>=2026?`${g.from}+`:`${g.from}–${g.to}`;
+function resolveCar(raw){
+  const T=padT(raw), ym=T.match(/ (19[89]\d|20[0-3]\d) /), year=ym?+ym[1]:null;
+  let best=null;
+  DB.forEach(mk=>{ const mkS=Math.max(0,...names(mk,"make").map(n=>hit(T,n)));
+    mk.models.forEach(md=>{ const s=Math.max(0,...names(md,"model").map(n=>hit(T,n))); if(s&&(!best||s+(mkS?.5:0)>best.s)) best={s:s+(mkS?.5:0),mk,md}; }); });
+  if(best){ let gen=null; const G=best.md.gens;
+    if(year) gen=G.find(g=>year>=g.from&&year<=g.to)||(year<G[0].from?G[0]:G[G.length-1]); else if(G.length===1) gen=G[0];
+    return {mk:best.mk,md:best.md,year,gen}; }
+  const mk=DB.find(mk=>names(mk,"make").some(n=>hit(T,n))); return mk?{mk,year}:null;
 }
-window.fpVoice=voiceHandle;
-(()=>{ const SR=window.SpeechRecognition||window.webkitSpeechRecognition, btn=$("#szsMic"); if(!SR||!btn) return;
-  btn.hidden=false; let rec=null;
-  btn.onclick=()=>{ if(rec){ rec.stop(); return; }
-    rec=new SR(); rec.lang=LANG==="ar"?"ar-EG":"en-US"; rec.interimResults=true; rec.maxAlternatives=1;
-    btn.classList.add("on"); voiceSay(`<span class="vh">${t("v_listen")}</span>`);
-    let fin="";
-    rec.onresult=e=>{ const r=[...e.results].map(x=>x[0].transcript).join(" "); fin=r; if(!e.results[e.results.length-1].isFinal) voiceSay(`<span class="vh">${t("v_listen")}</span><b><bdi>${r.replace(/</g,"")}</bdi></b>`); };
-    rec.onerror=e=>{ voiceSay(`<b>${e.error==="not-allowed"||e.error==="service-not-allowed"?t("v_perm"):t("v_err")}</b>`); };
-    rec.onend=()=>{ btn.classList.remove("on"); rec=null; if(fin) voiceHandle(fin); };
-    try{ rec.start(); }catch(err){ btn.classList.remove("on"); rec=null; } };
-})();
+function suggest(raw){
+  const q=normV(raw).trim(); if(q.length<2) return [];
+  const words=q.split(/\s+/).filter(w=>!/^(19|20)\d\d$/.test(w)), out=[];
+  DB.forEach(mk=>mk.models.forEach(md=>{ const hay=[...names(mk,"make"),...names(md,"model")].join(" ");
+    let sc=0; words.forEach(w=>{ if((" "+hay).includes(" "+w)) sc+=w.length; }); if(sc) out.push({mk,md,sc}); }));
+  return out.sort((a,b)=>b.sc-a.sc).slice(0,6);
+}
+/* --- best picks for a set of sizes --- */
+const TIER={Michelin:3,Bridgestone:3,BFGoodrich:3,Firestone:2,Petlas:1,Marshal:1};
+function picks(sizes){
+  const L=P.filter(p=>p.cat==="tire"&&sizes.includes(p.size)); if(!L.length) return {L,out:[]};
+  const top=[...L].sort((a,b)=>(TIER[b.brand]||0)-(TIER[a.brand]||0)||(b.best?1:0)-(a.best?1:0)||a.price-b.price)[0];
+  const rest=L.filter(p=>p!==top).sort((a,b)=>a.price-b.price), val=rest[0];
+  const bal=rest.slice(1).sort((a,b)=>(TIER[b.brand]||0)-(TIER[a.brand]||0)||a.price-b.price)[0];
+  return {L,out:[[top,"rec_best"],[val,"rec_value"],[bal,"rec_bal"]].filter(x=>x[0])};
+}
+/* --- car tab UI --- */
+function carView(){
+  return `<div class="cf"><div class="cf-in"><svg class="ic"><use href="#i-truck"/></svg>
+    <input id="carIn" type="search" enterkeyhint="search" autocomplete="off" placeholder="${t("cf_ph")}" value="${(CARSEL?CARSEL.text:"").replace(/"/g,"&quot;")}">
+    <button class="cf-mic" id="szsMic" type="button" aria-label="${t("v_btn")}" hidden><svg><use href="#i-mic"/></svg></button></div>
+    <div class="cf-sug" id="carSug"></div></div><div id="carRes">${carRes()}</div>`;
+}
+function carRes(){
+  if(!CARSEL) return `<p class="cf-hint">${t("cf_hint")}</p>`;
+  const {mk,md,gen,year}=CARSEL;
+  if(!gen) return `<div class="cf-car"><b dir="ltr">${carName(mk,md)}</b></div><p class="cf-q">${t("cf_year")}</p><div class="cf-yrs">${md.gens.map((g,i)=>`<button data-gen="${i}" dir="ltr">${genLabel(g)}</button>`).join("")}</div>`;
+  const {L,out}=picks(gen.sizes), car=`${carName(mk,md)} ${year||genLabel(gen)}`;
+  const cards=out.map(([p,k])=>`<button class="rc" data-qv="${p.id}"><span class="rc-l">${t(k)}</span><span class="rc-im">${art(p)}</span><span class="rc-t"><small>${p.brand}</small><b dir="ltr">${p.name}</b><span class="rc-s" dir="ltr">${p.size} · ${p.li}${p.si}</span>${MODE==="shop"?`<span class="rc-p">${fmt(p.price)} ${t("egp")}</span>`:""}</span></button>`).join("");
+  return `<div class="cf-car"><b dir="ltr">${car}</b><button class="cf-chg" data-cfreset>${t("cf_change")}</button></div>
+    <div class="cf-oe"><span>${t("cf_oe")}</span>${gen.sizes.map(z=>`<i dir="ltr">${z}</i>`).join("")}</div>
+    ${L.length?`<div class="rcs">${cards}</div><button class="szs-go wide" data-szgo>${t("cf_all").replace("{n}",L.length)}</button>`
+      :`<p class="cf-none">${t("cf_none")} <a target="_blank" rel="noopener" href="${wa(`${t("wa_hi")}\n${t("wa_q0")}\n\n${t("wa_car")}: ${ltr(car)}\n${t("wa_size")}: ${ltr(gen.sizes.join(" / "))}\n\n${t("wa_thx")}`)}">${t("v_wa")}</a></p>`}
+    <p class="cf-note">${t("cf_note")}</p>`;
+}
+function setCar(r,text){
+  CARSEL=r&&r.md?{...r,text:text||""}:null;
+  if(CARSEL&&CARSEL.gen){ SZ={w:"",r:"",d:"",c:"",car:`${carName(r.mk,r.md)} ${r.year||genLabel(r.gen)}`,sz:r.gen.sizes}; szApply(false); }
+  $("#carRes").innerHTML=carRes(); $("#carSug").innerHTML="";
+}
+function renderSZ(){
+  $$("#szs [data-szt]").forEach(b=>b.setAttribute("aria-selected",b.dataset.szt===SZT));
+  $("#szs").classList.toggle("car",SZT==="car");
+  if(SZT==="size"){
+    $("#szsRow").innerHTML=Object.keys(SZK).map(k=>`<button class="dd-b ${SZ[k]?"set":""}" data-dd="sz-${k}" aria-haspopup="listbox" aria-expanded="false"><span class="txt"><small>${t(SZK[k])}</small>${SZ[k]?szVal(k,SZ[k]):t("sz_pick")}</span><span class="cv"></span></button>`).join("")+`<button class="szs-go" data-szgo>${t("sz_apply")}</button>`;
+  } else { $("#szsRow").innerHTML=carView(); bindCar(); }
+}
+function bindCar(){
+  const inp=$("#carIn"); if(!inp) return;
+  inp.oninput=()=>{ const v=inp.value, sg=suggest(v); $("#carSug").innerHTML=sg.map(x=>`<button data-car="${x.mk.make}|${x.md.model}"><b dir="ltr">${carName(x.mk,x.md)}</b><small>${x.md.gens.length>1?`${x.md.gens[0].from}–${x.md.gens[x.md.gens.length-1].to>=2026?t("cf_now"):x.md.gens[x.md.gens.length-1].to}`:genLabel(x.md.gens[0])}</small></button>`).join(""); };
+  inp.onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); findCar(inp.value); inp.blur(); } };
+  initMic();
+}
+/* one entry point for typed text and voice */
+function findCar(raw,fromVoice){
+  const heard=fromVoice?`<span class="vh">${t("v_heard")}: “<bdi>${String(raw).replace(/</g,"")}</bdi>”</span>`:"";
+  const say=h=>{ const v=$("#szsVoice"); v.hidden=!h; v.innerHTML=h||""; };
+  if(!String(raw).trim()) return;
+  if($("#carIn")) $("#carIn").value=raw;
+  const r=resolveCar(raw);
+  if(r&&r.md){ setCar(r,raw); say(heard?`${heard}<b>${t("v_for")}: <bdi>${carName(r.mk,r.md)}${r.year?" "+r.year:""}</bdi></b>`:""); return; }
+  const m=normV(raw).match(/(\d{3})\D{0,12}?(\d{2})\D{0,12}?(\d{2})(?!\d)/);
+  if(m){ SZT="size"; SZ={w:m[1],r:m[2],d:m[3],c:"",car:"",sz:[]}; renderSZ(); szApply(false); const n=list().length;
+    say(`${heard}<b>${t("v_for")}: <bdi dir="ltr">${m[1]}/${m[2]}R${m[3]}</bdi></b> · ${n?t("v_size_ok").replace("{n}",n):t("v_none")}`); return; }
+  if(r&&r.mk){ say(`${heard}<b>${t("v_which")}</b>${r.mk.models.map(md=>`<button class="vm" data-car="${r.mk.make}|${md.model}">${md.model}</button>`).join("")}`); return; }
+  say(`${heard}<b>${t("v_miss")}</b> <a href="${wa(`${t("wa_hi")}\n${t("wa_q0")}\n\n${t("wa_car")}: ${ltr(String(raw))}\n\n${t("wa_thx")}`)}" target="_blank" rel="noopener">${t("v_wa")}</a>`);
+}
+window.fpVoice=x=>{ if(SZT!=="car"){ SZT="car"; renderSZ(); } findCar(x,true); };
+/* voice: Web Speech API (Chrome / Safari). Defensive about iOS quirks. */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition; let REC=null, RECT=null, STOPREC=()=>{};
+const VEX={ar:["كورولا 2018","النترا 2017","سيراتو 2020","فورتشنر 2019","205 55 16"],en:["Corolla 2018","Elantra 2017","Cerato 2020","Fortuner 2019","205 55 16"]};
+function voiceScroll(){ const z=$("#szs"); if(z) scrollTo({top:z.getBoundingClientRect().top+scrollY-80,behavior:"smooth"}); }
+/* any [data-voice] button: start listening right away (must be inside the tap for iPhone) */
+function voiceGo(){
+  if(SZT!=="car"){ SZT="car"; renderSZ(); }
+  $("#vovChips").innerHTML=VEX[LANG].map(x=>`<button type="button" data-vex="${x}">${x}</button>`).join("");
+  if(SR&&!REC){ startRec(); voiceScroll(); return; }
+  voiceScroll(); setTimeout(()=>{ const i=$("#carIn"); if(i) i.focus(); },500); if(!SR) toast(t("v_nosup"));
+}
+function initMic(){
+  const btn=$("#szsMic"); if(!SR||!btn) return; btn.hidden=false; btn.classList.toggle("on",!!REC);
+  btn.onclick=()=>{ if(REC){ try{REC.stop();}catch(e){} return; } startRec(); };
+}
+function startRec(){
+  const say=h=>{ const v=$("#szsVoice"); if(v){ v.hidden=!h; v.innerHTML=h||""; } };
+  const ov=$("#vov"), ovT=$("#vovT"), ovH=$("#vovH");
+  const ovOpen=()=>{ ovT.textContent=t("v_ov_t"); ovH.textContent=""; ov.classList.remove("got"); ov.classList.add("on"); document.documentElement.classList.add("lock"); };
+  const ovClose=()=>{ ov.classList.remove("on"); if(!$("#qv").classList.contains("on")) document.documentElement.classList.remove("lock"); };
+  const rec=new SR(); REC=rec; let heard="", done=false;
+  rec.lang=LANG==="ar"?"ar-EG":"en-US"; rec.interimResults=true; rec.continuous=false; rec.maxAlternatives=1;
+  const finish=()=>{ if(done) return; done=true; clearTimeout(RECT); REC=null; $("#szsMic")&&$("#szsMic").classList.remove("on");
+    if(heard.trim()){ ovT.textContent=t("v_heard")+":"; ovH.textContent="“"+heard.trim()+"”"; ov.classList.add("got"); setTimeout(()=>{ ovClose(); window.fpVoice(heard.trim()); voiceScroll(); },650); }
+    else { ovT.textContent=t("v_nospeech"); ov.classList.add("got"); setTimeout(ovClose,1600); say(`<b>${t("v_nospeech")}</b>`); } };
+  STOPREC=()=>{ try{rec.stop();}catch(_){} };
+  rec.onresult=e=>{ // iOS may repeat or accumulate results: keep the longest transcript seen
+    for(let i=0;i<e.results.length;i++){ const tr=e.results[i][0].transcript.trim(); if(tr.length>=heard.length) heard=tr; }
+    say(`<span class="vh">${t("v_listen")}</span><b><bdi>${heard.replace(/</g,"")}</bdi></b>`); if($("#carIn")) $("#carIn").value=heard; ovH.textContent=heard; 
+    if(e.results[e.results.length-1].isFinal){ try{rec.stop();}catch(_){} setTimeout(finish,400); } };
+  rec.onerror=e=>{ if(e.error==="not-allowed"||e.error==="service-not-allowed"){ done=true; REC=null; clearTimeout(RECT); $("#szsMic")&&$("#szsMic").classList.remove("on"); ovT.textContent=t("v_perm"); ov.classList.add("got"); setTimeout(ovClose,2600); say(`<b>${t("v_perm")}</b>`); } else if(e.error==="aborted"){} else finish(); };
+  rec.onend=finish;
+  RECT=setTimeout(()=>{ try{rec.stop();}catch(_){} setTimeout(finish,800); },8000);
+  $("#szsMic")&&$("#szsMic").classList.add("on"); say(`<span class="vh">${t("v_listen")}</span>`); ovOpen();
+  try{ rec.start(); }catch(err){ done=true; REC=null; clearTimeout(RECT); $("#szsMic")&&$("#szsMic").classList.remove("on"); ovClose(); say(`<b>${t("v_err")}</b>`); }
+}
 
 /* ================= INTERACTIONS ================= */
 function add(id,q=1){
@@ -1554,9 +1752,9 @@ function quick(id){
   const desc=(p.cat==="tire"?t("desc_tire"):t("desc_batt")).replace("{b}",p.brand).replace("{n}",p.name).replace("{s}",p.size||"").replace("{a}",p.amp||"");
   const sets=p.cat==="tire"?[1,2,4]:[1];
   const pi=p.pat&&PAT[p.pat]?PAT[p.pat][LANG]:null, bi=BRAND_INFO[p.brand]?BRAND_INFO[p.brand][LANG]:"";
-  const gal=p.pat&&p.n>1?`<div class="qv-th">${Array.from({length:p.n},(_,i)=>`<button data-gi="${i+1}" aria-pressed="${i===0}"><img src="${timg(p,i+1)}" alt=""></button>`).join("")}</div>`:"";
-  $("#qvCard").innerHTML=`<div class="qv-media${p.pat?" wt":""}">${art(p)}${gal}</div>
-   <div class="qv-info"><button class="x" data-close aria-label="Close"><svg width="18" height="18"><use href="#i-x"/></svg></button>
+  const gal=p.pat&&p.n>1?`<div class="qv-th">${Array.from({length:p.n},(_,i)=>`<button type="button" data-gi="${i+1}" data-src="${timg(p,i+1)}" aria-pressed="${i===0}"><img src="${timg(p,i+1)}" alt=""></button>`).join("")}</div>`:"";
+  $("#qvCard").innerHTML=`<button class="x" type="button" data-close aria-label="Close"><svg width="18" height="18"><use href="#i-x"/></svg></button><div class="qv-media${p.pat?" wt":""}">${art(p)}${gal}</div>
+   <div class="qv-info">
     <div class="qv-main">
     <div class="brand" style="color:var(--red);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase">${p.brand}${p.cls?` · ${t("cls_"+p.cls)}`:""}</div>
     <h3>${p.name}</h3><p class="desc">${pi?pi[0]:desc}</p>
@@ -1566,14 +1764,14 @@ function quick(id){
       <div><small>${t("origin")}</small><b>${p.origin}</b></div>
       <div><small>${t("fitting")}</small><b style="color:var(--ok)">${t("free")}</b></div>
     </div>
-    ${pi?`<button class="qv-more-b" data-more><svg><use href="#i-wheel"/></svg>${t("more_b")}<span class="cv"></span></button>`:""}
+    ${pi?`<button type="button" class="qv-more-b" data-more><svg><use href="#i-wheel"/></svg>${t("more_b")}<span class="cv"></span></button>`:""}
     ${MODE==="shop"?`<div class="qv-row">${sets.length>1?`<div><small style="font-size:12px;color:var(--mute);font-weight:600">${t("qty_set")}</small><div class="set" style="margin-top:6px">${sets.map(s=>`<button data-set="${s}" aria-pressed="${s===q}">${s}</button>`).join("")}</div></div>`:""}
     <div class="price"><b id="qvp" style="font-size:30px">${fmt(p.price*q)}<small>${t("egp")}</small></b>${p.was?`<s>${fmt(p.was*q)} ${t("egp")}</s>`:""}</div></div>
     <div class="qv-buy"><button class="btn btn-red" id="qvAdd"><svg><use href="#i-cart"/></svg>${t("add")}</button></div>`
     :`<div class="qv-buy"><a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(`${t("wa_hi")}\n${t("wa_ask")}: ${ltr(tireName(p))}${LANG==="ar"?"؟":"?"}`)}"><svg><use href="#i-wa"/></svg>${t("ask")}</a></div>`}
     </div>
     ${pi?`<div class="qv-more">
-      <button class="qv-back" data-less><span class="cv"></span>${t("back")}</button>
+      <button type="button" class="qv-back" data-less><span class="cv"></span>${t("back")}</button>
       <small class="qv-eye">${t("more_pat")}</small>
       <h4><bdi>${p.brand} ${p.name}</bdi></h4>
       <p class="qv-tag">${pi[0]}</p>
@@ -1582,9 +1780,6 @@ function quick(id){
       <div class="qv-brand"><small class="qv-eye">${t("more_brand")}</small><p><b dir="ltr">${p.brand}</b> · ${bi} <span style="color:var(--mute)">${t("made_in")} ${p.origin}.</span></p></div>
     </div>`:""}
    </div>`;
-  $$("#qvCard [data-gi]").forEach(b=>b.onclick=()=>{ $("#qvCard .qv-media .pimg").src=timg(p,+b.dataset.gi); $$("#qvCard [data-gi]").forEach(x=>x.setAttribute("aria-pressed",x===b)); });
-  const mb=$("#qvCard [data-more]"); if(mb) mb.onclick=()=>{ $("#qvCard").classList.add("more"); $("#qvCard .qv-info").scrollTop=0; };
-  const lb=$("#qvCard [data-less]"); if(lb) lb.onclick=()=>$("#qvCard").classList.remove("more");
   $("#qvCard").classList.remove("more");
   $("#qv").classList.add("on"); $("#scrim").classList.add("on");
   $$("#qvCard [data-set]").forEach(b=>b.onclick=()=>{q=+b.dataset.set;$$("#qvCard [data-set]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#qvp").innerHTML=`${fmt(p.price*q)}<small>${t("egp")}</small>`;});
@@ -1608,17 +1803,25 @@ document.addEventListener("click",e=>{
       openDD(ddb,t("by_brand"),[{v:"",label:t("all_brands"),n:inCat.length}].concat(bs.map(b=>({v:b,label:b,n:inCat.filter(p=>p.brand===b).length}))),BRANDF||"",v=>{ BRANDF=v||null; renderChips(); renderGrid(); }); }
     else if(id==="qf-size"){ openDD(ddb,t("ph_size2"),SIZES.map(v=>({v,label:v})).concat([{v:"?",label:t("size_unk")}]),$("#sizeIn").value,setSize); }
     else if(id.startsWith("sz-")){ const k=id.slice(3);
-      if(k==="car") openDD(ddb,t("sz_car"),CARS.map(c=>({v:c[0]+" "+c[1],label:`${c[0]} ${c[1]}`})),SZ.car,v=>{ const c=CARS.find(c=>c[0]+" "+c[1]===v); SZ.car=v; SZ.sz=c?c[2]:[]; renderSZ(); });
-      else openDD(ddb,t(SZK[k]),szOpts(k),SZ[k],v=>{ SZ[k]=v; renderSZ(); }); }
+      openDD(ddb,t(SZK[k]),szOpts(k),SZ[k],v=>{ SZ[k]=v; renderSZ(); }); }
     else if(id==="sh-s"){ openDD(ddb,t("sort_by"),["pop","lo","hi"].map(k=>({v:k,label:t("sort_"+k)})),SORT,v=>{ SORT=v; renderChips(); renderGrid(); }); }
     return; }
   if(DD && !e.target.closest("#ddPop")) closeDD();
   const tb=e.target.closest(".tab"); if(tb){ CAT=tb.dataset.cat; BRANDF=null; renderChips(); renderGrid(); return; }
   const tab=e.target.closest("[data-tab]"); if(tab){ CAT=tab.dataset.tab; BRANDF=null; if(CAT==="battery") SIZEF=null; renderChips(); renderGrid(); $("#drawerNav").classList.remove("open"); }
-  const vm=e.target.closest("[data-vm]"); if(vm){ voiceHandle(vm.dataset.vm); return; }
+  if(e.target.closest("[data-voice]")){ e.preventDefault(); voiceGo(); return; }
+  if(e.target.closest("[data-vstop]")){ if(REC) STOPREC(); else { $("#vov").classList.remove("on"); document.documentElement.classList.remove("lock"); } return; }
+  const vx=e.target.closest("[data-vex]"); if(vx){ const q=vx.dataset.vex; if(REC){ try{REC.abort();}catch(_){} REC=null; } $("#vov").classList.remove("on"); document.documentElement.classList.remove("lock"); window.fpVoice(q); voiceScroll(); return; }
+  const cb=e.target.closest("[data-car]"); if(cb){ const [a,b]=cb.dataset.car.split("|"), mk=DB.find(x=>x.make===a), md=mk.models.find(x=>x.model===b), y=(($("#carIn")||{}).value||"").match(/(19[89]\d|20[0-3]\d)/), year=y?+y[1]:null;
+    const gen=year?(md.gens.find(g=>year>=g.from&&year<=g.to)||null):(md.gens.length===1?md.gens[0]:null); $("#carIn").value=`${a} ${b}${year?" "+year:""}`; const v=$("#szsVoice"); if(v) v.hidden=true; setCar({mk,md,year,gen},$("#carIn").value); return; }
+  const gb=e.target.closest("[data-gen]"); if(gb&&CARSEL){ const g=CARSEL.md.gens[+gb.dataset.gen]; setCar({...CARSEL,gen:g,year:null},CARSEL.text); return; }
+  if(e.target.closest("[data-cfreset]")){ CARSEL=null; SIZEF=null; SZ={w:"",r:"",d:"",c:"",car:"",sz:[]}; renderSZ(); renderChips(); renderGrid(); const i=$("#carIn"); if(i){ i.value=""; i.focus(); } return; }
+  const gi=e.target.closest("[data-gi]"); if(gi){ $("#qvCard .qv-media .pimg").src=gi.dataset.src; $$("#qvCard [data-gi]").forEach(x=>x.setAttribute("aria-pressed",x===gi)); return; }
+  if(e.target.closest("[data-more]")){ $("#qvCard").classList.add("more"); return; }
+  if(e.target.closest("[data-less]")){ $("#qvCard").classList.remove("more"); return; }
   const szt=e.target.closest("[data-szt]"); if(szt){ SZT=szt.dataset.szt; renderSZ(); return; }
   if(e.target.closest("[data-szgo]")){ szApply(); return; }
-  if(e.target.closest("#szsClr")){ SZ={w:"",r:"",d:"",c:"",car:"",sz:[]}; SIZEF=null; renderSZ(); renderChips(); renderGrid(); return; }
+  if(e.target.closest("#szsClr")){ SZ={w:"",r:"",d:"",c:"",car:"",sz:[]}; CARSEL=null; SIZEF=null; renderSZ(); renderChips(); renderGrid(); return; }
   const sfx=e.target.closest("[data-sfx]"); if(sfx){ SF[sfx.dataset.sfx]=""; fillShowFilters(); renderShow(); return; }
   if(e.target.closest("[data-sfclear]")){ SF={b:"",t:"",r:""}; fillShowFilters(); renderShow(); return; }
   const dt=e.target.closest("[data-dot]"); if(dt){ go(+dt.dataset.dot); return; }
@@ -1631,7 +1834,7 @@ $("#qv").addEventListener("click",e=>{ if(e.target.id==="qv") closeAll(); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeDD(); closeAll(); } });
 $("#cartBtn").onclick=openCart; $("#cartClose").onclick=closeAll;
 $("#burger").onclick=()=>$("#drawerNav").classList.add("open"); $("#navClose").onclick=()=>$("#drawerNav").classList.remove("open");
-$("#afClear").onclick=()=>{ SIZEF=null; SZ={w:"",r:"",d:"",c:"",car:"",sz:[]}; renderChips(); renderGrid(); };
+$("#afClear").onclick=()=>{ SIZEF=null; CARSEL=null; SZ={w:"",r:"",d:"",c:"",car:"",sz:[]}; renderChips(); renderGrid(); };
 $("#langBtn").onclick=()=>{ LANG=LANG==="ar"?"en":"ar"; try{localStorage.setItem("fp_lang",LANG)}catch(e){}; const r=document.documentElement; r.classList.add("swap"); applyText(); requestAnimationFrame(()=>requestAnimationFrame(()=>r.classList.remove("swap"))); };
 $("#mShop").onclick=()=>setMode("shop"); $("#mContact").onclick=()=>setMode("contact");
 $("#prev").onclick=()=>go(SHOW_I+(LANG==="ar"?1:-1)); $("#next").onclick=()=>go(SHOW_I+(LANG==="ar"?-1:1));
