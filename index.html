@@ -629,6 +629,85 @@ html.intro{overflow:hidden}
 #intro.logo .in-logo{opacity:1;transform:translate(-50%,0);clip-path:inset(0 0 0 0)}
 #intro .in-logo svg{width:100%;height:auto;display:block}
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
+
+/* Tamco product shots sit on white */
+.wt{background:#fff!important}
+.pimg.ct{object-fit:contain;padding:7%;box-sizing:border-box}
+.card:hover .pimg.ct{transform:scale(1.04)}
+.ty .ph.wt{background:radial-gradient(circle at 50% 50%,#fff 0 66%,transparent 67%)!important}
+.ty .ph.wt img{-webkit-mask:none;mask:none;padding:17%;object-fit:contain;box-sizing:border-box}
+.line .th.wt .pimg{padding:6%}
+.card .media.wt .pimg{position:absolute;inset:0}
+.line .th.wt{position:relative}.line .th.wt .pimg{position:absolute;inset:0}
+.feat img.wt{object-fit:contain;padding:6px}
+.qv-media.wt .pimg{padding:6% 8% 16%}
+.qv-th{position:absolute;bottom:12px;inset-inline:0;display:flex;justify-content:center;gap:8px;z-index:2}
+.qv-th button{width:46px;height:46px;border-radius:10px;background:#fff;border:1.5px solid var(--line);padding:3px;opacity:.7;transition:opacity .2s,border-color .2s}
+.qv-th button[aria-pressed="true"]{opacity:1;border-color:var(--red)}
+.qv-th img{width:100%;height:100%;object-fit:contain}
+.qv-main{display:contents}
+.qv-more{display:none}
+.qv-card.more .qv-main{display:none}
+.qv-card.more .qv-more{display:flex;flex-direction:column;gap:12px}
+.qv-more-b{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 14px;text-align:start}
+.qv-more-b svg{width:18px;height:18px;color:var(--red);flex:none}
+.qv-more-b .cv,.qv-back .cv{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-inline-start:auto;opacity:.6}
+html[dir="rtl"] .qv-more-b .cv{transform:rotate(135deg)}
+.qv-back{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:var(--mute);align-self:flex-start}
+.qv-back .cv{transform:rotate(135deg);margin:0}
+html[dir="rtl"] .qv-back .cv{transform:rotate(-45deg)}
+.qv-eye{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+html[lang="ar"] .qv-eye{letter-spacing:0}
+.qv-more h4{font-family:"Chivo";font-size:22px;line-height:1.15;text-align:start}
+.qv-tag{font-weight:600;color:var(--ink)}
+.qv-feat{list-style:none;display:grid;gap:8px;padding:0;margin:0}
+.qv-feat li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45}
+.qv-feat svg{width:16px;height:16px;color:var(--ok);flex:none;margin-top:2px}
+.qv-specs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.qv-specs span{background:var(--paper);border-radius:10px;padding:8px 10px}
+.qv-specs small{display:block;font-size:10.5px;color:var(--mute);font-weight:600}
+.qv-specs b{font-size:13.5px}
+.qv-brand{border-top:1px solid var(--line);padding-top:12px}
+.qv-brand p{font-size:13.5px;line-height:1.55;margin-top:4px}
+@media (max-width:760px){.qv-specs{grid-template-columns:1fr 1fr}.qv-th button{width:40px;height:40px}}
+/* size search panel */
+.szs{background:#fff;border:1px solid var(--line);border-radius:22px;padding:6px 18px 14px;margin-bottom:22px;box-shadow:0 10px 30px -18px rgba(0,0,0,.18)}
+.szs-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
+.szs-tab{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 12px;font-weight:700;font-size:14.5px;color:var(--mute);border-bottom:2.5px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.szs-tab svg{width:18px;height:18px}
+.szs-tab[aria-selected="true"]{color:var(--ink);border-color:var(--red)}
+.szs-tab[aria-selected="true"] svg{color:var(--red)}
+.szs-tab em{font-style:normal;font-size:10.5px;font-weight:700;background:var(--red-soft);color:var(--red-2);padding:3px 8px;border-radius:999px}
+.szs-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:stretch}
+.szs-row .dd-b{height:56px;border-radius:14px;background:var(--paper);color:var(--ink);border:1px solid var(--line);backdrop-filter:none;justify-content:space-between;padding:0 14px;width:100%}
+.szs-row .dd-b:hover{border-color:var(--ink)}
+.szs-row .dd-b.set{background:#fff;border-color:var(--ink);color:var(--ink)}
+.szs-row .dd-b .txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;font-size:15px}
+.szs-row .dd-b .txt small{font-size:11px;font-weight:600;color:var(--mute)}
+.szs-row .dd-b.wide{grid-column:span 2}
+.szs-car{grid-column:span 2;display:flex;align-items:center;font-size:13.5px;color:var(--mute);line-height:1.45}
+.szs-car b{color:var(--ink);margin-inline-start:6px}
+.szs-go{height:56px;padding:0 26px;border-radius:14px;border:1.5px solid var(--red);color:var(--red);font-weight:800;font-size:15px;background:#fff;transition:background .2s,color .2s;white-space:nowrap}
+.szs-go:hover{background:var(--red);color:#fff}
+.szs-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:13.5px;flex-wrap:wrap}
+.szs-foot button{color:var(--mute);font-weight:600;text-decoration:underline}
+.szs-foot a{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font-weight:700}
+.szs-foot .q{width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+@media (max-width:760px){.szs{padding:4px 12px 12px;border-radius:18px}.szs-row{grid-template-columns:1fr 1fr}.szs-go{grid-column:span 2;height:50px}.szs-row .dd-b{height:54px}.szs-tab{font-size:13.5px;padding:0 8px}}
+.bw.bfgoodrich{font-family:"Archivo";font-stretch:110%;font-weight:900}
+.bw.firestone{font-family:"Archivo";font-stretch:118%;font-style:italic}
+
+.szs-mic{margin-inline-start:auto;align-self:center;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:13px;white-space:nowrap;flex:none}
+.szs-mic svg{width:17px;height:17px}
+.szs-mic.on{background:var(--red);animation:micPulse 1.2s ease-out infinite}
+@keyframes micPulse{0%{box-shadow:0 0 0 0 rgba(227,20,27,.5)}100%{box-shadow:0 0 0 14px rgba(227,20,27,0)}}
+.szs-voice{background:var(--paper);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13.5px;line-height:1.55;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.szs-voice .vh{color:var(--mute);width:100%}
+.szs-voice a{color:var(--red);font-weight:700;text-decoration:underline}
+.szs-voice .vs{font-weight:700}
+.szs-voice .vm{height:32px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:13px;direction:ltr}
+.szs-voice .vm:hover{border-color:var(--ink)}
+@media (max-width:760px){.szs-mic span{display:none}.szs-mic{width:38px;padding:0;justify-content:center}}
 </style>
 </head>
 <body>
@@ -700,6 +779,7 @@ html.intro{overflow:hidden}
   <symbol id="i-balance" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0zM8 21h8"/></symbol>
   <symbol id="i-battery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M7 7V5h3v2M14 7V5h3v2M7 13h3M15.5 11.5v3M14 13h3"/></symbol>
   <symbol id="i-air" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></symbol>
   <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15M5 19l7-7"/></symbol>
   <symbol id="i-mount" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m2 19 7-11 4 6 3-4 6 9z"/></symbol>
@@ -781,13 +861,13 @@ html.intro{overflow:hidden}
         </div>
       </div>
       <div class="hero-side">
-        <div class="feat" data-qv="t3" role="button" tabindex="0">
-          <img src="img/tyre-touring.jpg" alt="">
+        <div class="feat" data-qv="t2" role="button" tabindex="0">
+          <img class="wt" src="img/tires/marshal-mh12-1.webp" alt="">
           <div><small data-t="feat_eye"></small><b>Marshal MH12</b><span class="pr" id="featPrice">3,514 EGP</span></div>
           <span class="go"><svg class="flip"><use href="#i-arrow"/></svg></span>
         </div>
         <div class="stats">
-          <div><b data-count="12">0</b><span data-t="st_warranty"></span></div>
+          <div><b data-count="30">0</b><span data-t="st_models"></span></div>
           <div><b>6+</b><span data-t="st_brands"></span></div>
           <div><b>30′</b><span data-t="st_fit"></span></div>
         </div>
@@ -828,6 +908,16 @@ html.intro{overflow:hidden}
     <div class="sec-head rv">
       <div><span class="eyebrow mono" data-t="shop_eye"></span><h2 class="display" data-t-html="shop_h"></h2></div>
       <p data-t="shop_p"></p>
+    </div>
+    <div class="szs rv" id="szs">
+      <div class="szs-tabs" role="tablist">
+        <button class="szs-tab" role="tab" data-szt="size" aria-selected="true"><svg><use href="#i-wheel"/></svg><span data-t="sz_t1"></span></button>
+        <button class="szs-tab" role="tab" data-szt="car" aria-selected="false"><svg><use href="#i-truck"/></svg><span data-t="sz_t2"></span><em data-t="sz_beta"></em></button>
+        <button class="szs-mic" id="szsMic" hidden><svg><use href="#i-mic"/></svg><span data-t="v_btn"></span></button>
+      </div>
+      <div class="szs-voice" id="szsVoice" hidden></div>
+      <div class="szs-row" id="szsRow"></div>
+      <div class="szs-foot"><button id="szsClr" data-t="sz_clear"></button><a href="#decode"><span class="q">?</span><span data-t="sz_help"></span></a></div>
     </div>
     <div class="shop-bar rv">
       <div class="sb-top">
@@ -1024,19 +1114,41 @@ const BRAND = {
   Firestone:{c:"#111",a:"#D71920"}, Westlake:{c:"#111",a:"#0067B1"}, Linglong:{c:"#111",a:"#00954A"},
   ACDelco:{c:"#0A4AA6",a:"#fff"}, Chloride:{c:"#0B0B0C",a:"#E3141B"}
 };
+const PAT={"michelin-primacy-4": {"ar": ["أمان يدوم لآخر عمر الإطار", ["كبح ممتاز على الطرق المبللة حتى بعد التآكل", "عمر أطول بفضل تقنية MaxTouch", "قيادة هادئة ومريحة في المدينة والطريق السريع"]], "en": ["Safety that lasts to the last kilometre", ["Strong wet braking, even when worn", "Longer life with MaxTouch construction", "Quiet, comfortable ride in town and on the highway"]]}, "michelin-primacy-4-plus": {"ar": ["الجيل الأحدث من Primacy… أمان أكبر لمدة أطول", ["مركب EverGrip لتماسك ثابت على المبلول", "توزيع متساوٍ للضغط يطيل عمر المداس", "راحة وهدوء للمشاوير العائلية"]], "en": ["The newest Primacy: more safety for longer", ["EverGrip compound for steady wet grip", "Even pressure spread for longer tread life", "Calm, comfortable family touring"]]}, "michelin-primacy-3": {"ar": ["أمان وعمر طويل بثقة الخبراء", ["ثبات وكبح قوي على الناشف والمبلول", "متانة لمسافات طويلة", "راحة مثالية في السفر"]], "en": ["Proven safety and long life", ["Confident braking, wet or dry", "Built to go the distance", "Comfortable on long trips"]]}, "michelin-energy-saver-plus": {"ar": ["بطل التوفير… بنزين أقل وكيلومترات أكتر", ["مقاومة دوران منخفضة توفر الوقود", "تماسك آمن على الطرق المبللة", "عمر طويل وقيمة ممتازة مقابل السعر"]], "en": ["The fuel-saving champion", ["Low rolling resistance saves fuel", "Safe grip on wet roads", "Long life and great value"]]}, "michelin-energy-saver": {"ar": ["توفير في البنزين وأمان كل يوم", ["استهلاك وقود أقل", "كبح ثابت على المبلول", "عمر طويل للمداس"]], "en": ["Fuel savings and everyday safety", ["Lower fuel use", "Steady wet braking", "Long tread life"]]}, "michelin-latitude-cross": {"ar": ["حرية على الأسفلت والطرق الوعرة", ["نقشة بتمسك في التراب والحصى", "هدوء وراحة على الطريق العادي", "جوانب متينة ضد الخبطات"]], "en": ["Freedom on and off the tarmac", ["Tread that bites on dirt and gravel", "Quiet and comfortable on the road", "Tough sidewalls against knocks"]]}, "michelin-pilot-sport-4-suv": {"ar": ["أداء رياضي مخصوص لعربيات الـ SUV", ["تحكم دقيق في السرعات العالية", "كبح قوي على الناشف والمبلول", "متانة تناسب وزن الـ SUV"]], "en": ["Sports performance built for SUVs", ["Precise control at speed", "Strong braking, wet or dry", "Durability for heavier SUVs"]]}, "michelin-pilot-sport-4": {"ar": ["تحكم فائق واستجابة فورية", ["دقة توجيه واستجابة سريعة للدركسيون", "أمان ممتاز على المبلول", "عمر أطول من أغلب الإطارات الرياضية"]], "en": ["Sharp handling, instant response", ["Precise, responsive steering", "Excellent wet safety", "Lasts longer than most sport tires"]]}, "petlas-imperium-pt-515": {"ar": ["تكنولوجيا حديثة لأداء وأمان كل يوم", ["نقشة غير متماثلة لثبات في الدوران", "قيادة هادئة", "قنوات واسعة ضد الانزلاق المائي"]], "en": ["Modern tech for everyday safety", ["Asymmetric tread for cornering grip", "Quiet ride", "Wide grooves against aquaplaning"]]}, "petlas-velox-sport-pt741": {"ar": ["أداء رياضي وثبات على كل الطرق", ["كتلة وسطى لثبات في السرعات العالية", "أكتاف عريضة لتحكم أفضل في المنحنيات", "٣ قنوات لتصريف المياه بسرعة"]], "en": ["Sporty performance and stability", ["Centre block for high-speed stability", "Wide shoulders for cornering", "Three channels clear water fast"]]}, "petlas-explero-pt411": {"ar": ["أداء لعربيات الـ SUV طول السنة", ["أكتاف مصممة للمنحنيات الحادة", "٤ قنوات لتصريف المياه", "هدوء وراحة على الطريق السريع"]], "en": ["All-season performance for SUVs", ["Shoulders shaped for sharp corners", "Four grooves for water clearance", "Quiet highway comfort"]]}, "petlas-elegant-pt311": {"ar": ["راحة وهدوء للمشاوير اليومية", ["تحكم دقيق وكبح آمن", "نقشة مصممة لتقليل الصوت", "تصريف جيد للمياه"]], "en": ["Comfort for the daily drive", ["Precise control and safe braking", "Tread designed for low noise", "Good water clearance"]]}, "petlas-explero-pt431": {"ar": ["قوة وثبات لعربيات الـ SUV", ["تلامس متوازن مع الطريق", "أكتاف قوية للمناورة", "هدوء وراحة"]], "en": ["Strength and stability for SUVs", ["Balanced road contact", "Strong shoulders for manoeuvres", "Quiet and comfortable"]]}, "petlas-velox-sport-pt711": {"ar": ["مظهر رياضي وسعر اقتصادي", ["نقشة اتجاهية بشكل رياضي", "تماسك جيد على الناشف", "مناسب للعربيات الصغيرة"]], "en": ["Sporty look, easy price", ["Directional, sporty tread", "Good dry grip", "Made for small cars"]]}, "marshal-mh12": {"ar": ["تحكم دقيق وكبح قوي", ["مركب سيليكا لتماسك أفضل", "نقشة ثابتة غير اتجاهية", "أداء ثابت في كل الظروف"]], "en": ["Precise control, strong braking", ["Silica compound for better grip", "Stable non-directional tread", "Consistent in all conditions"]]}, "marshal-mu12": {"ar": ["دقة القيادة الرياضية بقيمة ذكية", ["ثبات عالي في السرعات", "مركب خاص للطرق المبللة", "قيادة هادئة"]], "en": ["Sporty precision, smart value", ["High-speed stability", "Special wet-road compound", "Quiet ride"]]}, "marshal-ht51": {"ar": ["موثوقية لعربيات الدفع الرباعي طول السنة", ["شرائح ثلاثية الأبعاد لتماسك أكبر", "نقشة مفتوحة تقاوم الانزلاق المائي", "للطرق السريعة والوعرة الخفيفة"]], "en": ["All-year reliability for 4x4s", ["3D sipes for more grip", "Open tread resists aquaplaning", "For highway and light off-road"]]}, "marshal-hp91": {"ar": ["ثبات وتحكم لعربيات الـ SUV الحديثة", ["ثبات معزز في المنحنيات", "٤ قنوات لطرد المياه", "هدوء وراحة"]], "en": ["Stability for modern SUVs", ["Extra cornering stability", "Four water channels", "Quiet comfort"]]}, "marshal-at51": {"ar": ["توازن بين المغامرة والراحة اليومية", ["نقشة All-Terrain للطرق الوعرة", "قيادة هادئة على الأسفلت", "متانة وعمر طويل"]], "en": ["Adventure and daily comfort", ["All-terrain tread for rough roads", "Quiet on tarmac", "Tough and long-lasting"]]}, "marshal-kl21": {"ar": ["إطار طرق سريعة لعربيات الدفع الرباعي", ["راحة وهدوء في السفر", "تماسك ثابت على الناشف والمبلول", "عمر طويل للمداس"]], "en": ["Highway tire for 4x4s", ["Comfortable, quiet cruising", "Steady grip, wet or dry", "Long tread life"]]}, "bridgestone-turanza-t005-r": {"ar": ["راحة فاخرة وتحكم ثابت", ["تحكم جيد وثبات في المنحنيات", "أداء ثابت في كل الأجواء", "تركيب أصلي على عربيات فاخرة"]], "en": ["Premium comfort, steady control", ["Good control and cornering stability", "Consistent in all weather", "Fitted as original on premium cars"]]}, "bridgestone-turanza-t005": {"ar": ["أمان على المبلول وراحة في السفر", ["كبح ممتاز على الطرق المبللة", "قيادة هادئة", "عمر طويل"]], "en": ["Wet safety and touring comfort", ["Excellent wet braking", "Quiet ride", "Long life"]]}, "bridgestone-turanza-er300-r": {"ar": ["راحة كلاسيكية لعربيات السيدان", ["قيادة ناعمة وهادئة", "ثبات على الطريق السريع", "تماسك ثابت"]], "en": ["Classic comfort for saloons", ["Smooth, quiet ride", "Highway stability", "Steady grip"]]}, "bridgestone-dueler-d840": {"ar": ["متانة لعربيات الدفع الرباعي", ["نقشة قوية للطرق السريعة والوعرة الخفيفة", "متانة عالية", "راحة في السفر"]], "en": ["Toughness for 4x4s", ["Strong tread for highway and light off-road", "Highly durable", "Comfortable on long trips"]]}, "bf-goodrich-advantage": {"ar": ["تحكم كامل في كل الأجواء", ["شقوق 3D لثبات أكبر", "قنوات Aqua-Flume لتصريف المياه", "عمر طويل وقيادة هادئة"]], "en": ["Full control in all weather", ["3D sipes for extra stability", "Aqua-Flume grooves clear water", "Long life, quiet ride"]]}, "bf-goodrich-ko-2": {"ar": ["أسطورة الطرق الوعرة", ["جوانب CoreGard ضد القطع والخبطات", "تماسك قوي في الطين والرمل والصخور", "عمر طويل حتى في الاستخدام الشاق"]], "en": ["The off-road legend", ["CoreGard sidewalls resist cuts and bruises", "Strong grip in mud, sand and rock", "Long life, even under hard use"]]}, "firestone-roadhawk": {"ar": ["أمان وثبات للقيادة اليومية", ["كبح قوي على المبلول", "تحكم ثابت في المنحنيات", "عمر جيد للمداس"]], "en": ["Safety and stability every day", ["Strong wet braking", "Steady cornering control", "Good tread life"]]}, "firestone-multihawk-2": {"ar": ["اقتصادي وتقدر تعتمد عليه", ["مناسب للعربيات الصغيرة والمتوسطة", "تماسك جيد في المدينة", "سعر مناسب وعمر جيد"]], "en": ["Affordable and dependable", ["For small and mid-size cars", "Good grip around town", "Fair price, good life"]]}};
+const BRAND_INFO={"Michelin": {"ar": "ماركة فرنسية من سنة ١٨٨٩، من أشهر صناع الإطارات في العالم.", "en": "French maker since 1889, one of the best-known tire brands in the world."}, "Bridgestone": {"ar": "ماركة يابانية، من أكبر صناع الإطارات في العالم.", "en": "Japanese brand and one of the largest tire makers in the world."}, "BFGoodrich": {"ar": "ماركة أمريكية مشهورة بإطارات الطرق الوعرة، تابعة لمجموعة ميشلان.", "en": "American brand famous for off-road tires, part of the Michelin group."}, "Firestone": {"ar": "ماركة أمريكية عريقة من سنة ١٩٠٠، تابعة لبريدجستون.", "en": "Classic American brand since 1900, part of Bridgestone."}, "Petlas": {"ar": "ماركة تركية بتقدم جودة كويسة بسعر مناسب.", "en": "Turkish brand offering good quality at a fair price."}, "Marshal": {"ar": "ماركة كورية من إنتاج كومهو، قيمة ممتازة مقابل السعر.", "en": "Korean brand made by Kumho, with excellent value for money."}};
+const CARS=[["Toyota", "Corolla", ["195/65R15", "205/55R16"]], ["Hyundai", "Elantra", ["195/65R15", "205/55R16"]], ["Hyundai", "Accent", ["175/70R14", "185/65R15"]], ["Kia", "Cerato", ["195/65R15", "205/55R16"]], ["Nissan", "Sunny", ["175/70R14", "185/65R15"]], ["Mitsubishi", "Lancer", ["195/65R15", "205/60R16"]], ["Renault", "Logan", ["185/65R15"]], ["Skoda", "Octavia", ["205/55R16", "225/45R17"]], ["Toyota", "Fortuner", ["265/65R17"]], ["Toyota", "Hilux", ["265/65R17"]], ["Nissan", "Qashqai", ["215/65R16", "215/60R17"]], ["Kia", "Sportage", ["225/60R17", "225/55R18"]], ["Hyundai", "Tucson", ["225/60R17", "225/55R18"]]];
+/* Tires: ~30 in-stock picks from the Tamco catalogue (photos from tamcoshop.com) */
 const P = [
-  {id:"t1",cat:"tire",brand:"Michelin",name:"Primacy 4",size:"185/65R15",price:6142,origin:"Germany",warranty:4,type:"comfort",best:true},
-  {id:"t2",cat:"tire",brand:"Bridgestone",name:"Turanza 5",size:"205/60R16",price:5520,origin:"Poland",warranty:5,type:"comfort"},
-  {id:"t3",cat:"tire",brand:"Marshal",name:"MH12",size:"205/60R16",price:3514,origin:"South Korea",warranty:4,type:"value",best:true},
-  {id:"t4",cat:"tire",brand:"Pirelli",name:"Cinturato P7",size:"225/50R17",price:9065,origin:"Romania",warranty:4,type:"performance"},
-  {id:"t5",cat:"tire",brand:"Bridgestone",name:"Ecopia EP150",size:"185/65R15",price:3940,origin:"Turkey",warranty:5,type:"eco"},
-  {id:"t6",cat:"tire",brand:"Petlas",name:"Imperium PT515",size:"195/60R15",price:2950,origin:"Turkey",warranty:4,type:"value"},
-  {id:"t7",cat:"tire",brand:"Michelin",name:"Primacy 3",size:"225/50R17",price:10950,origin:"Italy",warranty:4,type:"comfort"},
-  {id:"t8",cat:"tire",brand:"Starmaxx",name:"Dynamix Sport",size:"235/40R19",price:6260,origin:"Turkey",warranty:4,type:"performance",limited:true},
-  {id:"t9",cat:"tire",brand:"Firestone",name:"Roadhawk 2",size:"225/55R17",price:5350,origin:"Poland",warranty:5,type:"comfort"},
-  {id:"t10",cat:"tire",brand:"Westlake",name:"RP18",size:"205/60R16",price:2780,origin:"Thailand",warranty:4,type:"value"},
-  {id:"t11",cat:"tire",brand:"Linglong",name:"Green-Max HP010",size:"195/60R15",price:2380,origin:"China",warranty:4,type:"eco"},
-  {id:"t12",cat:"tire",brand:"Michelin",name:"Latitude Sport 3 SUV",size:"235/55R19",price:12400,origin:"Spain",warranty:4,type:"suv"},
+  {id:"t1",cat:"tire",brand:"Michelin",name:"Primacy 4",size:"185/65R15",li:"88",si:"T",price:5577,origin:"Poland",type:"comfort",cls:"car",pat:"michelin-primacy-4",n:3,best:true},
+  {id:"t2",cat:"tire",brand:"Marshal",name:"MH12",size:"185/65R15",li:"88",si:"H",price:2705,origin:"South Korea",type:"value",cls:"car",pat:"marshal-mh12",n:3,best:true},
+  {id:"t3",cat:"tire",brand:"Petlas",name:"Imperium PT515",size:"185/65R15",li:"88",si:"H",price:2615,origin:"Turkey",type:"comfort",cls:"car",pat:"petlas-imperium-pt-515",n:3},
+  {id:"t4",cat:"tire",brand:"Firestone",name:"Roadhawk",size:"195/65R15",li:"91",si:"H",price:3410,origin:"Italy",type:"performance",cls:"car",pat:"firestone-roadhawk",n:1},
+  {id:"t5",cat:"tire",brand:"Petlas",name:"Imperium PT515",size:"195/65R15",li:"91",si:"H",price:2900,origin:"Turkey",type:"comfort",cls:"car",pat:"petlas-imperium-pt-515",n:3},
+  {id:"t6",cat:"tire",brand:"Marshal",name:"MH12",size:"195/65R15",li:"91",si:"H",price:2845,origin:"South Korea",type:"value",cls:"car",pat:"marshal-mh12",n:3},
+  {id:"t7",cat:"tire",brand:"Bridgestone",name:"Turanza T005",size:"205/55R16",li:"91",si:"W",price:8275,origin:"Poland",type:"comfort",cls:"car",pat:"bridgestone-turanza-t005-r",n:1},
+  {id:"t8",cat:"tire",brand:"Michelin",name:"Primacy 4+",size:"205/55R16",li:"91",si:"V",price:6191,origin:"Poland",type:"comfort",cls:"car",pat:"michelin-primacy-4-plus",n:3},
+  {id:"t9",cat:"tire",brand:"Petlas",name:"Velox Sport PT741",size:"205/55R16",li:"94",si:"W",price:3080,origin:"Turkey",type:"performance",cls:"car",pat:"petlas-velox-sport-pt741",n:3,best:true},
+  {id:"t10",cat:"tire",brand:"Bridgestone",name:"Turanza T005",size:"205/60R16",li:"96",si:"W",price:5265,origin:"Poland",type:"comfort",cls:"car",pat:"bridgestone-turanza-t005",n:1,best:true},
+  {id:"t11",cat:"tire",brand:"Michelin",name:"Energy Saver+",size:"175/70R14",li:"84",si:"T",price:5687,origin:"Poland",type:"eco",cls:"car",pat:"michelin-energy-saver-plus",n:3},
+  {id:"t12",cat:"tire",brand:"Petlas",name:"Elegant PT311",size:"175/70R14",li:"84",si:"T",price:2455,origin:"Turkey",type:"value",cls:"car",pat:"petlas-elegant-pt311",n:3},
+  {id:"t13",cat:"tire",brand:"Petlas",name:"Explero PT411",size:"215/60R16",li:"95",si:"H",price:4625,origin:"Turkey",type:"comfort",cls:"car",pat:"petlas-explero-pt411",n:3},
+  {id:"t14",cat:"tire",brand:"Michelin",name:"Primacy 3",size:"195/55R16",li:"87",si:"V",price:6284,origin:"Spain",type:"comfort",cls:"car",pat:"michelin-primacy-3",n:3},
+  {id:"t15",cat:"tire",brand:"Marshal",name:"MU12",size:"225/50R17",li:"",si:"0/W",price:4335,origin:"South Korea",type:"performance",cls:"car",pat:"marshal-mu12",n:3},
+  {id:"t16",cat:"tire",brand:"Bridgestone",name:"Turanza ER300",size:"225/55R17",li:"97",si:"Y",price:12865,origin:"Poland",type:"comfort",cls:"car",pat:"bridgestone-turanza-er300-r",n:1},
+  {id:"t17",cat:"tire",brand:"Petlas",name:"Explero PT431",size:"225/55R17",li:"97",si:"V",price:4605,origin:"Turkey",type:"comfort",cls:"car",pat:"petlas-explero-pt431",n:3},
+  {id:"t18",cat:"tire",brand:"Michelin",name:"Latitude Cross",size:"215/65R16",li:"102",si:"H",price:10032,origin:"France",type:"suv",cls:"4x4",pat:"michelin-latitude-cross",n:3},
+  {id:"t19",cat:"tire",brand:"BFGoodrich",name:"Advantage",size:"215/65R16",li:"98",si:"H",price:6594,origin:"Romania",type:"comfort",cls:"car",pat:"bf-goodrich-advantage",n:2},
+  {id:"t20",cat:"tire",brand:"Firestone",name:"Multihawk 2",size:"185/65R14",li:"86",si:"H",price:3645,origin:"Italy",type:"value",cls:"car",pat:"firestone-multihawk-2",n:3},
+  {id:"t21",cat:"tire",brand:"Petlas",name:"Velox Sport PT711",size:"185/60R13",li:"80",si:"H",price:2470,origin:"Turkey",type:"value",cls:"car",pat:"petlas-velox-sport-pt711",n:3},
+  {id:"t22",cat:"tire",brand:"Michelin",name:"Energy Saver",size:"205/65R16",li:"95",si:"V",price:7392,origin:"Germany",type:"eco",cls:"car",pat:"michelin-energy-saver",n:3},
+  {id:"t23",cat:"tire",brand:"Bridgestone",name:"Dueler H/T D840",size:"265/65R17",li:"112",si:"S",price:12155,origin:"Japan",type:"suv",cls:"4x4",pat:"bridgestone-dueler-d840",n:1},
+  {id:"t24",cat:"tire",brand:"Marshal",name:"HT51",size:"265/65R17",li:"112",si:"T",price:6520,origin:"Vietnam",type:"suv",cls:"4x4",pat:"marshal-ht51",n:2},
+  {id:"t25",cat:"tire",brand:"Michelin",name:"Pilot Sport 4",size:"225/65R17",li:"",si:"106/V",price:10390,origin:"Poland",type:"performance",cls:"4x4",pat:"michelin-pilot-sport-4",n:2},
+  {id:"t26",cat:"tire",brand:"Michelin",name:"Pilot Sport 4 SUV",size:"235/60R18",li:"107",si:"W",price:12718,origin:"Poland",type:"suv",cls:"4x4",pat:"michelin-pilot-sport-4-suv",n:2},
+  {id:"t27",cat:"tire",brand:"Marshal",name:"KL21",size:"215/70R16",li:"100",si:"H",price:5020,origin:"Vietnam",type:"suv",cls:"4x4",pat:"marshal-kl21",n:3},
+  {id:"t28",cat:"tire",brand:"Marshal",name:"HP91",size:"255/55R18",li:"109",si:"W",price:7585,origin:"South Korea",type:"suv",cls:"4x4",pat:"marshal-hp91",n:3},
+  {id:"t29",cat:"tire",brand:"BFGoodrich",name:"All-Terrain T/A KO2",size:"245/65R17",li:"111",si:"0",price:17357,origin:"United States",type:"suv",cls:"4x4",pat:"bf-goodrich-ko-2",n:3,best:true},
+  {id:"t30",cat:"tire",brand:"Marshal",name:"AT51",size:"235/85R16",li:"120",si:"R",price:9420,origin:"Vietnam",type:"suv",cls:"4x4",pat:"marshal-at51",n:2},
   {id:"b1",cat:"battery",brand:"ACDelco",name:"Sealed Maintenance Free",amp:60,code:"55D23L",price:3200,origin:"Korea",warranty:12,best:true},
   {id:"b2",cat:"battery",brand:"Chloride",name:"Gold",amp:65,code:"NS70",price:2985,was:3600,origin:"Egypt",warranty:12},
   {id:"b3",cat:"battery",brand:"Chloride",name:"Extra Power",amp:62,code:"TD70L",price:2150,was:2650,origin:"Egypt",warranty:12},
@@ -1049,15 +1161,15 @@ const P = [
 /* ================= COPY (AR default / EN) ================= */
 const T = {
 ar:{
-  tick:["تركيب مجاني لكل الإطارات","ضمان حقيقي على كل منتج","ميشلان · مارشال · بيتلاس · ACDelco","اتصل: 01276172120","ترصيص وزوايا بأحدث الأجهزة","فحص بطارية مجاني"],
+  tick:["تركيب مجاني لكل الإطارات","ضمان ضد عيوب الصناعة","ميشلان · مارشال · بيتلاس · ACDelco","اتصل: 01276172120","ترصيص كمبيوتر بأحدث الأجهزة","فحص بطارية مجاني"],
   nav_tires:"الإطارات",nav_batt:"البطاريات",nav_offers:"العروض",nav_services:"الخدمات",nav_contact:"تواصل معنا",
   hero_pill:"كاوتش جديد… وتمشي من جديد",feat_eye:"الأكثر طلبًا",cap1:"تركيب وترصيص الإطارات",cap2:"فحص وتغيير البطاريات",scroll:"اكتشف",
   show_h:"إطاراتنا",show_p:"اختار الماركة والنوع ومقاس الجنط — وإحنا نركّب.",by_brand:"الماركة",by_type:"النوع",by_rim:"الجنط",all_brands:"كل الماركات",all_types:"كل الأنواع",all_rims:"كل المقاسات",car:"ملاكي",shop_all:"كل المنتجات والأسعار",by_rim2:"مقاس الجنط",sort_by:"ترتيب",sort_pop:"الأكثر طلبًا",sort_lo:"الأقل سعرًا",sort_hi:"الأعلى سعرًا",sb_n:"منتج",sf_n:"إطار",sf_clear:"مسح الكل",shop_all_c:"كل المنتجات",
   hero_h1:"اختار اللي<br><span class='red'>يعيش</span> معاك",
   hero_lede:"أجود أنواع الإطارات والبطاريات بأحسن خدمة تأمنك أنت وعربيتك على الطريق. سعر كويس، جودة عالية، وضمان.",
   hero_cta:"تسوّق الإطارات",hero_cta2:"اطلب على واتساب",
-  st_warranty:"شهر ضمان على البطاريات",st_brands:"ماركات عالمية",st_fit:"متوسط وقت التركيب",
-  tag1:"ضمان لحد ٥ سنين",tag1s:"على الإطارات",tag2:"عروض الشتاء",tag2s:"خصم لحد ١٩٪",
+  st_models:"موديل إطار متاح",st_brands:"ماركات عالمية",st_fit:"متوسط وقت التركيب",
+  tag1:"ضمان ضد عيوب الصناعة",tag1s:"على كل الإطارات",tag2:"عروض الشتاء",tag2s:"خصم لحد ١٩٪",
   find_h:"دوّر بمقاس الكاوتش",find_s:"المقاس مكتوب على جنب الكاوتش",f_w:"العرض",f_r:"الارتفاع",f_d:"الجنط",find_btn:"اعرض المقاسات",any:"الكل",
   shop_eye:"المتجر",shop_h:"إطارات <span class='red'>و</span>بطاريات",shop_p:"منتجات أصلية من أكبر الماركات، والتركيب علينا. اختار المقاس وإحنا نخلّص الباقي.",
   tab_t:"إطارات",tab_b:"بطاريات",all:"الكل",clear:"إلغاء",filter_size:"مقاس",no_res:"مفيش المقاس ده دلوقتي — كلّمنا على واتساب ونوفّرهولك.",
@@ -1066,11 +1178,11 @@ ar:{
   off_eye:"لفترة محدودة",off_h:"عروض <span class='red'>طول</span><br>الشتاء",off_p:"الحق العرض دلوقتي — خصومات على بطاريات Chloride وإطارات Marshal وMichelin، مع تركيب وترصيص مجاني.",off_cta:"شوف العروض",upto:"لحد",
   d:"يوم",h:"ساعة",m:"دقيقة",s:"ثانية",
   svc_eye:"الخدمات",svc_h:"مش بس <span class='red'>بنبيع</span>",svc_p:"مركز خدمة كامل لعربيتك — من تغيير الكاوتش لحد فحص البطارية، بأجهزة حديثة وفنيين فاهمين.",
-  s1:"تركيب إطارات",s1p:"فك وتركيب على جنطك بأمان، بدون خدوش.",s2:"ترصيص وزوايا",s2p:"ترصيص كمبيوتر وضبط زوايا لعمر أطول للكاوتش وثبات على الطريق.",
+  s1:"تركيب إطارات",s1p:"فك وتركيب على جنطك بأمان، بدون خدوش.",s2:"ترصيص كمبيوتر",s2p:"ترصيص العجل بالكمبيوتر لقيادة ناعمة من غير رعشة وعمر أطول للكاوتش.",
   s3:"فحص وتغيير بطارية",s3p:"فحص مجاني للبطارية والدينامو، وتغيير في دقايق.",s4:"نفخ نيتروجين",s4p:"ضغط ثابت لمدة أطول واستهلاك بنزين أقل.",
   s5:"خدمة في مكانك",s5p:"عربيتك عطلانة؟ ابعتلنا لوكيشن على واتساب وإحنا نيجي لك.",
   why_eye:"ليه FixPlus",why_h:"سعر عادل<br>و<span class='red'>جودة</span> بلا تنازل",why_l1:"الجودة العالية",why_l2:"سعر عادل",why_l3:"بعد سنة",
-  w1:"منتجات أصلية ١٠٠٪",w1p:"وكيل معتمد لماركات عالمية — كل كاوتش بتاريخ إنتاج حديث.",w2:"تخزين صح",w2p:"التخزين الغلط بيأثر على عمر الكاوتش. اشتري اللي متخزّن صح.",w3:"ضمان حقيقي",w3p:"ضمان مكتوب على الإطارات والبطاريات، وفحص دوري مجاني.",
+  w1:"منتجات أصلية ١٠٠٪",w1p:"وكيل معتمد لماركات عالمية — كل كاوتش بتاريخ إنتاج حديث.",w2:"تخزين صح",w2p:"التخزين الغلط بيأثر على عمر الكاوتش. اشتري اللي متخزّن صح.",w3:"ضمان ضد عيوب الصناعة",w3p:"كل إطار وبطارية عليهم ضمان ضد عيوب الصناعة، وفحص دوري مجاني.",
   dec_eye:"اعرف مقاسك",dec_h:"إزاي تقرا<br><span class='red'>مقاس</span> الكاوتش",dec_p:"دوس على أي رقم وشوف معناه. هتلاقي المقاس مكتوب على جنب الكاوتش.",
   pt0:"العرض",pt0p:"عرض الكاوتش بالملّيمتر",pt1:"الارتفاع",pt1p:"نسبة ارتفاع الجنب للعرض (٪)",pt2:"النوع",pt2p:"R = راديال، أشهر نوع في العربيات",pt3:"الجنط",pt3p:"قطر الجنط بالبوصة",
   tip_eye:"نصايح",tip_h:"عربيتك <span class='red'>أمانة</span>",
@@ -1080,32 +1192,32 @@ ar:{
   rev_eye:"آراء العملاء",rev_h:"ناس <span class='red'>جرّبت</span>",rev_p:"أمثلة توضيحية لشكل التقييمات — هتتبدّل بتقييمات جوجل الحقيقية.",
   r1:"ركّبت ٤ كاوتش مارشال، الشغل كان سريع ونضيف والسعر أحسن من أي مكان سألت فيه.",r1n:"أحمد م.",r1c:"هيونداي إلنترا",
   r2:"البطارية فصلت الصبح، كلمتهم على واتساب وفي أقل من ساعة كانت اتغيرت.",r2n:"سارة ك.",r2c:"كيا سيراتو",
-  r3:"ترصيص وزوايا مظبوط، والعربية بقت ثابتة على الطريق السريع. أنصح بيهم.",r3n:"محمود ع.",r3c:"تويوتا كورولا",
+  r3:"ترصيص مظبوط، والعربية بقت ناعمة على الطريق السريع من غير رعشة. أنصح بيهم.",r3n:"محمود ع.",r3c:"تويوتا كورولا",
   vis_eye:"زورنا",vis_h:"تعالى <span class='red'>خليها</span><br>علينا",
   c_loc:"الفرع · الوايلي",c_loc_v:"زورنا في الفرع",wa_gen:"مرحبًا FixPlus 👋\nأود الاستفسار عن خدماتكم وأسعاركم.",c_call:"اتصل بينا",c_wa:"واتساب",c_wa_v:"ابعت رسالة دلوقتي",
-  form_h:"اطلب <span class='red'>عرض سعر</span>",form_eye:"على واتساب",form_q1:"محتاج إيه؟",form_q1s:"(تقدر تختار أكتر من خدمة)",form_q2:"تفاصيل العربية",svc_t:"إطارات",svc_b:"بطارية",svc_w:"ترصيص وزوايا",svc_o:"خدمات أخرى",ph_size2:"مقاس الكاوتش",size_unk:"لا أعرف المقاس",ph_note:"تفاصيل زيادة (اختياري)",form_s:"قولنا عربيتك والمقاس، ونرد عليك بأحسن سعر.",
+  form_h:"اطلب <span class='red'>عرض سعر</span>",form_eye:"على واتساب",form_q1:"محتاج إيه؟",form_q1s:"(تقدر تختار أكتر من خدمة)",form_q2:"تفاصيل العربية",svc_t:"إطارات",svc_b:"بطارية",svc_w:"ترصيص",svc_o:"خدمات أخرى",ph_size2:"مقاس الكاوتش",size_unk:"لا أعرف المقاس",ph_note:"تفاصيل زيادة (اختياري)",form_s:"قولنا عربيتك والمقاس، ونرد عليك بأحسن سعر.",
   ph_name:"الاسم",ph_phone:"رقم الموبايل",ph_car:"موديل العربية وسنة الصنع",ph_size:"مقاس الكاوتش (مثلًا 205/60R16)",ph_msg:"محتاج إيه؟",
   form_btn:"ابعت على واتساب",form_note:"الطلب بيتبعت لواتساب FixPlus مباشرة.",
   f_about:"أجود أنواع الإطارات والبطاريات بأحسن خدمة تأمنك أنت وعربيتك على الطريق.",f_shop:"المتجر",f_svc:"الخدمات",f_help:"مساعدة",
   rights:"كل الحقوق محفوظة",credit:"تصميم وتطوير 3XA Digital",
   demo:"وضع العرض:",demo_shop:"بالأسعار",demo_contact:"تواصل فقط",
   cart_h:"السلة",subtotal:"الإجمالي",fitting:"التركيب",free:"مجاني",checkout:"أكّد الطلب على واتساب",checkout_note:"الدفع عند الاستلام في الفرع.",empty:"السلة فاضية لسه.",
-  qty_set:"العدد",origin:"بلد الصنع",warranty:"الضمان",size:"المقاس",capacity:"السعة",add:"أضف للسلة",
-  desc_tire:"إطار {b} {n} بمقاس {s}. تركيب وترصيص مجاني في الفرع، وضمان ضد عيوب الصناعة.",
+  cls_car:"ملاكي",cls_4x4:"دفع رباعي",ls:"الحمولة/السرعة",load:"مؤشر الحمولة",speed:"مؤشر السرعة",warranty_v:"ضد عيوب الصناعة",more_b:"اعرف أكتر عن النقشة",more_pat:"عن النقشة",more_brand:"عن الماركة",made_in:"صنع في",back:"رجوع",v_btn:"بحث بالصوت",v_listen:"بسمعك… قول موديل عربيتك (مثلًا: تويوتا كورولا) أو المقاس (مثلًا: ٢٠٥ ٥٥ ١٦)",v_heard:"سمعت",v_car_ok:"لقينا {n} إطار مناسب لعربيتك",v_size_ok:"لقينا {n} إطار بالمقاس ده",v_none:"المقاس ده مش متوفر دلوقتي، كلّمنا على واتساب ونوفّرهولك.",v_which:"أنهي موديل؟",v_miss:"ملقيناش العربية دي في القائمة.",v_wa:"ابعتها لنا على واتساب",v_perm:"لازم تسمح للموقع يستخدم المايك من إعدادات المتصفح.",v_err:"معرفناش نسمعك كويس، جرّب تاني.",sz_t1:"بحث بمقاس الإطار",sz_t2:"بحث بالعربية",sz_beta:"تجربة",sz_w:"عرض الإطار",sz_r:"نسبة الارتفاع",sz_d:"قطر الجنط",sz_c:"نوع الإطار",sz_pick:"اختار",sz_any:"الكل",sz_apply:"تطبيق الفلاتر",sz_clear:"إزالة الفلاتر",sz_help:"إزاي أعرف مقاس الإطار؟",sz_car:"العربية",sz_car_p:"اختار عربيتك ونطلعلك المقاسات المناسبة (تقريبية، اتأكد من جنب الإطار).",sz_fits:"المقاسات المناسبة",sz_for:"مقاسات",qty_set:"العدد",origin:"بلد الصنع",warranty:"الضمان",size:"المقاس",capacity:"السعة",add:"أضف للسلة",
+  desc_tire:"إطار {b} {n} مقاس {s}. تركيب وترصيص مجاني في الفرع.",
   desc_batt:"بطارية {b} {n} — ١٢ فولت، {a} أمبير. تركيب وفحص دينامو مجاني.",
   wa_hi:"مرحبًا FixPlus 👋",wa_order:"أود طلب:",wa_total:"الإجمالي",wa_ask:"أود معرفة سعر وتوفر",wa_cfm:"برجاء تأكيد التوفر وموعد التركيب. شكرًا.",wa_q:"أود الحصول على عرض سعر لـ:",wa_q0:"أود الحصول على عرض سعر.",wa_name:"الاسم",wa_phone:"رقم الموبايل",wa_car:"السيارة",wa_size:"مقاس الإطار",wa_unk:"غير متأكد، برجاء المساعدة",wa_note:"ملاحظات",wa_thx:"شكرًا.",
   types:{comfort:"راحة",value:"اقتصادي",performance:"رياضي",eco:"موفّر",suv:"SUV"}
 },
 en:{
-  tick:["Free fitting on every tire","Real warranty on every product","Michelin · Marshal · Petlas · ACDelco","Call 01276172120","Computer balancing & alignment","Free battery check"],
+  tick:["Free fitting on every tire","Warranty against manufacturing defects","Michelin · Marshal · Petlas · ACDelco","Call 01276172120","Computer wheel balancing","Free battery check"],
   nav_tires:"Tires",nav_batt:"Batteries",nav_offers:"Offers",nav_services:"Services",nav_contact:"Contact",
   hero_pill:"Fresh rubber. Same day.",feat_eye:"Best seller",cap1:"Tire fitting & balancing",cap2:"Battery testing & replacement",scroll:"Explore",
   show_h:"Our tires",show_p:"Pick a brand, type and rim size — we'll fit it.",by_brand:"By brand",by_type:"By type",by_rim:"By rim",all_brands:"All brands",all_types:"All types",all_rims:"All sizes",car:"Car",shop_all:"All products & prices",by_rim2:"Rim size",sort_by:"Sort",sort_pop:"Popular",sort_lo:"Price: low",sort_hi:"Price: high",sb_n:"products",sf_n:"tires",sf_clear:"Clear all",shop_all_c:"All products",
   hero_h1:"Choose what<br><span class='red'>lasts</span> with you",
-  hero_lede:"The best tires and batteries, with service that keeps you and your car safe on the road. Fair prices, top quality, real warranty.",
+  hero_lede:"The best tires and batteries, with service that keeps you and your car safe on the road. Fair prices, top quality, and a warranty against manufacturing defects.",
   hero_cta:"Shop tires",hero_cta2:"Order on WhatsApp",
-  st_warranty:"month battery warranty",st_brands:"global brands",st_fit:"average fitting time",
-  tag1:"Up to 5-year warranty",tag1s:"on tires",tag2:"Winter deals",tag2s:"up to 19% off",
+  st_models:"tire models in stock",st_brands:"global brands",st_fit:"average fitting time",
+  tag1:"Manufacturing-defect warranty",tag1s:"on every tire",tag2:"Winter deals",tag2s:"up to 19% off",
   find_h:"Find your tire size",find_s:"It's printed on the tire's sidewall",f_w:"Width",f_r:"Ratio",f_d:"Rim",find_btn:"Show tires",any:"Any",
   shop_eye:"The shop",shop_h:"Tires <span class='red'>&</span> batteries",shop_p:"Genuine products from the biggest brands — fitting is on us. Pick your size, we handle the rest.",
   tab_t:"Tires",tab_b:"Batteries",all:"All",clear:"Clear",filter_size:"Size",no_res:"That size isn't listed right now — message us on WhatsApp and we'll source it.",
@@ -1114,11 +1226,11 @@ en:{
   off_eye:"Limited time",off_h:"All-winter<br><span class='red'>deals</span>",off_p:"Grab it now — discounts on Chloride batteries, Marshal and Michelin tires, with free fitting and balancing.",off_cta:"See the deals",upto:"up to",
   d:"days",h:"hrs",m:"min",s:"sec",
   svc_eye:"Services",svc_h:"Not just <span class='red'>selling</span>",svc_p:"A full service bay for your car — from swapping tires to battery checks, with modern machines and technicians who care.",
-  s1:"Tire fitting",s1p:"Safe mounting on your rims, no scratches.",s2:"Balancing & alignment",s2p:"Computer balancing and alignment for longer tire life and a steady drive.",
+  s1:"Tire fitting",s1p:"Safe mounting on your rims, no scratches.",s2:"Wheel balancing",s2p:"Computer wheel balancing for a smooth, vibration-free drive and longer tire life.",
   s3:"Battery test & swap",s3p:"Free battery and alternator test, replaced in minutes.",s4:"Nitrogen inflation",s4p:"Pressure that stays steady longer and saves fuel.",
   s5:"We come to you",s5p:"Stuck? Send your location on WhatsApp and we'll come to you.",
   why_eye:"Why FixPlus",why_h:"Fair price,<br><span class='red'>zero</span> compromise",why_l1:"Top quality",why_l2:"Fair price",why_l3:"After 1 year",
-  w1:"100% genuine",w1p:"Authorised brands — every tire with a fresh production date.",w2:"Stored right",w2p:"Bad storage shortens tire life. Buy from someone who stores them properly.",w3:"Real warranty",w3p:"Written warranty on tires and batteries, plus free periodic checks.",
+  w1:"100% genuine",w1p:"Authorised brands — every tire with a fresh production date.",w2:"Stored right",w2p:"Bad storage shortens tire life. Buy from someone who stores them properly.",w3:"Defect warranty",w3p:"Every tire and battery is covered against manufacturing defects, plus free periodic checks.",
   dec_eye:"Know your size",dec_h:"How to read<br>a tire <span class='red'>size</span>",dec_p:"Tap any part to see what it means. You'll find it printed on the sidewall.",
   pt0:"Width",pt0p:"Tire width in millimetres",pt1:"Aspect ratio",pt1p:"Sidewall height as % of width",pt2:"Construction",pt2p:"R = radial, standard on cars",pt3:"Rim",pt3p:"Wheel diameter in inches",
   tip_eye:"Tips",tip_h:"Drive <span class='red'>safe</span>",
@@ -1128,18 +1240,18 @@ en:{
   rev_eye:"Reviews",rev_h:"People <span class='red'>tried</span> it",rev_p:"Sample reviews to show the layout — to be swapped for real Google reviews.",
   r1:"Fitted 4 Marshal tires — quick, clean work and a better price than anywhere I asked.",r1n:"Ahmed M.",r1c:"Hyundai Elantra",
   r2:"Battery died in the morning. Messaged on WhatsApp and it was replaced in under an hour.",r2n:"Sara K.",r2c:"Kia Cerato",
-  r3:"Spot-on balancing and alignment — the car is rock steady on the highway now.",r3n:"Mahmoud A.",r3c:"Toyota Corolla",
+  r3:"Spot-on balancing — no more shaking on the highway.",r3n:"Mahmoud A.",r3c:"Toyota Corolla",
   vis_eye:"Visit us",vis_h:"Drop by,<br>we've <span class='red'>got</span> it",
   c_loc:"Branch · El Weili",c_loc_v:"Visit our branch",wa_gen:"Hi FixPlus 👋\nI'd like to ask about your services and prices.",c_call:"Call us",c_wa:"WhatsApp",c_wa_v:"Send a message now",
-  form_h:"Get a <span class='red'>quote</span>",form_eye:"Via WhatsApp",form_q1:"What do you need?",form_q1s:"(pick one or more)",form_q2:"Your car",svc_t:"Tires",svc_b:"Battery",svc_w:"Balancing & alignment",svc_o:"Other services",ph_size2:"Tire size",size_unk:"I don't know my size",ph_note:"Anything else? (optional)",form_s:"Tell us your car and size — we'll reply with our best price.",
+  form_h:"Get a <span class='red'>quote</span>",form_eye:"Via WhatsApp",form_q1:"What do you need?",form_q1s:"(pick one or more)",form_q2:"Your car",svc_t:"Tires",svc_b:"Battery",svc_w:"Wheel balancing",svc_o:"Other services",ph_size2:"Tire size",size_unk:"I don't know my size",ph_note:"Anything else? (optional)",form_s:"Tell us your car and size — we'll reply with our best price.",
   ph_name:"Name",ph_phone:"Mobile number",ph_car:"Car model & year",ph_size:"Tire size (e.g. 205/60R16)",ph_msg:"What do you need?",
   form_btn:"Send on WhatsApp",form_note:"Your request goes straight to FixPlus on WhatsApp.",
   f_about:"The best tires and batteries, with service that keeps you and your car safe on the road.",f_shop:"Shop",f_svc:"Services",f_help:"Help",
   rights:"All rights reserved",credit:"Designed & built by 3XA Digital",
   demo:"Demo mode:",demo_shop:"With prices",demo_contact:"Contact only",
   cart_h:"Your cart",subtotal:"Subtotal",fitting:"Fitting",free:"Free",checkout:"Confirm order on WhatsApp",checkout_note:"Pay on collection at the branch.",empty:"Your cart is empty.",
-  qty_set:"Qty",origin:"Made in",warranty:"Warranty",size:"Size",capacity:"Capacity",add:"Add to cart",
-  desc_tire:"{b} {n} in {s}. Free fitting and balancing at the branch, warranty against manufacturing defects.",
+  cls_car:"Passenger",cls_4x4:"4x4 / SUV",ls:"Load / speed",load:"Load index",speed:"Speed rating",warranty_v:"Manufacturing defects",more_b:"More about this tread",more_pat:"About the tread",more_brand:"About the brand",made_in:"Made in",back:"Back",v_btn:"Voice search",v_listen:"Listening… say your car (e.g. Toyota Corolla) or a size (e.g. 205 55 16)",v_heard:"Heard",v_car_ok:"Found {n} tires that fit your car",v_size_ok:"Found {n} tires in that size",v_none:"That size isn't in stock right now. Message us on WhatsApp and we'll get it for you.",v_which:"Which model?",v_miss:"We couldn't find that car on our list.",v_wa:"Send it to us on WhatsApp",v_perm:"Please allow microphone access for this site in your browser settings.",v_err:"We couldn't hear you clearly. Try again.",sz_t1:"Search by tire size",sz_t2:"Search by car",sz_beta:"Beta",sz_w:"Width",sz_r:"Aspect ratio",sz_d:"Rim size",sz_c:"Tire type",sz_pick:"Select",sz_any:"Any",sz_apply:"Apply filters",sz_clear:"Clear filters",sz_help:"How do I check my tire size?",sz_car:"Car",sz_car_p:"Pick your car and we'll show the sizes that usually fit (check your tire's sidewall to be sure).",sz_fits:"Usual sizes",sz_for:"Sizes for",qty_set:"Qty",origin:"Made in",warranty:"Warranty",size:"Size",capacity:"Capacity",add:"Add to cart",
+  desc_tire:"{b} {n} in {s}. Free fitting and balancing at the branch.",
   desc_batt:"{b} {n} battery — 12V, {a}Ah. Free fitting and alternator check.",
   wa_hi:"Hi FixPlus 👋",wa_order:"I'd like to order:",wa_total:"Total",wa_ask:"Could you share the price and availability of",wa_cfm:"Please confirm availability and a fitting time. Thanks.",wa_q:"I'd like a quote for:",wa_q0:"I'd like a quote.",wa_name:"Name",wa_phone:"Mobile",wa_car:"Car",wa_size:"Tire size",wa_unk:"Not sure, please advise",wa_note:"Notes",wa_thx:"Thanks.",
   types:{comfort:"Comfort",value:"Value",performance:"Sport",eco:"Eco",suv:"SUV"}
@@ -1209,15 +1321,16 @@ function battSVG(brand="ACDelco", color="#0A4AA6", accent="#fff", amp=60){
 const PHOTO={comfort:"tyre-touring",value:"tyre-touring",eco:"tyre-touring",performance:"tyre-sport",suv:"tyre-suv"};
 const photo = p => p.cat==="tire" ? `img/${PHOTO[p.type]||"tyre-touring"}.jpg` : "img/battery.jpg";
 const mirror = p => p.cat==="tire" && (+p.id.slice(1))%2===0;
-const art = p => `<img class="pimg${mirror(p)?" mir":""}" src="${photo(p)}" alt="${p.brand} ${p.name}" loading="lazy">`;
+const timg = (p,i=1) => `img/tires/${p.pat}-${i}.webp`;
+const art = p => p.pat ? `<img class="pimg ct" src="${timg(p)}" alt="${p.brand} ${p.name}" loading="lazy">` : `<img class="pimg${mirror(p)?" mir":""}" src="${photo(p)}" alt="${p.brand} ${p.name}" loading="lazy">`;
 const RIM = p => p.cat==="tire" ? "R"+parse(p.size).d : "";
 const TYPE_ICON={comfort:"i-wave",value:"i-tag",eco:"i-leaf",performance:"i-bolt",suv:"i-mount"};
 
 /* ================= STATE ================= */
 let SORT="pop", CAT="tire", BRANDF=null, SIZEF=null, SF={b:"",t:"",r:""};
 let CART={};
-try{ CART=JSON.parse(localStorage.getItem("fp_cart")||"{}")||{}; }catch(e){ CART={}; }
-const save=()=>{ try{ localStorage.setItem("fp_cart",JSON.stringify(CART)); }catch(e){} };
+try{ CART=JSON.parse(localStorage.getItem("fp_cart2")||"{}")||{}; }catch(e){ CART={}; }
+const save=()=>{ try{ localStorage.setItem("fp_cart2",JSON.stringify(CART)); }catch(e){} };
 const fmt=n=>n.toLocaleString("en-US");
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const wa=msg=>`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
@@ -1238,7 +1351,7 @@ function applyText(){
   document.title = LANG==="ar" ? "FixPlus · إطارات وخدمات" : "FixPlus · Tires & Services";
   renderStatic(); fillShowFilters(); renderShow(); renderChips(); renderGrid(); renderCart();
 }
-function renderFeat(){ const p=P.find(x=>x.id==="t3"); $("#featPrice").textContent = MODE==="shop" ? `${fmt(p.price)} ${t("egp")}` : t("ask"); }
+function renderFeat(){ const p=P.find(x=>x.id==="t2"); $("#featPrice").textContent = MODE==="shop" ? `${fmt(p.price)} ${t("egp")}` : t("ask"); }
 function renderStatic(){
   renderFeat();
   const svc=[["s1","i-wheel"],["s2","i-balance"],["s3","i-battery"],["s4","i-air"],["s5","i-truck",1]];
@@ -1286,7 +1399,7 @@ function renderShow(){
   if(!items.length){ tr.innerHTML=`<div style="flex:1;text-align:center;padding:60px 20px;color:rgba(255,255,255,.6)">${t("no_res")}</div>`; $("#dots").innerHTML=""; return; }
   tr.animate&&tr.animate([{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],{duration:450,easing:"cubic-bezier(.22,1,.36,1)"});
   tr.innerHTML=items.map(p=>`<div class="ty" data-qv="${p.id}" role="button" tabindex="0">
-    <div class="ph">${art(p)}<span class="bd"><svg><use href="#${TYPE_ICON[p.type]||"i-wheel"}"/></svg></span></div>
+    <div class="ph${p.pat?" wt":""}">${art(p)}<span class="bd"><svg><use href="#${TYPE_ICON[p.type]||"i-wheel"}"/></svg></span></div>
     <h4>${p.brand} ${p.name}</h4>
     <div class="tags"><span>${p.size}</span>${MODE==="shop"?`<span class="p">${fmt(p.price)} ${t("egp")}</span>`:""}</div>
   </div>`).join("");
@@ -1307,7 +1420,7 @@ function mark(){
   SHOW_I=best; $$("#track .ty").forEach((el,i)=>el.classList.toggle("on",i===best)); $$("#dots button").forEach((d,i)=>d.classList.toggle("on",i===best));
 }
 function list(){
-  return P.filter(p=>p.cat===CAT && (!BRANDF||p.brand===BRANDF) && (!SIZEF || (p.cat==="tire" && Object.entries(SIZEF).every(([k,v])=>!v||parse(p.size)[k]===v))));
+  return P.filter(p=>p.cat===CAT && (!BRANDF||p.brand===BRANDF) && (!SIZEF || (p.cat==="tire" && szMatch(p,SIZEF))));
 }
 function renderChips(){
   const brands=[...new Set(P.filter(p=>p.cat===CAT).map(p=>p.brand))];
@@ -1317,7 +1430,8 @@ function renderChips(){
   $("#nT").textContent=P.filter(p=>p.cat==="tire").length; $("#nB").textContent=P.filter(p=>p.cat==="battery").length;
   $$(".tab").forEach(x=>x.setAttribute("aria-selected",x.dataset.cat===CAT));
   const af=$("#activeFilter");
-  if(SIZEF && CAT==="tire"){ af.classList.add("on"); $("#afText").textContent=`${t("filter_size")}: ${SIZEF.w||"—"}/${SIZEF.r||"—"}R${SIZEF.d||"—"}`; } else af.classList.remove("on");
+  if(SIZEF && CAT==="tire"){ af.classList.add("on"); $("#afText").textContent=szLabel(SIZEF); } else af.classList.remove("on");
+  $("#szs").style.display=CAT==="tire"?"":"none"; renderSZ();
 }
 function renderGrid(){
   const items=list();
@@ -1327,15 +1441,15 @@ function renderGrid(){
   $("#grid").innerHTML=items.map(p=>{
     const flags=[p.was?`<span class="flag sale">-${Math.round((1-p.price/p.was)*100)}%</span>`:"",p.best?`<span class="flag">${t("best")}</span>`:"",p.limited?`<span class="flag lim">${t("lim")}</span>`:""].join("");
     const specs=p.cat==="tire"
-      ? `<span class="spec size">${p.size}</span><span class="spec"><svg><use href="#i-shield"/></svg>${p.warranty} ${t("yrs")}</span><span class="spec"><svg><use href="#i-globe"/></svg>${p.origin}</span>`
-      : `<span class="spec size">${p.amp}Ah · ${p.code}</span><span class="spec"><svg><use href="#i-shield"/></svg>${p.warranty} ${t("mos")}</span><span class="spec"><svg><use href="#i-globe"/></svg>${p.origin}</span>`;
+      ? `<span class="spec size">${p.size}</span><span class="spec" title="${t("ls")}"><svg><use href="#i-bolt"/></svg>${p.li}${p.si}</span><span class="spec"><svg><use href="#i-globe"/></svg>${p.origin}</span>`
+      : `<span class="spec size">${p.amp}Ah · ${p.code}</span><span class="spec"><svg><use href="#i-globe"/></svg>${p.origin}</span>`;
     const buy = MODE==="shop"
       ? `<div class="price"><b>${fmt(p.price)}<small>${t("egp")}</small></b>${p.was?`<s>${fmt(p.was)} ${t("egp")}</s>`:`<span class="per">${p.cat==="tire"?t("per_tire"):"&nbsp;"}</span>`}<div class="install"><svg><use href="#i-check"/></svg>${t("install")}</div></div>
          <button class="add" data-add="${p.id}" aria-label="${t("add")}"><svg><use href="#i-plus"/></svg></button>`
       : `<a class="ask" href="${wa(`${t("wa_hi")}\n${t("wa_ask")}: ${ltr(tireName(p))}${LANG==="ar"?"؟":"?"}`)}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>${t("ask")}</a>`;
     return `<article class="card rv">
-      <div class="media" data-qv="${p.id}">${art(p)}<div class="flags">${flags}</div></div>
-      <div class="brand">${p.brand}${p.type?` · ${T[LANG].types[p.type]}`:""}</div>
+      <div class="media${p.pat?" wt":""}" data-qv="${p.id}">${art(p)}<div class="flags">${flags}</div></div>
+      <div class="brand">${p.brand}${p.cls?` · ${t("cls_"+p.cls)}`:""}</div>
       <h4>${p.name}</h4>
       <div class="specs">${specs}</div>
       <div class="buy">${buy}</div>
@@ -1351,7 +1465,7 @@ function renderCart(){
   $("#cartFoot").style.display="";
   let total=0;
   $("#cartBody").innerHTML=ids.map(id=>{const p=P.find(x=>x.id===id),q=CART[id];total+=p.price*q;
-    return `<div class="line"><div class="th">${art(p)}</div><div><h5>${p.brand} ${p.name}</h5><div class="meta" dir="ltr" style="text-align:start">${p.cat==="tire"?p.size:p.amp+"Ah · "+p.code}</div>
+    return `<div class="line"><div class="th${p.pat?" wt":""}">${art(p)}</div><div><h5>${p.brand} ${p.name}</h5><div class="meta" dir="ltr" style="text-align:start">${p.cat==="tire"?p.size:p.amp+"Ah · "+p.code}</div>
       <div class="qty"><button data-q="${id}" data-d="-1">−</button><span>${q}</span><button data-q="${id}" data-d="1">+</button></div></div>
       <div class="lp">${fmt(p.price*q)}</div></div>`}).join("");
   $("#subtotal").textContent=`${fmt(total)} ${t("egp")}`;
@@ -1361,6 +1475,70 @@ function renderCart(){
 function renderOpen(){ $("#heroPillT").textContent=t("hero_pill"); }
 const ltr=v=>LANG==="ar"&&/[A-Za-z0-9]/.test(v)&&!/[\u0600-\u06FF]/.test(v)?"\u200E"+v+"\u200E":v;
 function bindWA(){ renderOpen(); $$(".js-wa").forEach(a=>{a.href=wa(t("wa_gen"));a.target="_blank";a.rel="noopener"}); }
+
+
+/* ===== size search, like fitandfix: by tire size or (beta) by car ===== */
+let SZT="size", SZ={w:"",r:"",d:"",c:"",car:"",sz:[]};
+const SZK={w:"sz_w",r:"sz_r",d:"sz_d",c:"sz_c"};
+const szMatch=(p,f)=>{ const z=parse(p.size); return (!f.sz||!f.sz.length||f.sz.includes(p.size)) && (!f.w||z.w===f.w)&&(!f.r||z.r===f.r)&&(!f.d||z.d===f.d)&&(!f.c||p.cls===f.c); };
+const szVal=(k,v)=>k==="c"?t("cls_"+v):k==="d"?"R"+v:v;
+function szLabel(f){ if(f.car) return `${t("sz_for")} \u2068${f.car}\u2069: \u2066${f.sz.join(" · ")}\u2069`;
+  const parts=[]; if(f.w||f.r||f.d) parts.push(`${f.w||"—"}/${f.r||"—"}R${f.d||"—"}`); if(f.c) parts.push(t("cls_"+f.c)); return `${t("filter_size")}: ${parts.join(" · ")}`; }
+function szOpts(k){
+  const tires=P.filter(p=>p.cat==="tire"), others=Object.assign({},SZ,{[k]:"",car:"",sz:[]});
+  const val=p=>k==="c"?p.cls:parse(p.size)[k];
+  const vals=[...new Set(tires.map(val))].sort((a,b)=>k==="c"?0:+a-+b);
+  return [{v:"",label:t("sz_any")}].concat(vals.map(v=>{ const n=tires.filter(p=>szMatch(p,others)&&val(p)===v).length; return {v,label:szVal(k,v),n,dis:!n}; }));
+}
+function renderSZ(){
+  $$("#szs [data-szt]").forEach(b=>b.setAttribute("aria-selected",b.dataset.szt===SZT));
+  if(SZT==="size"){
+    $("#szsRow").innerHTML=Object.keys(SZK).map(k=>`<button class="dd-b ${SZ[k]?"set":""}" data-dd="sz-${k}" aria-haspopup="listbox" aria-expanded="false"><span class="txt"><small>${t(SZK[k])}</small>${SZ[k]?szVal(k,SZ[k]):t("sz_pick")}</span><span class="cv"></span></button>`).join("")+`<button class="szs-go" data-szgo>${t("sz_apply")}</button>`;
+  } else {
+    const makes=[...new Set(CARS.map(c=>c[0]))];
+    $("#szsRow").innerHTML=`<button class="dd-b ${SZ.car?"set":""} wide" data-dd="sz-car" aria-haspopup="listbox" aria-expanded="false"><span class="txt"><small>${t("sz_car")}</small>${SZ.car||t("sz_pick")}</span><span class="cv"></span></button>`+
+      `<div class="szs-car">${SZ.car?`${t("sz_fits")}: <b dir="ltr">${SZ.sz.join(" · ")}</b>`:t("sz_car_p")}</div><button class="szs-go" data-szgo>${t("sz_apply")}</button>`;
+  }
+}
+function szApply(){
+  const f=SZT==="car"?{car:SZ.car,sz:SZ.sz}:{w:SZ.w,r:SZ.r,d:SZ.d,c:SZ.c};
+  SIZEF=Object.values(f).some(v=>v&&(!Array.isArray(v)||v.length))?f:null;
+  CAT="tire"; BRANDF=null; renderChips(); renderGrid();
+  const g=$("#activeFilter"); scrollTo({top:g.getBoundingClientRect().top+scrollY-90,behavior:"smooth"});
+}
+
+
+/* ===== voice search: say your car (or tire size) and we filter ===== */
+const CAR_AL={Toyota:"تويوتا",Hyundai:"هيونداي هيونداى هيوندا هيونداي",Kia:"كيا",Nissan:"نيسان",Mitsubishi:"ميتسوبيشي متسوبيشي ميتسوبيشى",Renault:"رينو",Skoda:"سكودا",
+  Corolla:"كورولا كرولا كورلا",Elantra:"النترا النتره النترة الانترا",Accent:"اكسنت اكسينت",Cerato:"سيراتو سراتو",Sunny:"صني صنى سني",Lancer:"لانسر لانسير",Logan:"لوجان لوغان",
+  Octavia:"اوكتافيا اوكتاڤيا",Fortuner:"فورتشنر فورتشن فورشنر فورتشينر",Hilux:"هايلكس هايلوكس هيلوكس",Qashqai:"قشقاي كشكاي كاشكاي",Sportage:"سبورتاج سبورتيج سبورتاچ",Tucson:"توسان توسون"};
+const normV=x=>x.toLowerCase().replace(/[ً-ٟـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+const hasW=(txt,k)=>(k+" "+(CAR_AL[k]||"")).split(/\s+/).filter(Boolean).some(w=>txt.includes(normV(w)));
+function voiceSay(html){ const v=$("#szsVoice"); v.hidden=false; v.innerHTML=html; }
+function voiceHandle(raw){
+  const txt=normV(raw), heard=`<span class="vh">${t("v_heard")}: “<bdi>${raw.replace(/</g,"")}</bdi>”</span>`;
+  const m=txt.match(/(\d{3})\D{0,12}?(\d{2})\D{0,12}?(\d{2})(?!\d)/);
+  if(m){ SZT="size"; SZ={w:m[1],r:m[2],d:m[3],c:"",car:"",sz:[]}; renderSZ(); szApply();
+    const n=list().length; voiceSay(`${heard}<b>${n?t("v_size_ok").replace("{n}",n):t("v_none")}</b>`); return; }
+  let car=CARS.find(c=>hasW(txt,c[1]));
+  if(!car){ const mk=CARS.filter(c=>hasW(txt,c[0])); if(mk.length===1) car=mk[0];
+    else if(mk.length){ voiceSay(`${heard}<b>${t("v_which")}</b> ${mk.map(c=>`<button class="vm" data-vm="${c[0]} ${c[1]}">${c[1]}</button>`).join("")}`); return; } }
+  if(car){ SZT="car"; SZ={w:"",r:"",d:"",c:"",car:car[0]+" "+car[1],sz:car[2]}; renderSZ(); szApply();
+    const n=list().length; voiceSay(`${heard}<b>${n?t("v_car_ok").replace("{n}",n):t("v_none")}</b> <span class="vs" dir="ltr">${car[2].join(" · ")}</span>`); return; }
+  voiceSay(`${heard}<b>${t("v_miss")}</b> <a href="${wa(`${t("wa_hi")}\n${t("wa_q0")}\n\n${t("wa_car")}: ${ltr(raw)}\n\n${t("wa_thx")}`)}" target="_blank" rel="noopener">${t("v_wa")}</a>`);
+}
+window.fpVoice=voiceHandle;
+(()=>{ const SR=window.SpeechRecognition||window.webkitSpeechRecognition, btn=$("#szsMic"); if(!SR||!btn) return;
+  btn.hidden=false; let rec=null;
+  btn.onclick=()=>{ if(rec){ rec.stop(); return; }
+    rec=new SR(); rec.lang=LANG==="ar"?"ar-EG":"en-US"; rec.interimResults=true; rec.maxAlternatives=1;
+    btn.classList.add("on"); voiceSay(`<span class="vh">${t("v_listen")}</span>`);
+    let fin="";
+    rec.onresult=e=>{ const r=[...e.results].map(x=>x[0].transcript).join(" "); fin=r; if(!e.results[e.results.length-1].isFinal) voiceSay(`<span class="vh">${t("v_listen")}</span><b><bdi>${r.replace(/</g,"")}</bdi></b>`); };
+    rec.onerror=e=>{ voiceSay(`<b>${e.error==="not-allowed"||e.error==="service-not-allowed"?t("v_perm"):t("v_err")}</b>`); };
+    rec.onend=()=>{ btn.classList.remove("on"); rec=null; if(fin) voiceHandle(fin); };
+    try{ rec.start(); }catch(err){ btn.classList.remove("on"); rec=null; } };
+})();
 
 /* ================= INTERACTIONS ================= */
 function add(id,q=1){
@@ -1375,21 +1553,39 @@ function quick(id){
   const p=P.find(x=>x.id===id); let q=p.cat==="tire"?4:1;
   const desc=(p.cat==="tire"?t("desc_tire"):t("desc_batt")).replace("{b}",p.brand).replace("{n}",p.name).replace("{s}",p.size||"").replace("{a}",p.amp||"");
   const sets=p.cat==="tire"?[1,2,4]:[1];
-  $("#qvCard").innerHTML=`<div class="qv-media">${art(p)}</div>
+  const pi=p.pat&&PAT[p.pat]?PAT[p.pat][LANG]:null, bi=BRAND_INFO[p.brand]?BRAND_INFO[p.brand][LANG]:"";
+  const gal=p.pat&&p.n>1?`<div class="qv-th">${Array.from({length:p.n},(_,i)=>`<button data-gi="${i+1}" aria-pressed="${i===0}"><img src="${timg(p,i+1)}" alt=""></button>`).join("")}</div>`:"";
+  $("#qvCard").innerHTML=`<div class="qv-media${p.pat?" wt":""}">${art(p)}${gal}</div>
    <div class="qv-info"><button class="x" data-close aria-label="Close"><svg width="18" height="18"><use href="#i-x"/></svg></button>
-    <div class="brand" style="color:var(--red);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase">${p.brand}</div>
-    <h3>${p.name}</h3><p class="desc">${desc}</p>
+    <div class="qv-main">
+    <div class="brand" style="color:var(--red);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase">${p.brand}${p.cls?` · ${t("cls_"+p.cls)}`:""}</div>
+    <h3>${p.name}</h3><p class="desc">${pi?pi[0]:desc}</p>
     <div class="kv">
       <div><small>${p.cat==="tire"?t("size"):t("capacity")}</small><b dir="ltr">${p.cat==="tire"?p.size:p.amp+" Ah"}</b></div>
-      <div><small>${t("warranty")}</small><b>${p.warranty} ${p.cat==="tire"?t("yrs"):t("mos")}</b></div>
+      ${p.cat==="tire"?`<div><small>${t("ls")}</small><b dir="ltr">${p.li}${p.si}</b></div>`:`<div><small>${t("warranty")}</small><b>${t("warranty_v")}</b></div>`}
       <div><small>${t("origin")}</small><b>${p.origin}</b></div>
       <div><small>${t("fitting")}</small><b style="color:var(--ok)">${t("free")}</b></div>
     </div>
+    ${pi?`<button class="qv-more-b" data-more><svg><use href="#i-wheel"/></svg>${t("more_b")}<span class="cv"></span></button>`:""}
     ${MODE==="shop"?`<div class="qv-row">${sets.length>1?`<div><small style="font-size:12px;color:var(--mute);font-weight:600">${t("qty_set")}</small><div class="set" style="margin-top:6px">${sets.map(s=>`<button data-set="${s}" aria-pressed="${s===q}">${s}</button>`).join("")}</div></div>`:""}
     <div class="price"><b id="qvp" style="font-size:30px">${fmt(p.price*q)}<small>${t("egp")}</small></b>${p.was?`<s>${fmt(p.was*q)} ${t("egp")}</s>`:""}</div></div>
     <div class="qv-buy"><button class="btn btn-red" id="qvAdd"><svg><use href="#i-cart"/></svg>${t("add")}</button></div>`
     :`<div class="qv-buy"><a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(`${t("wa_hi")}\n${t("wa_ask")}: ${ltr(tireName(p))}${LANG==="ar"?"؟":"?"}`)}"><svg><use href="#i-wa"/></svg>${t("ask")}</a></div>`}
+    </div>
+    ${pi?`<div class="qv-more">
+      <button class="qv-back" data-less><span class="cv"></span>${t("back")}</button>
+      <small class="qv-eye">${t("more_pat")}</small>
+      <h4><bdi>${p.brand} ${p.name}</bdi></h4>
+      <p class="qv-tag">${pi[0]}</p>
+      <ul class="qv-feat">${pi[1].map(x=>`<li><svg><use href="#i-check"/></svg><span>${x}</span></li>`).join("")}</ul>
+      <div class="qv-specs"><span><small>${t("size")}</small><b dir="ltr">${p.size}</b></span><span><small>${t("load")}</small><b dir="ltr">${p.li}</b></span><span><small>${t("speed")}</small><b dir="ltr">${p.si}</b></span><span><small>${t("warranty")}</small><b>${t("warranty_v")}</b></span></div>
+      <div class="qv-brand"><small class="qv-eye">${t("more_brand")}</small><p><b dir="ltr">${p.brand}</b> · ${bi} <span style="color:var(--mute)">${t("made_in")} ${p.origin}.</span></p></div>
+    </div>`:""}
    </div>`;
+  $$("#qvCard [data-gi]").forEach(b=>b.onclick=()=>{ $("#qvCard .qv-media .pimg").src=timg(p,+b.dataset.gi); $$("#qvCard [data-gi]").forEach(x=>x.setAttribute("aria-pressed",x===b)); });
+  const mb=$("#qvCard [data-more]"); if(mb) mb.onclick=()=>{ $("#qvCard").classList.add("more"); $("#qvCard .qv-info").scrollTop=0; };
+  const lb=$("#qvCard [data-less]"); if(lb) lb.onclick=()=>$("#qvCard").classList.remove("more");
+  $("#qvCard").classList.remove("more");
   $("#qv").classList.add("on"); $("#scrim").classList.add("on");
   $$("#qvCard [data-set]").forEach(b=>b.onclick=()=>{q=+b.dataset.set;$$("#qvCard [data-set]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#qvp").innerHTML=`${fmt(p.price*q)}<small>${t("egp")}</small>`;});
   const qa=$("#qvAdd"); if(qa) qa.onclick=()=>{add(p.id,q);closeAll();setTimeout(openCart,250);};
@@ -1411,11 +1607,18 @@ document.addEventListener("click",e=>{
     else if(id==="sh-b"){ const inCat=P.filter(p=>p.cat===CAT), bs=[...new Set(inCat.map(p=>p.brand))];
       openDD(ddb,t("by_brand"),[{v:"",label:t("all_brands"),n:inCat.length}].concat(bs.map(b=>({v:b,label:b,n:inCat.filter(p=>p.brand===b).length}))),BRANDF||"",v=>{ BRANDF=v||null; renderChips(); renderGrid(); }); }
     else if(id==="qf-size"){ openDD(ddb,t("ph_size2"),SIZES.map(v=>({v,label:v})).concat([{v:"?",label:t("size_unk")}]),$("#sizeIn").value,setSize); }
+    else if(id.startsWith("sz-")){ const k=id.slice(3);
+      if(k==="car") openDD(ddb,t("sz_car"),CARS.map(c=>({v:c[0]+" "+c[1],label:`${c[0]} ${c[1]}`})),SZ.car,v=>{ const c=CARS.find(c=>c[0]+" "+c[1]===v); SZ.car=v; SZ.sz=c?c[2]:[]; renderSZ(); });
+      else openDD(ddb,t(SZK[k]),szOpts(k),SZ[k],v=>{ SZ[k]=v; renderSZ(); }); }
     else if(id==="sh-s"){ openDD(ddb,t("sort_by"),["pop","lo","hi"].map(k=>({v:k,label:t("sort_"+k)})),SORT,v=>{ SORT=v; renderChips(); renderGrid(); }); }
     return; }
   if(DD && !e.target.closest("#ddPop")) closeDD();
   const tb=e.target.closest(".tab"); if(tb){ CAT=tb.dataset.cat; BRANDF=null; renderChips(); renderGrid(); return; }
   const tab=e.target.closest("[data-tab]"); if(tab){ CAT=tab.dataset.tab; BRANDF=null; if(CAT==="battery") SIZEF=null; renderChips(); renderGrid(); $("#drawerNav").classList.remove("open"); }
+  const vm=e.target.closest("[data-vm]"); if(vm){ voiceHandle(vm.dataset.vm); return; }
+  const szt=e.target.closest("[data-szt]"); if(szt){ SZT=szt.dataset.szt; renderSZ(); return; }
+  if(e.target.closest("[data-szgo]")){ szApply(); return; }
+  if(e.target.closest("#szsClr")){ SZ={w:"",r:"",d:"",c:"",car:"",sz:[]}; SIZEF=null; renderSZ(); renderChips(); renderGrid(); return; }
   const sfx=e.target.closest("[data-sfx]"); if(sfx){ SF[sfx.dataset.sfx]=""; fillShowFilters(); renderShow(); return; }
   if(e.target.closest("[data-sfclear]")){ SF={b:"",t:"",r:""}; fillShowFilters(); renderShow(); return; }
   const dt=e.target.closest("[data-dot]"); if(dt){ go(+dt.dataset.dot); return; }
@@ -1428,7 +1631,7 @@ $("#qv").addEventListener("click",e=>{ if(e.target.id==="qv") closeAll(); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeDD(); closeAll(); } });
 $("#cartBtn").onclick=openCart; $("#cartClose").onclick=closeAll;
 $("#burger").onclick=()=>$("#drawerNav").classList.add("open"); $("#navClose").onclick=()=>$("#drawerNav").classList.remove("open");
-$("#afClear").onclick=()=>{ SIZEF=null; renderChips(); renderGrid(); };
+$("#afClear").onclick=()=>{ SIZEF=null; SZ={w:"",r:"",d:"",c:"",car:"",sz:[]}; renderChips(); renderGrid(); };
 $("#langBtn").onclick=()=>{ LANG=LANG==="ar"?"en":"ar"; try{localStorage.setItem("fp_lang",LANG)}catch(e){}; const r=document.documentElement; r.classList.add("swap"); applyText(); requestAnimationFrame(()=>requestAnimationFrame(()=>r.classList.remove("swap"))); };
 $("#mShop").onclick=()=>setMode("shop"); $("#mContact").onclick=()=>setMode("contact");
 $("#prev").onclick=()=>go(SHOW_I+(LANG==="ar"?1:-1)); $("#next").onclick=()=>go(SHOW_I+(LANG==="ar"?-1:1));
@@ -1474,7 +1677,7 @@ function tick(){ const now=new Date(), end=new Date(now.getFullYear(),now.getMon
 setInterval(tick,1000); tick();
 
 /* count-up */
-const cu=$("[data-count]"); let cuDone=false;
+const cu=$("[data-count]"); cu.dataset.count=P.filter(p=>p.cat==="tire").length; let cuDone=false;
 new IntersectionObserver(es=>{ if(es[0].isIntersecting&&!cuDone){ cuDone=true; const to=+cu.dataset.count; let i=0; const iv=setInterval(()=>{ cu.textContent=++i; if(i>=to) clearInterval(iv); },60);} }).observe(cu);
 
 /* static art */
@@ -1482,7 +1685,7 @@ $("#offerTire").innerHTML=`<img src="img/tyre-sport.jpg" alt="">`;
 $("#offerBatt").innerHTML=`<img src="img/battery.jpg" alt="">`;
 $("#fLogo").innerHTML=$(".logo svg").outerHTML;
 if(document.getElementById("inLogo")) document.getElementById("inLogo").innerHTML=$(".logo svg").outerHTML;
-const bl=["michelin:MICHELIN","bridgestone:BRIDGESTONE","pirelli:PIRELLI","marshal:MARSHAL","petlas:petlas","acdelco:ACDelco","chloride:CHLORIDE","starmaxx:STARMAXX"].map(x=>{const[c,n]=x.split(":");return `<span class="bw ${c}">${n}</span>`}).join("");
+const bl=["michelin:MICHELIN","bridgestone:BRIDGESTONE","bfgoodrich:BFGoodrich","marshal:MARSHAL","petlas:petlas","firestone:FIRESTONE","acdelco:ACDelco","chloride:CHLORIDE"].map(x=>{const[c,n]=x.split(":");return `<span class="bw ${c}">${n}</span>`}).join("");
 $("#brandsA").innerHTML=bl; $("#brandsB").innerHTML=bl;
 $("#yr").textContent=new Date().getFullYear();
 
