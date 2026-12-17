@@ -1333,7 +1333,7 @@ html[dir="ltr"] .pager .pg-a:not(.nx) svg,html[dir="rtl"] .pager .pg-a.nx svg{tr
 <div class="qv" id="qv" role="dialog" aria-modal="true"><div class="qv-card" id="qvCard"></div></div>
 <div class="toast" id="toast"><i><svg><use href="#i-check"/></svg></i><span id="toastText"></span></div>
 
-<script src="data/cars.js?v=20261216b"></script>
+<script src="data/cars.js?v=20261217a"></script>
 <script>
 /* ================= CONFIG ================= */
 const PHONE = "201276172120";          // WhatsApp / call number from his posts
@@ -1753,9 +1753,19 @@ function szApply(scroll=true){
 }
 /* --- text matching (Arabic + English) --- */
 const normV=x=>String(x).toLowerCase().replace(/[ً-ٟـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[-_/]/g," ");
-const padT=x=>" "+normV(x).replace(/[^\p{L}\p{N}]+/gu," ").trim()+" ";
+/* spoken letters and numbers → one spelling, so "تي تو", "T 2" and "t2" all read as "t 2" */
+const SPK=(()=>{ const m={}, put=(v,ws)=>ws.split(" ").forEach(w=>m[normV(w)]=v);
+  put("a","ايه"); put("b","بي بى bee"); put("c","سي سى see sea"); put("d","دي دى"); put("e","اى"); put("f","اف"); put("g","جي جى gee"); put("h","اتش اتشي اتشى ايتش"); put("j","جاي"); put("k","كي كاي"); put("m","ام"); put("n","ان"); put("q","كيو"); put("r","ار"); put("s","اس"); put("t","تي تى tee tea"); put("u","يو"); put("v","في فى"); put("w","دبليو دابليو"); put("x","اكس ex"); put("y","واي"); put("z","زد زي");
+  put("1","وان واحد one"); put("2","تو اتنين اثنين two"); put("3","تري ثري تلاته تلاتة ثلاثه three"); put("4","فور اربعه اربعة four for"); put("5","فايف خمسه خمسة five"); put("6","سكس سته ستة six"); put("7","سفن سبعه سبعة seven"); put("8","ايت تمانيه تمانية ثمانيه eight"); put("9","ناين تسعه تسعة nine"); put("10","تن عشره عشرة ten");
+  put("20","عشرين twenty"); put("30","تلاتين ثلاثين thirty"); put("35","خمسه وتلاتين"); put("40","اربعين forty"); put("50","خمسين fifty"); put("55","خمسه وخمسين"); put("60","ستين sixty"); put("70","سبعين سفنتي seventy"); put("75","خمسه وسبعين"); put("77","سبعه وسبعين"); put("80","تمانين ثمانين eighty"); put("85","خمسه وتمانين"); put("90","تسعين ناينتي ninety");
+  return m; })();
+const padT=x=>{ let w=normV(x).replace(/([a-z\u0621-\u064a])(\d)/g,"$1 $2").replace(/(\d)([a-z\u0621-\u064a])/g,"$1 $2").replace(/[^\p{L}\p{N}]+/gu," ").trim().split(" ").map(k=>SPK[k]||k);
+  const o=w;
+  return " "+o.join(" ")+" "; };
 const names=(o,k)=>[o[k],...String(o.ar||"").split("|")].filter(Boolean).map(n=>padT(n).trim()).filter(Boolean);
-const hit=(T,n)=>T.includes(" "+n+" ")||T.includes(" ال"+n+" ")?n.length:0;
+const hit=(T,n)=>{ if(T.includes(" "+n+" ")||T.includes(" ال"+n+" ")) return n.length;
+  // short Latin names said letter by letter: "mg" ↔ "m g", "byd" ↔ "b y d", "crv" ↔ "c r v"
+  const sp=n.replace(/\b([a-z]{2,4})\b/g,m=>m.split("").join(" ")); return sp!==n&&T.includes(" "+sp+" ")?n.length:0; };
 const carName=(mk,md)=>`${mk.make} ${md.model}`;
 const genLabel=g=>g.to>=2026?`${g.from}+`:`${g.from}–${g.to}`;
 function resolveCar(raw){
@@ -1769,7 +1779,7 @@ function resolveCar(raw){
   const mk=DB.find(mk=>names(mk,"make").some(n=>hit(T,n))); return mk?{mk,year}:null;
 }
 function suggest(raw){
-  const q=normV(raw).trim(); if(q.length<2) return [];
+  const q=padT(raw).trim(); if(normV(raw).trim().length<2) return [];
   const words=q.split(/\s+/).filter(w=>!/^(19|20)\d\d$/.test(w)), out=[];
   DB.forEach(mk=>mk.models.forEach(md=>{ const hay=[...names(mk,"make"),...names(md,"model")].join(" ");
     let sc=0; words.forEach(w=>{ if((" "+hay).includes(" "+w)) sc+=w.length; }); if(sc) out.push({mk,md,sc}); }));

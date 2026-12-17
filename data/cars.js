@@ -376,4 +376,108 @@ add("Mitsubishi","",[
  M("ASX","ايه اس اكس","4x4",[2011,2026,"215/65R16","225/55R18"])]);
 add("Fiat","",[
  M("Doblo","دوبلو","car",[2010,2026,"195/60R16C","195/65R15"])]);
+/* ---- newer models popular in Egypt (2024–2026) ---- */
+add("Jetour","",[
+ M("T2","تي 2|ترافيلر|ترافلر|traveller|traveler","4x4",[2024,2026,"265/60R18","255/55R19"]),
+ M("T1","تي 1","4x4",[2025,2026,"235/60R18","245/55R19"]),
+ M("X50","اكس 50","4x4",[2024,2026,"215/55R17"]),
+ M("X70 Plus","اكس 70 بلس","4x4",[2022,2026,"235/55R19"]),
+ M("X90 Plus","اكس 90 بلس","4x4",[2022,2026,"235/55R19"])]);
+add("Chery","",[
+ M("Tiggo 9","تيجو 9","4x4",[2024,2026,"235/55R20"]),
+ M("Arrizo 8","اريزو 8","car",[2023,2026,"225/45R18"])]);
+add("Omoda","اومودا|أومودا|امودا",[M("C5","سي 5","4x4",[2023,2026,"215/60R17","215/55R18"])]);
+add("Jaecoo","جيكو|جايكو|جاكو",[M("J7","جي 7","4x4",[2024,2026,"225/60R18","235/50R19"])]);
+add("GAC","جاك|جي ايه سي",[
+ M("GS3","جي اس 3|امبس|emps","4x4",[2023,2026,"215/60R17","215/55R18"]),
+ M("Emkoo","امكو|ايمكو","4x4",[2024,2026,"235/55R19"]),
+ M("GS8","جي اس 8","4x4",[2023,2026,"255/55R19"]),
+ M("Empow","امباو|ايمباو","car",[2024,2026,"235/45R18"])]);
+add("Changan","",[
+ M("CS75 Plus","سي اس 75","4x4",[2022,2026,"225/60R18","225/55R19"]),
+ M("CS85","سي اس 85","4x4",[2022,2026,"235/50R19"]),
+ M("Uni-V","يوني في","car",[2023,2026,"225/45R18"])]);
+add("Forthing","فورثينج|فورسينج|فورثنج",[M("T5 Evo","تي 5|تي فايف","4x4",[2022,2026,"225/55R18"])]);
+add("Bestune","بستون|بيستون|بيستيون",[M("T77","تي 77","4x4",[2022,2026,"215/55R18"])]);
+add("Hongqi","هونشي|هونجي|هونج كي",[M("H5","اتش 5","car",[2022,2026,"215/55R17"])]);
+add("Geely","",[M("Starray","ستاراي|ستار راي","4x4",[2024,2026,"235/55R19"])]);
+add("Toyota","",[M("Rumion","روميون","car",[2022,2026,"185/65R15"])]);
+add("Haval","",[M("H6 GT","اتش 6 جي تي","4x4",[2023,2026,"235/55R19"])]);
+
+/* ---- how speech recognition often writes these names (voice and typos) ---- */
+const AL={
+ "Jetour":"جتور|جيتو|جي تور|جيت تور|جاتور|جيتوور|جيتورر|jetur|jettour|jet tour|chetour|jitour",
+ "Hyundai":"هيونداي|هنداي|هيونداي|هيونداي|هيوندي|hundai|hyundia",
+ "Kia":"كيه|كيا موتورز",
+ "Toyota":"تيوتا|طيوطه|طيوطا|تويوطا|toyata",
+ "Nissan":"نيسان|نسيان|نيسن",
+ "Chevrolet":"شيفي|شفروليت|شيفرولي|chevy",
+ "Mitsubishi":"متسوبيشي|متسوبيشى|ميتسوبيتشي|mitsubichi",
+ "Peugeot":"بيجوت|بوجو|بيجيو|peugot|pejo",
+ "Skoda":"اسكودا|سكوده",
+ "Chery":"شيرى|تشيري|cherry|cheri",
+ "Geely":"جيلى|جلي|جيلي اوتو|jelly|geli",
+ "Haval":"هافل|حافل|هاڤال|havel|have all",
+ "BYD":"بي اي دي|بى واى دى|بي واي دى|b y d",
+ "Changan":"شنجن|شانجن|تشانجان|chang an",
+ "MG":"ام جى|إم جى|em g",
+ "Suzuki":"سوزكي|سوزوكى",
+ "Mercedes":"مرسيدس|مرسيديس|مرسدس|benz|بنز",
+ "BMW":"بي ام دبليو|بى ام|بي ام في",
+ "Volkswagen":"فولكسواجن|فولكس واجن|vw|في دبليو",
+ "Renault":"رينولت|رينوه|reno",
+ "Citroen":"ستروين|سيتروين|ستروان|citroën",
+ "Opel":"اوبيل",
+ "Exeed":"اكسيد|اكسييد|exid",
+ "Kaiyi":"كاي|كايي|kai yi",
+ "Proton":"بروطون",
+ "Jeep":"جيب",
+ "Lada":"لاده",
+ "Speranza":"سبرانزا|اسبيرانزا"};
+const MAL={
+ "Hyundai|Elantra":"النترا|الانترا|النتره|النترة|ايلانترا|elentra|alantra",
+ "Hyundai|Tucson":"توسان|توكسون|توسن|tuscon",
+ "Hyundai|Accent":"اكسنت|اكسينت|اكسانت|axent",
+ "Kia|Cerato":"سراتو|سيراتو|سرتو|serato|ceratto",
+ "Kia|Sportage":"سبورتاج|سبورتيج|اسبورتاج|sport age|sportaj",
+ "Kia|Picanto":"بيكانتو|بيكنتو",
+ "Toyota|Corolla":"كورولا|كرولا|كورلا|كورولّا|carolla|corola",
+ "Toyota|Fortuner":"فورتشنر|فورتونر|فورتشينر|فورتنر|fortuna|fortunar",
+ "Toyota|Yaris":"يارس|ياريس",
+ "Toyota|Land Cruiser":"لاند كروزر|لاندكروزر|لاند كروزير|land cruise",
+ "Nissan|Sunny":"صني|سني|صنى|sonny",
+ "Nissan|Qashqai":"قشقاي|كشكاي|cash kai",
+ "Chevrolet|Optra":"اوبترا|ابترا",
+ "Chevrolet|Lanos":"لانوس|لانس",
+ "Chery|Tiggo 7":"تيجو 7|تيغو 7|تيقو 7|tego 7|tigo 7",
+ "Chery|Tiggo 8":"تيجو 8|تيغو 8|تيقو 8|tego 8|tigo 8",
+ "Chery|Tiggo 4":"تيجو 4|تيغو 4|تيقو 4|tego 4|tigo 4",
+ "Chery|Tiggo 3":"تيجو 3|تيغو 3|تيقو 3|tego 3|tigo 3",
+ "Chery|Tiggo 2":"تيجو 2|تيغو 2|تيقو 2|tego 2|tigo 2",
+ "Chery|Arrizo 5":"اريزو|اريزو 5|اريزّو|arizo",
+ "MG|ZS":"زد اس|زي اس|زد|zed s",
+ "MG|HS":"اتش اس",
+ "MG|MG5":"ام جي 5",
+ "Mitsubishi|Lancer":"لانسر|لانسير|lanser",
+ "Mitsubishi|Pajero":"باجيرو|باجيرو سبورت|pajiro",
+ "Renault|Logan":"لوجان|لوجن",
+ "Renault|Megane":"ميجان|ميجين",
+ "Skoda|Octavia":"اوكتافيا|اكتافيا|اوكتافيه",
+ "Jetour|T2":"تي تو|تي اتنين|تي٢|ترافيلر",
+ "Jetour|X70":"اكس سبعين|اكس سفنتي",
+ "Jetour|Dashing":"داشينج|داشنج|داشينغ|dashin",
+ "Haval|Jolion":"جوليون|جولين|جوليان|julion",
+ "Haval|H6":"اتش 6|اتش ستة|اتش سكس|h six",
+ "Geely|Coolray":"كولراي|كول راي|cool ray",
+ "Geely|Emgrand":"امجراند|امجرند|ايمجراند|emgrande",
+ "BYD|F3":"اف 3|اف تري|اف تلاتة",
+ "Fiat|Shahin":"شاهين|شاهيين",
+ "Lada|2107":"2107|الفين مية وسبعة|21 07",
+ "Peugeot|301":"301|تلتمية وواحد",
+ "Peugeot|3008":"3008|تلت الاف وتمانية",
+ "Peugeot|2008":"2008 بيجو",
+ "Mercedes|C-Class":"سي كلاس|سي كلاص|c class",
+ "Mercedes|E-Class":"اي كلاس|e class"};
+for(const mk of DB){ if(AL[mk.make]) mk.ar=(mk.ar?mk.ar+"|":"")+AL[mk.make];
+  for(const md of mk.models){ const a=MAL[mk.make+"|"+md.model]; if(a) md.ar=(md.ar?md.ar+"|":"")+a; } }
 })();
